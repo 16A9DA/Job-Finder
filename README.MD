@@ -1,49 +1,87 @@
-### Job Finder
+# Job Finder
 
+## Overview
 
-## Description
-This project is a PDF parsing and information extraction tool that converts PDF files (including scanned/image-based PDFs) into structured JSON data. It uses OCR (Optical Character Recognition) via Tesseract to handle scanned documents and AI model such llama3 by using prompt to extract key information like names, email addresses, phone numbers, job titles, and countries.
+Resume PDF in. Profile JSON and matching jobs out.
 
-FastAPI is used to receive uploaded files from users in main.py. Since, file is changed to bytes by Uploadfile type of FastApi.
-The pdf_to_json() function is using io.BytesIO() to treat the the bytes input from Uploadfile as file. 
-
-The tool is particularly useful for processing resumes/CVs, to generate profile. The profile information can be used to 
-find jobs for the user using Machine Learning, user will be represent with available jobs.
-
-mlmodel.py trains a machine learning model to predict job positions based on user skills and retrieve relevant job information such as company, job description, and salary. It uses preprocessing for dataset/cleaning dataset .TF-IDF vectorization for text processing and a Multi-Layer Perceptron (MLP) Classifier for prediction.
-
-## Features
-- Extracts text from both text-based and image-based PDFs upload by user using FastApi
-- Uses OCR (Tesseract) for scanned documents
-- Extracts: Name,Email,Location,Job,Education,skills
-- Outputs structured JSON data that will be represented as profile
-- Skills from profile of user given to ML model to provide available jobs
-
+1. FastAPI receives uploaded PDF as bytes.
+2. `pypdf` extracts text. Scanned PDF falls back to OCR (`pdf2image` + Tesseract).
+3. Local `llama3` model (Ollama) extracts name, email, phone, location, jobs, education, skills.
+4. TF-IDF + MLP classifier maps each skill to a job position.
+5. Cosine similarity finds closest dataset row for company, description, salary.
 
 ```mermaid
 flowchart TD
-    A["Upload PDF"] --> B["UploadFile (bytes in FastAPI)"]
-    B --> C["io.BytesIO (treat bytes as file)"]
-    C --> D["PdfReader / OCR (extract text)"]
-    D --> E["AI MODEL to structure information / pdf_to_json()"]
-    E --> F["JSON → User Profile "]
-    F --> G["Skills from Profile (ML) -> Jobs"]
+    A["Upload PDF"] --> B["UploadFile bytes"]
+    B --> C["io.BytesIO"]
+    C --> D["PdfReader or OCR"]
+    D --> E["llama3 via pdf_to_json()"]
+    E --> F["Profile JSON"]
+    F --> G["Skills to ML model"]
+    G --> H["Jobs"]
 ```
 
-## Requirements
+## Files
+
+| File | Role |
+| --- | --- |
+| `main.py` | FastAPI app. Endpoints `/` and `/uploadfile`. |
+| `project.py` | PDF text extraction, OCR, llama3 profile extraction. |
+| `mlmodel.py` | Dataset load and clean, model training, job prediction. |
+| `MLtraining.ipynb` | Training experiments. |
+| `requirement.txt` | Python dependencies. |
+
+## Install
+
+System tools:
 
 ```bash
-pip install -r requirement.txt
-```
-
-```bash
-brew install ollama
-```
-
-```bash
+brew install tesseract poppler ollama
 ollama pull llama3
 ```
 
+Python:
+
+```bash
+pip install -r requirement.txt
+pip install uvicorn
+```
+
+## Usage
+
+Start server. Ollama must be running.
+
+```bash
+uvicorn main:app --reload
+```
+
+Upload resume:
+
+```bash
+curl -X POST -F "file=@resume.pdf;type=application/pdf" http://127.0.0.1:8000/uploadfile
+```
+
+Response:
+
+```json
+{
+  "Profile": {"Name": "", "Email": "", "Phone_Number": "", "Location": "", "Job": [], "Education": "", "skills": []},
+  "Job": {"Positions": [], "Companies": [], "Descriptions": [], "Salaries": []}
+}
+```
+
+Errors: `400` for non-PDF upload. `500` for processing failure.
+
+Train and inspect model alone:
+
+```bash
+python mlmodel.py
+```
+
+## Notes
+
+Model trains at server startup from the Hugging Face dataset `hanshan1988/recruitment-dataset-job-descriptions-english-sample-pt5`. First start downloads data.
+
 ## License
 
-This project is for educational purposes.
+For educational purposes.
