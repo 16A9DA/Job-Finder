@@ -30,6 +30,7 @@ flowchart TD
 | `mlmodel.py` | Dataset load and clean, model training, job prediction. |
 | `MLtraining.ipynb` | Training experiments. |
 | `requirement.txt` | Python dependencies. |
+| `frontend/` | Django sample frontend. Home and profile pages. |
 
 ## Install
 
@@ -71,6 +72,14 @@ Response:
 ```
 
 Errors: `400` for non-PDF upload. `500` for processing failure.
+
+Frontend sample. Not connected to the API. Uses sample data only.
+
+```bash
+python frontend/manage.py runserver 8001
+```
+
+Open `http://127.0.0.1:8001/`. Pages: `/` AI Assistant, `/profile/` Career Profile with sample resume upload.
 
 Train and inspect model alone:
 
