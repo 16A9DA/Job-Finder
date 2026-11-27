@@ -1,2 +1,107 @@
 {% extends "web/base.html" %}
-{% block content %}{% endblock %}
+{% load static %}
+{% block css %}<link rel="stylesheet" href="{% static 'web/profile.css' %}">{% endblock %}
+
+{% block content %}
+<section class="content-page">
+  <div class="profile-hero">
+    <div class="profile-cover"></div>
+    <div class="profile-main">
+      <div class="profile-avatar">{{ p.initials }}<i></i></div>
+      <div class="profile-head">
+        <div>
+          <h2>{{ p.name }}</h2>
+          <p class="profile-title">{{ p.title }}</p>
+          <p class="meta-row">
+            <span>{% include "web/icon.html" with name="map" size=14 %}{{ p.location }}</span>
+            <span>{{ p.availability }}</span>
+          </p>
+        </div>
+        <div class="profile-actions">
+          <button class="button" data-toast="Public profile link copied">{% include "web/icon.html" with name="link" size=15 %}Share</button>
+          <button class="button" data-toast="Opening portfolio preview">{% include "web/icon.html" with name="user" size=15 %}Preview</button>
+          <button class="button primary" data-toast="Editing is not in this sample">{% include "web/icon.html" with name="edit" size=15 %}Edit profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-layout">
+    <div class="grid-gap">
+      <section class="profile-card">
+        <div class="section-head"><h3>About</h3><button>Edit</button></div>
+        <p class="body-copy">{{ p.about }}</p>
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Experience</h3><button>Add experience</button></div>
+        {% for item in p.experience %}
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div>
+            <div class="timeline-row"><strong>{{ item.title }}</strong><time>{{ item.date }}</time></div>
+            <p>{{ item.subtitle }}</p>
+            <p class="timeline-body">{{ item.body }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Selected projects</h3><button>Add project</button></div>
+        <div class="project-grid">
+          {% for item in p.projects %}
+          <div><strong>{{ item.title }}</strong><p>{{ item.body }}</p></div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Education</h3></div>
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div>
+            <div class="timeline-row"><strong>{{ p.education.title }}</strong><time>{{ p.education.date }}</time></div>
+            <p>{{ p.education.subtitle }}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="grid-gap">
+      <section class="profile-card resume-upload">
+        <span class="insight-icon blue">{% include "web/icon.html" with name="upload" size=17 %}</span>
+        <h3>Resume source</h3>
+        <p>Upload a PDF to refresh your profile with parsed information.</p>
+        <input id="resume-input" type="file" accept="application/pdf" hidden>
+        <button class="button block" id="upload-btn">Upload new resume</button>
+        <div class="progress" id="upload-bar" hidden><span style="width: 0"></span></div>
+        <p class="upload-message" id="upload-message" role="status"></p>
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Skills</h3><button>Add skill</button></div>
+        <div class="tags">
+          {% for skill in p.skills %}<button class="tag">{{ skill }}<span>×</span></button>{% endfor %}
+        </div>
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Preferences</h3></div>
+        {% for label, value in p.preferences %}
+        <div class="info-pair"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+        {% endfor %}
+      </section>
+
+      <section class="profile-card">
+        <div class="section-head"><h3>Languages</h3></div>
+        {% for label, value in p.languages %}
+        <div class="info-pair"><span>{{ label }}</span><strong>{{ value }}</strong></div>
+        {% endfor %}
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+
+{% block js %}<script src="{% static 'web/profile.js' %}"></script>{% endblock %}
