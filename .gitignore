@@ -21,3 +21,5 @@ node_modules/
 build/
 dist/
 .ipynb_checkpoints/
+db.sqlite3
+staticfiles/
