@@ -1,2 +1,48 @@
 {% extends "web/base.html" %}
-{% block content %}{% endblock %}
+{% load static %}
+{% block css %}<link rel="stylesheet" href="{% static 'web/home.css' %}">{% endblock %}
+
+{% block content %}
+<section class="home-page">
+  <div class="home-orb">{% include "web/icon.html" with name="spark" size=22 %}</div>
+  <p class="eyebrow">Your career copilot</p>
+  <h2>Good evening, Alex.<br>What would you like to achieve today?</h2>
+  <p class="home-subtitle" id="subtitle">Explore opportunities, sharpen your profile, and take the next step with clarity.</p>
+
+  <p class="thinking" id="thinking" hidden><i></i><i></i><i></i> <span id="thinking-text"></span></p>
+
+  <div class="assistant">
+    <div class="prompt-box">
+      <textarea id="prompt" rows="3" placeholder="Tell me what kind of job you’re looking for…" aria-label="Message Job Finder"></textarea>
+      <div class="prompt-actions">
+        <div>
+          <button class="icon-button" title="Attach a file">{% include "web/icon.html" with name="plus" %}</button>
+          <button class="icon-button" title="Use microphone">{% include "web/icon.html" with name="mic" %}</button>
+        </div>
+        <button class="send-button" id="send" title="Send" disabled>{% include "web/icon.html" with name="send" size=17 %}</button>
+      </div>
+    </div>
+    <div class="suggestions">
+      {% for chip in chips %}
+      <button class="suggestion"><span>{{ chip }}</span>{% include "web/icon.html" with name="arrow" size=15 %}</button>
+      {% endfor %}
+    </div>
+    <p class="disclaimer">Job Finder can make mistakes. Review important career decisions.</p>
+  </div>
+
+  <div class="insight-strip">
+    <a href="{% url 'profile' %}">
+      <span class="insight-icon violet">{% include "web/icon.html" with name="user" size=17 %}</span>
+      <span class="text"><strong>Profile is 82% complete</strong><small>Add two recent projects to stand out</small></span>
+      {% include "web/icon.html" with name="chevron" size=16 %}
+    </a>
+    <a href="{% url 'profile' %}">
+      <span class="insight-icon blue" id="insight-icon">{% include "web/icon.html" with name="search" size=17 %}</span>
+      <span class="text"><strong id="insight-title">12 new roles to explore</strong><small>Based on your workspace activity</small></span>
+      {% include "web/icon.html" with name="chevron" size=16 %}
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block js %}<script src="{% static 'web/home.js' %}"></script>{% endblock %}
