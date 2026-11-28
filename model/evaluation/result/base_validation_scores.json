@@ -1,0 +1,213 @@
+{
+    "model": {
+        "career_qa": {
+            "examples": 194,
+            "word_overlap_f1_rough": 0.189,
+            "answer_length_vs_reference": 6.68,
+            "note": "read samples by hand"
+        },
+        "job_to_skills": {
+            "examples": 200,
+            "skill_lists": {
+                "examples": 11,
+                "invalid_output": 0.2727,
+                "precision": 0.1158,
+                "recall": 0.2,
+                "f1": 0.1467
+            },
+            "title_and_main_skill": {
+                "examples": 189,
+                "invalid_output": 0.0053,
+                "main_skill_exact": 0.0,
+                "job_title_exact": 0.1587
+            }
+        },
+        "resume_job_matching": {
+            "examples": 200,
+            "invalid_output": 0.025,
+            "accuracy_4_labels": 0.42,
+            "accuracy_3_labels_strong_merged_into_medium": 0.455,
+            "fit_vs_no_fit_accuracy": 0.67,
+            "no_fit_precision": 0.6604,
+            "no_fit_recall": 0.4487
+        },
+        "resume_to_profile": {
+            "examples": 200,
+            "invalid_output": 0.005,
+            "whole_example_exact": 0.655,
+            "job_titles": {
+                "precision": 0.995,
+                "recall": 0.995,
+                "f1": 0.995
+            },
+            "skills": {
+                "precision": 0.8653,
+                "recall": 0.958,
+                "f1": 0.9093
+            },
+            "education": {
+                "precision": 0.9876,
+                "recall": 0.9598,
+                "f1": 0.9735
+            }
+        },
+        "resume_to_skill_area": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "main_skill_exact": 0.02,
+            "years_exact": 0.25,
+            "years_within_1": 0.5
+        },
+        "skill_extraction": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "phrases_skills_and_knowledge": {
+                "precision": 0.2416,
+                "recall": 0.4934,
+                "f1": 0.3244
+            },
+            "skills_only": {
+                "precision": 0.0968,
+                "recall": 0.2587,
+                "f1": 0.1409
+            },
+            "knowledge_only": {
+                "precision": 0.076,
+                "recall": 0.1389,
+                "f1": 0.0982
+            },
+            "whole_example_exact": 0.19,
+            "empty_answers_predicted_empty": 0.24
+        }
+    },
+    "model_labels_in_prompt": {
+        "job_to_skills": {
+            "examples": 189,
+            "skill_lists": {
+                "examples": 0,
+                "invalid_output": null,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            "title_and_main_skill": {
+                "examples": 189,
+                "invalid_output": 0.0,
+                "main_skill_exact": 0.619,
+                "job_title_exact": 0.1693
+            }
+        },
+        "resume_to_skill_area": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "main_skill_exact": 0.635,
+            "years_exact": 0.245,
+            "years_within_1": 0.485
+        }
+    },
+    "baselines": {
+        "matching_majority_label": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "accuracy_4_labels": 0.41,
+            "accuracy_3_labels_strong_merged_into_medium": 0.42,
+            "fit_vs_no_fit_accuracy": 0.61,
+            "no_fit_precision": null,
+            "no_fit_recall": 0.0
+        },
+        "matching_tfidf_similarity": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "accuracy_4_labels": 0.58,
+            "accuracy_3_labels_strong_merged_into_medium": 0.58,
+            "fit_vs_no_fit_accuracy": 0.695,
+            "no_fit_precision": 0.6232,
+            "no_fit_recall": 0.5513
+        },
+        "skill_extraction_lexicon": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "phrases_skills_and_knowledge": {
+                "precision": 0.2143,
+                "recall": 0.2362,
+                "f1": 0.2247
+            },
+            "skills_only": {
+                "precision": 0.1477,
+                "recall": 0.1095,
+                "f1": 0.1257
+            },
+            "knowledge_only": {
+                "precision": 0.2214,
+                "recall": 0.3333,
+                "f1": 0.2661
+            },
+            "whole_example_exact": 0.095,
+            "empty_answers_predicted_empty": 0.26
+        },
+        "job_skills_lexicon_and_keyword": {
+            "examples": 200,
+            "skill_lists": {
+                "examples": 11,
+                "invalid_output": 0.0,
+                "precision": 0.2773,
+                "recall": 0.6,
+                "f1": 0.3793
+            },
+            "title_and_main_skill": {
+                "examples": 189,
+                "invalid_output": 0.0,
+                "main_skill_exact": 0.381,
+                "job_title_exact": 0.0106
+            }
+        },
+        "skill_area_keyword_and_majority_years": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "main_skill_exact": 0.44,
+            "years_exact": 0.145,
+            "years_within_1": 0.38
+        },
+        "profile_copy_skills_only": {
+            "examples": 200,
+            "invalid_output": 0.0,
+            "whole_example_exact": 0.0,
+            "job_titles": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            },
+            "skills": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            },
+            "education": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0
+            }
+        }
+    },
+    "cut_off_share": {
+        "career_qa": 0.923,
+        "job_to_skills": 0.015,
+        "resume_job_matching": 0.025,
+        "resume_to_profile": 0.005,
+        "resume_to_skill_area": 0.0,
+        "skill_extraction": 0.0
+    },
+    "max_new_tokens": {
+        "resume_job_matching": 64,
+        "resume_to_skill_area": 120,
+        "job_to_skills": 300,
+        "resume_to_profile": 160,
+        "skill_extraction": 200,
+        "career_qa": 300
+    },
+    "sample": {
+        "split": "validation",
+        "per_task": 200,
+        "seed": 13
+    }
+}
