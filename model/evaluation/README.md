@@ -6,13 +6,15 @@ Zero-shot baseline for Qwen3-1.7B and data quality checks.
 
 | File | Purpose |
 | --- | --- |
-| `baseline_qwen3.ipynb` | Colab notebook. Rebuilds the dataset from the pinned Hugging Face files, evaluates the untouched model on a fixed validation sample, and compares it with rule-based baselines. |
+| `baseline_qwen3.ipynb` | Notebook for Kaggle or Colab. Rebuilds the dataset from the pinned Hugging Face files, evaluates the untouched model on a fixed validation sample, and compares it with rule-based baselines. |
 | `check_template.py` | Verifies that every training text starts with the exact inference prompt of the Qwen3 chat template. |
 | `audit_*.py` | Read-only dataset checks. Results are written to `../data/manifests/audit/`. See `../data/REBUILD_REPORT.md`. |
 
 ## Baseline notebook
 
-Environment: Google Colab with a T4 GPU. The notebook builds the dataset itself and ends with a SHA-256 check against `../data/manifests/processed_hashes.json`.
+Environment: Kaggle or Google Colab with one GPU (T4 or P100 class) and internet access for the Hugging Face downloads. The notebook builds the dataset itself and verifies it with SHA-256 hashes against `../data/manifests/processed_hashes.json`.
+
+On a two-GPU Kaggle runtime the model is placed on the first GPU only. The notebook stops at the load cell if no GPU is available. Outputs are written to `/kaggle/working` on Kaggle and `/content` on Colab, and downloaded automatically on Colab.
 
 Sections:
 
