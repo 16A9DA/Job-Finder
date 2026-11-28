@@ -1,0 +1,70 @@
+{
+  "datasetmaster/resumes": {
+    "revision": "3a53af8a0ac0eb7a6a0d83aca29d6e3fc103c446",
+    "license": "mit",
+    "files": {
+      "master_resumes.jsonl": {
+        "bytes": 16324910,
+        "sha256": "b8cb2810a5868dc03a6ab4ba49c495316d280996ce28d2ace97be1e0b6bda136"
+      }
+    }
+  },
+  "ahmedheakl/resume-atlas": {
+    "revision": "3f80ca910fa9964890afb7845c09e239d07b9b1d",
+    "license": "mit",
+    "files": {
+      "train.csv": {
+        "bytes": 53573912,
+        "sha256": "c71b0d6d88e75412aefb3998d289e4af8d9c07a9b26e8a974d6a2bac485480c2"
+      }
+    }
+  },
+  "nonameee12233/job-resume-matching": {
+    "revision": "6186dded39f983b96a1a2eb4d1ecf365a90a46f9",
+    "license": "mit",
+    "files": {
+      "cv.csv": {
+        "bytes": 194020617,
+        "sha256": "67c81a4761516113dbebcd8c6acc1b692c4b20e54341187ff864d2d637099640"
+      },
+      "job.csv": {
+        "bytes": 32930476,
+        "sha256": "301a382ebec72d574817cc3d4b9ee34cf08e7f8ecdfa3d373142767fe4f9f789"
+      },
+      "matches.csv": {
+        "bytes": 19704065,
+        "sha256": "4ae60b5b134146235148557268c5e04f1fc5e7579b73c4ab59cb01073bce3338"
+      }
+    }
+  },
+  "lang-uk/recruitment-dataset-job-descriptions-english": {
+    "revision": "b56a6054c10f1266a141e37c8df66c79ff2863af",
+    "license": "mit",
+    "files": {
+      "data/train-00000-of-00001.parquet": {
+        "bytes": 145859589,
+        "sha256": "71dddaf0d9660f34ddf946953b67f54f1e7d60e22dcf9a4b8139b6378b18aab9"
+      }
+    }
+  },
+  "Pradeep016/career-guidance-qa-dataset": {
+    "revision": "892b392cb3471adc5de06204e1db3fdfd4c3c42f",
+    "license": "cc-by-4.0",
+    "files": {
+      "Career QA Dataset.csv": {
+        "bytes": 479187,
+        "sha256": "2363bfda6baa87ae7fed08a478ea703dfa17d012436913f61e27bfd7111015b3"
+      }
+    }
+  },
+  "VamshiSurya/Career-Guidance": {
+    "revision": "aabf99f6003b3c23a847216e4e9e73c1507d9b23",
+    "license": "mit",
+    "files": {
+      "CareerCompassDataset.csv": {
+        "bytes": 467581,
+        "sha256": "7d63ab3bbc86c99c7e1e25de56c071f4fd4ff85577149e6d05a7c69496d694ad"
+      }
+    }
+  }
+}
