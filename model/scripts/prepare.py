@@ -81,7 +81,7 @@ def detok(text):
 
 
 def build_profiles():
-    # structured resume -> resume text (we write it from the fields) -> small profile json
+    # structured resume -> rendered resume text -> small profile json
     out = []
     for line in open(RAW / "datasetmaster__resumes/master_resumes.jsonl"):
         r = json.loads(line)
@@ -146,7 +146,7 @@ def build_job_skills(job_df):
     for _, j in job_df.iterrows():
         desc = clip(scrub(s(j.job_description)), 2000)
         skills = skill_list(j.clean_skills_json)[:15]
-        # keep only skills that are written in the text we show, so the answer can be found in the input
+        # keep only skills written in the shown text, so the answer can be found in the input
         text_norm = norm(desc)
         found = [x for x in skills if norm(x) in text_norm]
         total_skills += len(skills)
@@ -184,7 +184,7 @@ def build_matching(rng):
     job_cat = {r.job_id: s(r.category).upper() or "UNKNOWN" for r in job_df.itertuples()}
 
     # decide the split of every candidate and job first, with the same hash the split script uses.
-    # A pair can only be used when both sides are in the same split, so we pick pairs split by split.
+    # a pair is only valid when both sides are in the same split, so pairs are chosen split by split
     csplit = {c: split_name("r:" + text_key(t, 400)) for c, t in cv.items()}
     jsplit = {j: split_name("j:" + text_key(t[1], 400)) for j, t in jobs.items()}
     matches = matches[[csplit[c] == jsplit[j] for c, j in zip(matches.candidate_id, matches.job_id)]].copy()

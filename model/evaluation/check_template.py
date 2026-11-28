@@ -20,7 +20,7 @@ def main():
 
     for split in SPLITS:
         rows = [json.loads(line) for line in open(PROCESSED / f"{split}.jsonl")]
-        # same template flags we want at training time and at inference time
+        # same template flags for training text and inference prompt
         full = [tok.apply_chat_template(r["messages"], tokenize=False, enable_thinking=False) for r in rows]
         prompt = [tok.apply_chat_template(r["messages"][:2], tokenize=False, add_generation_prompt=True, enable_thinking=False) for r in rows]
         default_full = [tok.apply_chat_template(r["messages"], tokenize=False) for r in rows]

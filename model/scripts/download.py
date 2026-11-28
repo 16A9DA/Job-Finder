@@ -25,7 +25,7 @@ def main():
 
     for entry in approved:
         repo = entry["id"]
-        # pin the exact version, so later edits on the Hub do not change our data
+        # pinned revision, so later edits on the Hub do not change the data
         revision = api.dataset_info(repo).sha
         if not revision:
             raise RuntimeError(f"no revision found for {repo}")
