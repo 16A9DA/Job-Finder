@@ -1,0 +1,120 @@
+{
+  "datasetmaster__resumes/master_resumes.jsonl": {
+    "rows": 4817,
+    "columns": [
+      "personal_info",
+      "experience",
+      "education",
+      "skills",
+      "projects",
+      "certifications",
+      "achievements",
+      "workshops",
+      "publications",
+      "teaching_experience",
+      "internships"
+    ],
+    "empty_cells": 24083,
+    "emails": 4607,
+    "phones": 3349
+  },
+  "ahmedheakl__resume-atlas/train.csv": {
+    "rows": 13389,
+    "columns": [
+      "Category",
+      "Text"
+    ],
+    "empty_cells": 0,
+    "emails": 0,
+    "urls": 0,
+    "phones": 9497
+  },
+  "nonameee12233__job-resume-matching/cv.csv": {
+    "rows": 9544,
+    "columns": [
+      "candidate_id",
+      "resume_text",
+      "clean_skills_json"
+    ],
+    "empty_cells": 0,
+    "emails": 0,
+    "urls": 0,
+    "phones": 0
+  },
+  "nonameee12233__job-resume-matching/job.csv": {
+    "rows": 1167,
+    "columns": [
+      "job_id",
+      "job_title",
+      "job_description",
+      "clean_skills_json"
+    ],
+    "empty_cells": 0,
+    "emails": 152,
+    "urls": 0,
+    "phones": 60
+  },
+  "nonameee12233__job-resume-matching/matches.csv": {
+    "rows": 122560,
+    "columns": [
+      "candidate_id",
+      "job_id",
+      "final_score",
+      "raw_score",
+      "label_strength",
+      "semantic_score",
+      "skill_score",
+      "position_score",
+      "category_score",
+      "experience_score",
+      "education_score",
+      "candidate_rank",
+      "candidate_rank_pct"
+    ],
+    "empty_cells": 0,
+    "emails": 0,
+    "phones": 0
+  },
+  "lang-uk__recruitment-dataset-job-descriptions-english/data/train-00000-of-00001.parquet": {
+    "rows": 141897,
+    "columns": [
+      "Position",
+      "Long Description",
+      "Company Name",
+      "Exp Years",
+      "Primary Keyword",
+      "English Level",
+      "Published",
+      "Long Description_lang",
+      "id",
+      "__index_level_0__"
+    ],
+    "empty_cells": 7539,
+    "emails": 0,
+    "urls": 7169,
+    "phones": 1
+  },
+  "Pradeep016__career-guidance-qa-dataset/Career QA Dataset.csv": {
+    "rows": 1620,
+    "columns": [
+      "role",
+      "question",
+      "answer"
+    ],
+    "empty_cells": 0,
+    "emails": 0,
+    "urls": 0,
+    "phones": 0
+  },
+  "VamshiSurya__Career-Guidance/CareerCompassDataset.csv": {
+    "rows": 1785,
+    "columns": [
+      "instruction",
+      "response"
+    ],
+    "empty_cells": 0,
+    "emails": 0,
+    "urls": 0,
+    "phones": 0
+  }
+}
