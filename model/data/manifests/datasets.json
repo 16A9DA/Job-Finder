@@ -1,0 +1,103 @@
+{
+  "note": "Every entry was checked on 2026-11-28 by reading the dataset card and streaming real rows from the Hugging Face Hub. Row counts come from the Hub. PII scan = regex for emails and phone numbers on the first 100 rows.",
+  "approved": [
+    {
+      "id": "datasetmaster/resumes",
+      "url": "https://huggingface.co/datasets/datasetmaster/resumes",
+      "license": "mit",
+      "files": ["master_resumes.jsonl"],
+      "rows": 4817,
+      "size_mb": 16.3,
+      "tasks": ["resume_to_profile"],
+      "structure": "JSON per line: personal_info, experience, education, skills, projects, certifications, achievements, publications, workshops, internships, teaching_experience",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "5 emails and 48 phone-like strings in first 100 rows. Names are mostly 'Unknown'. Scrubbed in prepare step.",
+      "limitations": "Card says it merges real and synthetic CVs, mix not labelled per row. We have no raw resume text, only the JSON, so the input text is rendered from the JSON. Mostly technical roles."
+    },
+    {
+      "id": "ahmedheakl/resume-atlas",
+      "url": "https://huggingface.co/datasets/ahmedheakl/resume-atlas",
+      "license": "mit",
+      "files": ["train.csv"],
+      "rows": 13389,
+      "size_mb": 53.6,
+      "tasks": ["resume_to_category"],
+      "structure": "Category (string label), Text (resume text)",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "0 emails in first 100 rows. Phone regex hits are digit runs such as years (20162018), not phones.",
+      "limitations": "Text is lowercased with punctuation and digit separators removed, so it reads badly. Good for classification, weak for generation. Only a category label, no structured fields."
+    },
+    {
+      "id": "nonameee12233/job-resume-matching",
+      "url": "https://huggingface.co/datasets/nonameee12233/job-resume-matching",
+      "license": "mit",
+      "files": ["cv.csv", "job.csv", "matches.csv"],
+      "rows": "cv and job and matches tables, see download_log.json",
+      "size_mb": 246.6,
+      "tasks": ["job_to_skills", "resume_job_matching", "skills_gap"],
+      "structure": "cv.csv: candidate_id, resume_text, clean_skills, experience_text, education_text. job.csv: job_id, job_title, category, job_description, clean_skills. matches.csv: candidate_id, job_id, final_score, label_strength and component scores.",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "0 emails in first 100 cv rows. Job text contains company names and a few apply links, scrubbed in prepare step.",
+      "limitations": "Match scores are computed by the authors' formula (semantic, skill, position, category, experience, education), not human labels. They measure agreement with that formula. Skills are keyword extracted. Embedding columns are dropped by our scripts."
+    },
+    {
+      "id": "lang-uk/recruitment-dataset-job-descriptions-english",
+      "url": "https://huggingface.co/datasets/lang-uk/recruitment-dataset-job-descriptions-english",
+      "license": "mit",
+      "files": ["data/train-00000-of-00001.parquet"],
+      "rows": 141897,
+      "size_mb": 145.9,
+      "tasks": ["job_to_skills"],
+      "structure": "Position, Long Description, Company Name, Exp Years, Primary Keyword, English Level, Published, Long Description_lang, id",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "0 emails in first 100 rows. Company names present, dropped by our scripts.",
+      "limitations": "IT jobs only, from one Ukrainian platform (Djinni), 2020 to 2023. Descriptions have many small words removed (for example 'looking long term collaboration'), which hurts fluent generation. Primary Keyword is a single main skill, not a full skill list."
+    },
+    {
+      "id": "Pradeep016/career-guidance-qa-dataset",
+      "url": "https://huggingface.co/datasets/Pradeep016/career-guidance-qa-dataset",
+      "license": "cc-by-4.0",
+      "files": ["Career QA Dataset.csv"],
+      "rows": 1620,
+      "size_mb": 0.5,
+      "tasks": ["career_qa"],
+      "structure": "role, question, answer",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "0 emails and 0 phones in first 100 rows.",
+      "limitations": "Short generic answers, many near-duplicate templates across roles. Origin of answers not documented, looks machine generated. Needs attribution (CC BY 4.0)."
+    },
+    {
+      "id": "VamshiSurya/Career-Guidance",
+      "url": "https://huggingface.co/datasets/VamshiSurya/Career-Guidance",
+      "license": "mit",
+      "files": ["CareerCompassDataset.csv"],
+      "rows": 1785,
+      "size_mb": 0.5,
+      "tasks": ["career_qa"],
+      "structure": "instruction, response",
+      "download_method": "huggingface_hub.hf_hub_download",
+      "pii_scan": "0 emails and 0 phones in first 100 rows.",
+      "limitations": "Focused on AI careers. Origin of responses not documented."
+    }
+  ],
+  "rejected": [
+    {"id": "cnamuangtoun/resume-job-description-fit", "reason": "No license declared. 19 emails in first 100 rows."},
+    {"id": "hetbhagatji09/job-resume-triplets", "reason": "CC BY-SA 4.0 (share-alike) and 14 emails in first 100 rows."},
+    {"id": "karanwadalkar/resume_generation", "reason": "Llama 3.1 community license, not a clean fit. 199 emails and 392 phone-like strings in first 100 rows."},
+    {"id": "opensporks/resumes", "reason": "CC0, but it is the scraped LiveCareer resume set with real-looking resumes. Loader fails (pdf decoding). Same text family as resume-atlas, which we already use."},
+    {"id": "Avik812/Resume_Dataset", "reason": "Copy of the same LiveCareer resume set, with a different license label (cc-by-2.0). Duplicate and unclear provenance."},
+    {"id": "Careerflow/ResumeBench", "reason": "Gated (needs login and accepting terms). Could not inspect rows."},
+    {"id": "md-zain/resume-parser-dataset", "reason": "No license declared. 2.9 GB."},
+    {"id": "mb7419/career-guidance-reddit", "reason": "Reddit posts. Personal stories, platform terms unclear. Not reviewed enough to trust."},
+    {"id": "InHawK/Job-Description-Chat-Dataset", "reason": "Template prompts with many small words removed, repetitive."},
+    {"id": "Rithankoushik/job-description-json", "reason": "Card says 80 pairs but the Hub shows a zip and a single text column. Could not verify the JD to JSON pairs."},
+    {"id": "dhansuhkumar/skill-gap-skills", "reason": "No license declared, tiny."},
+    {"id": "ChristianAR39/resume-feedback", "reason": "No license declared, 9 downloads, unverified."},
+    {"id": "anatiagent/resume-posting-pairs", "reason": "License 'other'. Not clear enough to use."}
+  ],
+  "gaps": [
+    "Resume improvement (rewrite suggestions): no permissive public dataset found.",
+    "Job-specific resume generation: none found with a clean license and no personal data.",
+    "Skills gap: no direct dataset. We derive it from skills lists in nonameee12233/job-resume-matching (job skills minus candidate skills)."
+  ]
+}
