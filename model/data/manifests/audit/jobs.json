@@ -1,0 +1,122 @@
+{
+  "examples_checked": {
+    "job_to_skills": 16144,
+    "resume_job_matching": 10774,
+    "skills_gap": 7339
+  },
+  "id_resolution": {
+    "job_to_skills": {
+      "examples": 16144,
+      "no_id_found": 15000,
+      "one_id": 1144,
+      "many_ids": 0
+    },
+    "resume_job_matching": {
+      "examples": 10774,
+      "no_id_found": 0,
+      "one_id": 10232,
+      "many_ids": 542
+    },
+    "skills_gap": {
+      "examples": 7339,
+      "no_id_found": 0,
+      "one_id": 7339,
+      "many_ids": 0
+    }
+  },
+  "job_ids_in_many_splits_within_task": {
+    "job_to_skills": 0,
+    "resume_job_matching": 508,
+    "skills_gap": 440
+  },
+  "job_ids_total_per_task": {
+    "job_to_skills": 1144,
+    "resume_job_matching": 940,
+    "skills_gap": 833
+  },
+  "job_id_overlap_with_train": {
+    "job_to_skills|validation": {
+      "examples_with_id": 118,
+      "job_in_train_of_job_to_skills": 0,
+      "job_in_train_of_resume_job_matching": 88,
+      "job_in_train_of_skills_gap": 85
+    },
+    "job_to_skills|test": {
+      "examples_with_id": 108,
+      "job_in_train_of_job_to_skills": 0,
+      "job_in_train_of_resume_job_matching": 81,
+      "job_in_train_of_skills_gap": 74
+    },
+    "resume_job_matching|validation": {
+      "examples_with_id": 1075,
+      "job_in_train_of_job_to_skills": 819,
+      "job_in_train_of_resume_job_matching": 1052,
+      "job_in_train_of_skills_gap": 1033
+    },
+    "resume_job_matching|test": {
+      "examples_with_id": 1096,
+      "job_in_train_of_job_to_skills": 841,
+      "job_in_train_of_resume_job_matching": 1057,
+      "job_in_train_of_skills_gap": 1055
+    },
+    "skills_gap|validation": {
+      "examples_with_id": 729,
+      "job_in_train_of_job_to_skills": 573,
+      "job_in_train_of_resume_job_matching": 717,
+      "job_in_train_of_skills_gap": 702
+    },
+    "skills_gap|test": {
+      "examples_with_id": 803,
+      "job_in_train_of_job_to_skills": 622,
+      "job_in_train_of_resume_job_matching": 778,
+      "job_in_train_of_skills_gap": 761
+    }
+  },
+  "job_text_overlap_with_train": {
+    "job_to_skills|validation": {
+      "examples": 1581,
+      "job_text_in_train_of_job_to_skills": 12,
+      "job_text_in_train_of_resume_job_matching": 88
+    },
+    "job_to_skills|test": {
+      "examples": 1625,
+      "job_text_in_train_of_job_to_skills": 14,
+      "job_text_in_train_of_resume_job_matching": 81
+    },
+    "resume_job_matching|validation": {
+      "examples": 1075,
+      "job_text_in_train_of_job_to_skills": 819,
+      "job_text_in_train_of_resume_job_matching": 1052
+    },
+    "resume_job_matching|test": {
+      "examples": 1096,
+      "job_text_in_train_of_job_to_skills": 841,
+      "job_text_in_train_of_resume_job_matching": 1057
+    }
+  },
+  "job_to_skills_answer_visible_in_train_skills_gap_prompts": {
+    "validation": {
+      "job_to_skills_examples_with_id": 118,
+      "answer_is_prefix_of_a_train_gap_prompt": 85,
+      "answer_inside_a_train_gap_prompt": 85
+    },
+    "test": {
+      "job_to_skills_examples_with_id": 108,
+      "answer_is_prefix_of_a_train_gap_prompt": 74,
+      "answer_inside_a_train_gap_prompt": 74
+    }
+  },
+  "job_to_skills_repeated_job_text": {
+    "nonameee12233/job-resume-matching": {
+      "examples": 1144,
+      "unique_texts": 1111,
+      "texts_used_more_than_once": 24
+    },
+    "lang-uk/recruitment-dataset": {
+      "examples": 15000,
+      "unique_texts": 14958,
+      "texts_used_more_than_once": 39
+    }
+  },
+  "job_text_shared_between_sources": 0
+}
