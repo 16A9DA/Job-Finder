@@ -68,15 +68,15 @@ def main():
     import torch
     from transformers import AutoModelForCausalLM
 
-    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-    # the T4 has no bfloat16, so use float16 on gpu, float32 on cpu
-    dtype = torch.float16 if device in ("cuda", "mps") else torch.float32
-    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype).to(device)
+    # same loading as the Colab check cell: float16 (the T4 has no bfloat16), placed on the gpu automatically
+    dtype = torch.float16 if torch.cuda.is_available() else torch.float32
+    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype, device_map="auto")
     if args.adapter:
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(model, args.adapter)
     model.eval()
+    device = model.device
     print("device", device, "dtype", dtype)
 
     out_path = Path(args.out)

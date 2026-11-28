@@ -39,6 +39,27 @@ Rebuild the data. It downloads about 600 MB from Hugging Face.
 
 The last command must print `identical` three times. If it says `DIFFERENT`, the library versions changed the split slightly. Then compare the line counts (41616, 6249, 6159) and tell me before using the results.
 
+Check that the model loads on the T4. This downloads about 3.4 GB the first time and the run below reuses it.
+
+```python
+from transformers import AutoTokenizer, AutoModelForCausalLM
+import torch
+
+model_name = "Qwen/Qwen3-1.7B"
+
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+model = AutoModelForCausalLM.from_pretrained(
+    model_name,
+    torch_dtype=torch.float16,
+    device_map="auto"
+)
+
+print("Qwen loaded successfully!")
+```
+
+If this cell fails, fix it first, because `run_model.py` loads the model the same way. Free the GPU memory before the next command by running `del model` and `torch.cuda.empty_cache()` in a cell, or by restarting the runtime.
+
 Run the untouched model on 200 examples per task from validation, then score it.
 
 ```bash
