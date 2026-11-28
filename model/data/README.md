@@ -51,6 +51,8 @@ Details, row counts and the reasons for every rejected dataset are in `manifests
 | Pradeep016/career-guidance-qa-dataset | CC BY 4.0 | Career questions and answers |
 | VamshiSurya/Career-Guidance | MIT | Career questions and answers |
 
+Source note: about 95 percent of the profiles in `datasetmaster/resumes` are templated. Their 38,249 duty sentences contain only 522 distinct values, the company names look generated, and most project descriptions are random words. About 200 profiles look like real resumes. The `resume_to_profile` task and the synthetic resume data therefore teach format and extraction, not realistic careers.
+
 ahmedheakl/resume-atlas was dropped after the audit (contact data left in its text). CC BY 4.0 sources need attribution in any publication of the model. Cite the SkillSpan paper (Zhang et al., NAACL 2022).
 
 ## Tasks and size
