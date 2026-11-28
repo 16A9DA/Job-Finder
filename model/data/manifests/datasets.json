@@ -11,8 +11,8 @@
       "tasks": ["resume_to_profile"],
       "structure": "JSON per line: personal_info, experience, education, skills, projects, certifications, achievements, publications, workshops, internships, teaching_experience",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "5 emails and 48 phone-like strings in first 100 rows. Names are mostly 'Unknown'. Scrubbed in prepare step.",
-      "limitations": "Card says it merges real and synthetic CVs, mix not labelled per row. We have no raw resume text, only the JSON, so the input text is rendered from the JSON. Mostly technical roles."
+      "pii_scan": "Full file scan: 4607 rows have an email field. About 4600 use example.com, example.org or example.net, so they are synthetic. 7 look real (one person, city.ac.uk). No emails outside personal_info. Our scripts never read personal_info and scrub all other text.",
+      "limitations": "Card says it merges real and synthetic CVs, mix is not labelled per row. The email check suggests about 95 percent synthetic. We have no raw resume text, only the JSON, so the input text is rendered from the JSON. Mostly technical roles."
     },
     {
       "id": "ahmedheakl/resume-atlas",
@@ -24,7 +24,7 @@
       "tasks": ["resume_to_category"],
       "structure": "Category (string label), Text (resume text)",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "0 emails in first 100 rows. Phone regex hits are digit runs such as years (20162018), not phones.",
+      "pii_scan": "Full file scan: 0 emails. Phone pattern matches in about 9500 places, the ones we looked at are placeholder numbers (555, 123 4567890, 999 999 9999). Scrubbed anyway.",
       "limitations": "Text is lowercased with punctuation and digit separators removed, so it reads badly. Good for classification, weak for generation. Only a category label, no structured fields."
     },
     {
@@ -37,7 +37,7 @@
       "tasks": ["job_to_skills", "resume_job_matching", "skills_gap"],
       "structure": "cv.csv: candidate_id, resume_text, clean_skills, experience_text, education_text. job.csv: job_id, job_title, category, job_description, clean_skills. matches.csv: candidate_id, job_id, final_score, label_strength and component scores.",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "0 emails in first 100 cv rows. Job text contains company names and a few apply links, scrubbed in prepare step.",
+      "pii_scan": "Full file scan: cv.csv 0 emails and 0 phones. job.csv has 152 emails and 60 phones, these are recruiter contacts inside job posts. Scrubbed in prepare step.",
       "limitations": "Match scores are computed by the authors' formula (semantic, skill, position, category, experience, education), not human labels. They measure agreement with that formula. Skills are keyword extracted. Embedding columns are dropped by our scripts."
     },
     {
