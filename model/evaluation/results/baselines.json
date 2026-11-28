@@ -1,0 +1,316 @@
+{
+  "validation": {
+    "matching_majority_label": {
+      "scores": {
+        "resume_job_matching": {
+          "examples": 1719,
+          "invalid_output": 0.0,
+          "accuracy_4_labels": 0.3729,
+          "accuracy_3_labels_strong_merged_into_medium": 0.3764,
+          "fit_vs_no_fit_accuracy": 0.587,
+          "no_fit_precision": null,
+          "no_fit_recall": 0.0
+        }
+      },
+      "info": {
+        "label": "medium_fit"
+      }
+    },
+    "matching_tfidf_similarity": {
+      "scores": {
+        "resume_job_matching": {
+          "examples": 1719,
+          "invalid_output": 0.0,
+          "accuracy_4_labels": 0.5404,
+          "accuracy_3_labels_strong_merged_into_medium": 0.5422,
+          "fit_vs_no_fit_accuracy": 0.708,
+          "no_fit_precision": 0.6775,
+          "no_fit_recall": 0.5592
+        }
+      },
+      "info": {
+        "train_accuracy_3_labels": 0.5053,
+        "cuts": [
+          0.0287,
+          0.038
+        ]
+      }
+    },
+    "skill_extraction_empty_answer": {
+      "scores": {
+        "skill_extraction": {
+          "examples": 1068,
+          "invalid_output": 0.0,
+          "phrases_skills_and_knowledge": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "skills_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "knowledge_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "whole_example_exact": 0.221,
+          "empty_answers_predicted_empty": 1.0
+        }
+      },
+      "info": {}
+    },
+    "skill_extraction_lexicon_from_train": {
+      "scores": {
+        "skill_extraction": {
+          "examples": 1068,
+          "invalid_output": 0.0,
+          "phrases_skills_and_knowledge": {
+            "precision": 0.2375,
+            "recall": 0.2753,
+            "f1": 0.255
+          },
+          "skills_only": {
+            "precision": 0.1665,
+            "recall": 0.1257,
+            "f1": 0.1432
+          },
+          "knowledge_only": {
+            "precision": 0.2549,
+            "recall": 0.4062,
+            "f1": 0.3132
+          },
+          "whole_example_exact": 0.1236,
+          "empty_answers_predicted_empty": 0.322
+        }
+      },
+      "info": {
+        "lexicon_size": 2927
+      }
+    },
+    "job_to_skills_lexicon_and_keyword": {
+      "scores": {
+        "job_to_skills": {
+          "examples": 1553,
+          "skill_lists": {
+            "examples": 67,
+            "invalid_output": 0.0,
+            "precision": 0.2881,
+            "recall": 0.6114,
+            "f1": 0.3916
+          },
+          "title_and_main_skill": {
+            "examples": 1486,
+            "invalid_output": 0.0,
+            "main_skill_exact": 0.4098,
+            "job_title_exact": 0.0114
+          }
+        }
+      },
+      "info": {
+        "known_list_skills": 1621,
+        "known_main_skills": 41
+      }
+    },
+    "skill_area_keyword_and_majority_years": {
+      "scores": {
+        "resume_to_skill_area": {
+          "examples": 1228,
+          "invalid_output": 0.0,
+          "main_skill_exact": 0.4943,
+          "years_exact": 0.0993,
+          "years_within_1": 0.3184
+        }
+      },
+      "info": {
+        "most_common_years": 3
+      }
+    },
+    "profile_copy_rules": {
+      "scores": {
+        "resume_to_profile": {
+          "examples": 487,
+          "invalid_output": 0.0,
+          "whole_example_exact": 0.0,
+          "job_titles": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "skills": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "education": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "info": {
+        "note": "copies the skills list only, titles and education are left empty"
+      }
+    }
+  },
+  "test": {
+    "matching_majority_label": {
+      "scores": {
+        "resume_job_matching": {
+          "examples": 1670,
+          "invalid_output": 0.0,
+          "accuracy_4_labels": 0.3545,
+          "accuracy_3_labels_strong_merged_into_medium": 0.3605,
+          "fit_vs_no_fit_accuracy": 0.5766,
+          "no_fit_precision": null,
+          "no_fit_recall": 0.0
+        }
+      },
+      "info": {
+        "label": "medium_fit"
+      }
+    },
+    "matching_tfidf_similarity": {
+      "scores": {
+        "resume_job_matching": {
+          "examples": 1670,
+          "invalid_output": 0.0,
+          "accuracy_4_labels": 0.5257,
+          "accuracy_3_labels_strong_merged_into_medium": 0.5311,
+          "fit_vs_no_fit_accuracy": 0.7323,
+          "no_fit_precision": 0.7579,
+          "no_fit_recall": 0.5403
+        }
+      },
+      "info": {
+        "train_accuracy_3_labels": 0.5053,
+        "cuts": [
+          0.0287,
+          0.038
+        ]
+      }
+    },
+    "skill_extraction_empty_answer": {
+      "scores": {
+        "skill_extraction": {
+          "examples": 1038,
+          "invalid_output": 0.0,
+          "phrases_skills_and_knowledge": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "skills_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "knowledge_only": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "whole_example_exact": 0.2274,
+          "empty_answers_predicted_empty": 1.0
+        }
+      },
+      "info": {}
+    },
+    "skill_extraction_lexicon_from_train": {
+      "scores": {
+        "skill_extraction": {
+          "examples": 1038,
+          "invalid_output": 0.0,
+          "phrases_skills_and_knowledge": {
+            "precision": 0.2618,
+            "recall": 0.2876,
+            "f1": 0.2741
+          },
+          "skills_only": {
+            "precision": 0.1781,
+            "recall": 0.1191,
+            "f1": 0.1428
+          },
+          "knowledge_only": {
+            "precision": 0.2768,
+            "recall": 0.44,
+            "f1": 0.3398
+          },
+          "whole_example_exact": 0.1484,
+          "empty_answers_predicted_empty": 0.3432
+        }
+      },
+      "info": {
+        "lexicon_size": 2927
+      }
+    },
+    "job_to_skills_lexicon_and_keyword": {
+      "scores": {
+        "job_to_skills": {
+          "examples": 1611,
+          "skill_lists": {
+            "examples": 89,
+            "invalid_output": 0.0,
+            "precision": 0.3274,
+            "recall": 0.6633,
+            "f1": 0.4384
+          },
+          "title_and_main_skill": {
+            "examples": 1522,
+            "invalid_output": 0.0,
+            "main_skill_exact": 0.4021,
+            "job_title_exact": 0.0118
+          }
+        }
+      },
+      "info": {
+        "known_list_skills": 1621,
+        "known_main_skills": 41
+      }
+    },
+    "skill_area_keyword_and_majority_years": {
+      "scores": {
+        "resume_to_skill_area": {
+          "examples": 1199,
+          "invalid_output": 0.0,
+          "main_skill_exact": 0.4587,
+          "years_exact": 0.0951,
+          "years_within_1": 0.3294
+        }
+      },
+      "info": {
+        "most_common_years": 3
+      }
+    },
+    "profile_copy_rules": {
+      "scores": {
+        "resume_to_profile": {
+          "examples": 481,
+          "invalid_output": 0.0,
+          "whole_example_exact": 0.0,
+          "job_titles": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "skills": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "education": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "info": {
+        "note": "copies the skills list only, titles and education are left empty"
+      }
+    }
+  }
+}
