@@ -23,3 +23,17 @@ dist/
 .ipynb_checkpoints/
 db.sqlite3
 staticfiles/
+
+# model data (keep large and derived data out of git, scripts rebuild it)
+model/data/raw/*
+model/data/interim/*
+model/data/processed/*
+!model/data/*/.gitkeep
+
+# model weights and training output
+*.safetensors
+*.gguf
+*.pt
+*.ckpt
+model/training/outputs/
+model/training/checkpoints/
