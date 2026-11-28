@@ -9,16 +9,6 @@
       }
     }
   },
-  "ahmedheakl/resume-atlas": {
-    "revision": "3f80ca910fa9964890afb7845c09e239d07b9b1d",
-    "license": "mit",
-    "files": {
-      "train.csv": {
-        "bytes": 53573912,
-        "sha256": "c71b0d6d88e75412aefb3998d289e4af8d9c07a9b26e8a974d6a2bac485480c2"
-      }
-    }
-  },
   "nonameee12233/job-resume-matching": {
     "revision": "6186dded39f983b96a1a2eb4d1ecf365a90a46f9",
     "license": "mit",
@@ -64,6 +54,34 @@
       "CareerCompassDataset.csv": {
         "bytes": 467581,
         "sha256": "7d63ab3bbc86c99c7e1e25de56c071f4fd4ff85577149e6d05a7c69496d694ad"
+      }
+    }
+  },
+  "jjzha/skillspan": {
+    "revision": "33062e6bd0e03a5e01ae299ce0518f4613ef4298",
+    "license": "cc-by-4.0",
+    "files": {
+      "train.json": {
+        "bytes": 2207996,
+        "sha256": "5e884c3426087d14fc437d328eb72132082edbfe1e776292ae0e6e9b36c1e1f6"
+      },
+      "dev.json": {
+        "bytes": 1036099,
+        "sha256": "3732937c6869fe191c749b4efe7ffd597ce84eea1192f09b7fe3bd1eb459e2b4"
+      },
+      "test.json": {
+        "bytes": 1116219,
+        "sha256": "8438eda34939a5877b984ea5daf9e6ff39b2d5c7e3d73cca0499d3de3784d24a"
+      }
+    }
+  },
+  "lang-uk/recruitment-dataset-candidate-profiles-english": {
+    "revision": "86255174c6c378a2b52cd7e81d79002c64d899a6",
+    "license": "mit",
+    "files": {
+      "data/train-00000-of-00001.parquet": {
+        "bytes": 237415736,
+        "sha256": "a7b1378e0b231507c377659bf2c80fa4ba60c4e31e1107b13425d103879ecc3b"
       }
     }
   }
