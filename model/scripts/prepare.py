@@ -4,11 +4,13 @@ import re
 import numpy as np
 import pandas as pd
 
-from common import INTERIM, MANIFESTS, RAW, SOCIAL, clip, scrub
+from common import INTERIM, MANIFESTS, RAW, SOCIAL, clip, scrub, split_name, text_key
 
 SEED = 13
 NONAME = RAW / "nonameee12233__job-resume-matching"
 FIT_NAME = {"strong_positive": "strong_fit", "medium_positive": "medium_fit", "weak_positive": "weak_fit"}
+# every distinct resume and job text, saved once so the examples only carry a short key
+POOLS = {"resume": {}, "job": {}}
 
 
 def s(value):
@@ -18,9 +20,14 @@ def s(value):
 
 def example(task, source, user, assistant, resume=None, job=None, group=None, split=None):
     # resume, job and group are only used later to keep related examples in one split
+    keys = {}
+    for kind, text in (("resume", resume), ("job", job)):
+        if text:
+            keys[kind] = text_key(text, 400)
+            POOLS[kind][keys[kind]] = text
     return {
         "task": task, "source": source, "user": user, "assistant": assistant,
-        "resume_text": resume, "job_text": job, "group": group, "fixed_split": split,
+        "resume_key": keys.get("resume"), "job_key": keys.get("job"), "group": group, "fixed_split": split,
     }
 
 
@@ -176,33 +183,46 @@ def build_matching(rng):
     cand_cat = {r.candidate_id: s(r.inferred_category).upper() or "UNKNOWN" for r in cv_df.itertuples()}
     job_cat = {r.job_id: s(r.category).upper() or "UNKNOWN" for r in job_df.itertuples()}
 
-    # positives: keep all strong pairs, sample the other two because they are much bigger
+    # decide the split of every candidate and job first, with the same hash the split script uses.
+    # A pair can only be used when both sides are in the same split, so we pick pairs split by split.
+    csplit = {c: split_name("r:" + text_key(t, 400)) for c, t in cv.items()}
+    jsplit = {j: split_name("j:" + text_key(t[1], 400)) for j, t in jobs.items()}
+    matches = matches[[csplit[c] == jsplit[j] for c, j in zip(matches.candidate_id, matches.job_id)]].copy()
+    matches["split"] = [csplit[c] for c in matches.candidate_id]
+
+    # positives: train is capped, validation and test use every pair that exists
+    quota = {"strong_positive": None, "medium_positive": 4000, "weak_positive": 4000}
     parts = []
-    for label, n in [("strong_positive", None), ("medium_positive", 6000), ("weak_positive", 6000)]:
-        rows = matches[matches.label_strength == label]
-        parts.append(rows if n is None else rows.sample(min(n, len(rows)), random_state=SEED))
-    pairs = [(r.candidate_id, r.job_id, FIT_NAME[r.label_strength]) for r in pd.concat(parts).itertuples()]
+    for split in ["train", "validation", "test"]:
+        for label, n in quota.items():
+            rows = matches[(matches.split == split) & (matches.label_strength == label)]
+            take = rows if split != "train" or n is None else rows.sample(min(n, len(rows)), random_state=SEED)
+            parts.append(take.assign(split=split))
+    pairs = [(r.candidate_id, r.job_id, FIT_NAME[r.label_strength], r.split) for r in pd.concat(parts).itertuples()]
 
     # negatives: a candidate and a job with no skill in common, not listed as a match.
     # Half come from different categories and half from the same category. If all were
     # cross category the model could learn "different category means no fit" and skip the text.
     # These are derived, not human labelled.
     known = set(zip(matches.candidate_id, matches.job_id))
-    cand_ids, job_ids = list(cv), list(jobs)
-    negatives = {"different": set(), "same": set()}
-    tries = 0
-    while min(len(v) for v in negatives.values()) < 3000 and tries < 2000000:
-        tries += 1
-        c, j = cand_ids[rng.integers(len(cand_ids))], job_ids[rng.integers(len(job_ids))]
-        if (c, j) in known or "UNKNOWN" in (cand_cat[c], job_cat[j]) or (cand_skills[c] & job_skills[j]):
-            continue
-        kind = "same" if cand_cat[c] == job_cat[j] else "different"
-        if len(negatives[kind]) < 3000:
-            negatives[kind].add((c, j))
-    pairs += [(c, j, "no_fit") for kind in negatives for c, j in sorted(negatives[kind])]
+    per_kind = {"train": 2000, "validation": 400, "test": 400}
+    for split, want in per_kind.items():
+        cand_ids = [c for c in cv if csplit[c] == split]
+        job_ids = [j for j in jobs if jsplit[j] == split]
+        found = {"different": set(), "same": set()}
+        tries = 0
+        while min(len(v) for v in found.values()) < want and tries < 3000000:
+            tries += 1
+            c, j = cand_ids[rng.integers(len(cand_ids))], job_ids[rng.integers(len(job_ids))]
+            if (c, j) in known or "UNKNOWN" in (cand_cat[c], job_cat[j]) or (cand_skills[c] & job_skills[j]):
+                continue
+            kind = "same" if cand_cat[c] == job_cat[j] else "different"
+            if len(found[kind]) < want:
+                found[kind].add((c, j))
+        pairs += [(c, j, "no_fit", split) for kind in found for c, j in sorted(found[kind])]
 
-    out, cross = [], {}
-    for c, j, label in pairs:
+    out, cross, by_split = [], {}, {}
+    for c, j, label, split in pairs:
         title, desc = jobs[j]
         user = (
             "Rate how well this resume fits the job. Answer with JSON: fit is one of no_fit, weak_fit, medium_fit or strong_fit.\n\n"
@@ -212,7 +232,10 @@ def build_matching(rng):
         stat = cross.setdefault(label, [0, 0])
         stat[0] += 1
         stat[1] += cand_cat[c] != job_cat[j]
+        by_split.setdefault(split, {}).setdefault(label, 0)
+        by_split[split][label] += 1
     info = {label: {"pairs": n, "different_category_share": round(d / n, 3)} for label, (n, d) in cross.items()}
+    info["by_split"] = by_split
     return out, info
 
 
@@ -332,6 +355,7 @@ def main():
         "career_qa": finish("career_qa", build_qa()),
     }
     stats["details"] = {"job_to_skills": job_info, "matching_pairs_built": matching_info, "skillspan": span_info}
+    (INTERIM / "pools.json").write_text(json.dumps(POOLS))
     (MANIFESTS / "prepare_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 

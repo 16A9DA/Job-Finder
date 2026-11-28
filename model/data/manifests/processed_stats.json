@@ -1,51 +1,62 @@
 {
+  "groups": {
+    "resume_texts": 24279,
+    "resume_groups": 23386,
+    "job_texts": 16067,
+    "job_groups": 16014
+  },
+  "dropped_cross_split_pairs": {
+    "resume_job_matching": 593
+  },
   "removed_for_overlap": {},
   "leakage_check": {
-    "groups_in_many_splits": 0,
+    "resume_groups_in_many_splits": 0,
+    "job_groups_in_many_splits": 0,
+    "questions_in_many_splits": 0,
     "user_texts_in_many_splits": 0
   },
   "splits": {
     "train": {
-      "examples": 41999,
+      "examples": 41698,
       "by_task": {
-        "career_qa": 1408,
-        "job_to_skills": 12938,
-        "resume_job_matching": 8603,
-        "resume_to_category": 9435,
-        "resume_to_profile": 3808,
-        "skills_gap": 5807
+        "career_qa": 1410,
+        "job_to_skills": 12618,
+        "resume_job_matching": 12475,
+        "resume_to_profile": 3771,
+        "resume_to_skill_area": 9571,
+        "skill_extraction": 1853
       },
-      "approx_tokens_median": 506,
-      "approx_tokens_p95": 803,
-      "approx_tokens_max": 832
+      "approx_tokens_median": 423,
+      "approx_tokens_p95": 794,
+      "approx_tokens_max": 1557
     },
     "validation": {
-      "examples": 5190,
+      "examples": 6248,
       "by_task": {
-        "career_qa": 176,
-        "job_to_skills": 1581,
-        "resume_job_matching": 1075,
-        "resume_to_category": 1165,
-        "resume_to_profile": 464,
-        "skills_gap": 729
+        "career_qa": 194,
+        "job_to_skills": 1553,
+        "resume_job_matching": 1719,
+        "resume_to_profile": 487,
+        "resume_to_skill_area": 1228,
+        "skill_extraction": 1067
       },
-      "approx_tokens_median": 501,
-      "approx_tokens_p95": 803,
-      "approx_tokens_max": 823
+      "approx_tokens_median": 342,
+      "approx_tokens_p95": 794,
+      "approx_tokens_max": 811
     },
     "test": {
-      "examples": 5456,
+      "examples": 6160,
       "by_task": {
-        "career_qa": 180,
-        "job_to_skills": 1625,
-        "resume_job_matching": 1096,
-        "resume_to_category": 1285,
-        "resume_to_profile": 467,
-        "skills_gap": 803
+        "career_qa": 160,
+        "job_to_skills": 1611,
+        "resume_job_matching": 1670,
+        "resume_to_profile": 481,
+        "resume_to_skill_area": 1199,
+        "skill_extraction": 1039
       },
-      "approx_tokens_median": 509,
-      "approx_tokens_p95": 803,
-      "approx_tokens_max": 820
+      "approx_tokens_median": 342,
+      "approx_tokens_p95": 792,
+      "approx_tokens_max": 805
     }
   }
 }

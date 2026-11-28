@@ -21,18 +21,18 @@
     "kept": 15782
   },
   "resume_job_matching": {
-    "built": 18774,
+    "built": 16464,
     "invalid": 0,
-    "duplicate": 0,
-    "conflict": 0,
-    "kept": 18774
+    "duplicate": 5,
+    "conflict": 2,
+    "kept": 16457
   },
   "skill_extraction": {
     "built": 4139,
     "invalid": 0,
-    "duplicate": 150,
-    "conflict": 50,
-    "kept": 3939
+    "duplicate": 128,
+    "conflict": 52,
+    "kept": 3959
   },
   "career_qa": {
     "built": 3405,
@@ -48,20 +48,40 @@
     },
     "matching_pairs_built": {
       "strong_fit": {
-        "pairs": 774,
-        "different_category_share": 0.047
+        "pairs": 525,
+        "different_category_share": 0.044
       },
       "medium_fit": {
-        "pairs": 6000,
-        "different_category_share": 0.07
+        "pairs": 5513,
+        "different_category_share": 0.077
       },
       "weak_fit": {
-        "pairs": 6000,
-        "different_category_share": 0.179
+        "pairs": 4826,
+        "different_category_share": 0.165
       },
       "no_fit": {
-        "pairs": 6000,
+        "pairs": 5600,
         "different_category_share": 0.5
+      },
+      "by_split": {
+        "train": {
+          "strong_fit": 506,
+          "medium_fit": 4000,
+          "weak_fit": 4000,
+          "no_fit": 4000
+        },
+        "validation": {
+          "strong_fit": 9,
+          "medium_fit": 797,
+          "weak_fit": 429,
+          "no_fit": 800
+        },
+        "test": {
+          "strong_fit": 10,
+          "medium_fit": 716,
+          "weak_fit": 397,
+          "no_fit": 800
+        }
       }
     },
     "skillspan": {

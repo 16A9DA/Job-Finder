@@ -54,6 +54,12 @@ def bucket(group_key):
     return int(hashlib.sha1(str(group_key).encode()).hexdigest(), 16) % 100
 
 
+def split_name(node):
+    # 80 percent train, 10 percent validation, 10 percent test
+    b = bucket(node)
+    return "train" if b < 80 else "validation" if b < 90 else "test"
+
+
 def clusters(texts, threshold=0.9):
     # groups texts that are near copies of each other (word cosine similarity)
     # texts: dict key -> text. returns dict key -> cluster id (the smallest key in the cluster)
