@@ -4,7 +4,7 @@ Date of review: 2026-11-28. Scope: dataset research, collection and preparation 
 
 ## 1. Method
 
-1. Searched the Hugging Face Hub (API search by keyword, sorted by downloads) for resume, job description, matching, career guidance, skill gap and resume generation data. About 150 candidates appeared.
+1. Searched the Hugging Face Hub (API search by keyword, sorted by downloads) for resume, job description, matching, career guidance, skill gap and resume generation data. Over 100 distinct candidates appeared.
 2. Shortlisted 19. For each one I read the dataset card, checked the license field, and streamed real rows to see the columns and sample values. The card alone was never trusted.
 3. Scanned for emails and phone numbers. First on 100 rows, then on the full files for the approved ones.
 4. Approved 6 datasets and rejected 13, each with a written reason in `manifests/datasets.json`.
