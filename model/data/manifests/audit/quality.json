@@ -1,352 +1,301 @@
 {
-  "category": {
-    "train": {
-      "classes": 43,
-      "majority": "Education",
-      "majority_share": 0.032,
-      "smallest": 37,
-      "largest": 300,
-      "ratio_largest_to_smallest": 8.1,
-      "counts": {
-        "Education": 300,
-        "Electrical Engineering": 291,
-        "Consultant": 276,
-        "Digital Media": 272,
-        "Sales": 269,
-        "Finance": 268,
-        "Operations Manager": 266,
-        "Accountant": 263,
-        "Aviation": 262,
-        "Mechanical Engineer": 260,
-        "Testing": 259,
-        "Apparel": 257,
-        "Building and Construction": 256,
-        "Management": 251,
-        "Business Analyst": 248,
-        "Human Resources": 247,
-        "Civil Engineer": 243,
-        "Health and Fitness": 241,
-        "Public Relations": 240,
-        "Automobile": 235,
-        "Architecture": 234,
-        "Network Security Engineer": 232,
-        "Banking": 230,
-        "Java Developer": 229,
-        "Advocate": 222,
-        "SAP Developer": 222,
-        "DotNet Developer": 216,
-        "Web Designing": 212,
-        "Data Science": 205,
-        "Information Technology": 204,
-        "PMO": 199,
-        "DevOps": 196,
-        "Arts": 194,
-        "SQL Developer": 188,
-        "ETL Developer": 186,
-        "Agriculture": 184,
-        "Designing": 179,
-        "Database": 163,
-        "BPO": 160,
-        "Python Developer": 141,
-        "Food and Beverages": 112,
-        "React Developer": 86,
-        "Blockchain": 37
-      }
-    },
-    "validation": {
-      "classes": 43,
-      "majority": "SQL Developer",
-      "majority_share": 0.035,
-      "smallest": 1,
-      "largest": 41,
-      "ratio_largest_to_smallest": 41.0,
-      "counts": {
-        "SQL Developer": 41,
-        "SAP Developer": 38,
-        "Network Security Engineer": 36,
-        "Sales": 36,
-        "Architecture": 35,
-        "Education": 35,
-        "Mechanical Engineer": 35,
-        "Public Relations": 35,
-        "Aviation": 34,
-        "Digital Media": 33,
-        "Electrical Engineering": 33,
-        "Operations Manager": 33,
-        "Web Designing": 33,
-        "Accountant": 32,
-        "Advocate": 31,
-        "Human Resources": 31,
-        "Building and Construction": 30,
-        "Consultant": 30,
-        "Designing": 30,
-        "Banking": 28,
-        "Civil Engineer": 28,
-        "Apparel": 27,
-        "Automobile": 27,
-        "Business Analyst": 27,
-        "ETL Developer": 27,
-        "Testing": 27,
-        "Finance": 26,
-        "Health and Fitness": 26,
-        "Java Developer": 26,
-        "Data Science": 25,
-        "Information Technology": 25,
-        "Arts": 24,
-        "DotNet Developer": 24,
-        "Management": 24,
-        "PMO": 23,
-        "Database": 21,
-        "Agriculture": 20,
-        "Food and Beverages": 17,
-        "BPO": 16,
-        "DevOps": 16,
-        "Python Developer": 13,
-        "React Developer": 6,
-        "Blockchain": 1
-      }
-    },
-    "test": {
-      "classes": 43,
-      "majority": "Education",
-      "majority_share": 0.041,
-      "smallest": 4,
-      "largest": 53,
-      "ratio_largest_to_smallest": 13.2,
-      "counts": {
-        "Education": 53,
-        "Building and Construction": 46,
-        "Data Science": 43,
-        "Accountant": 41,
-        "Management": 41,
-        "Mechanical Engineer": 39,
-        "Automobile": 38,
-        "Network Security Engineer": 38,
-        "Sales": 37,
-        "Consultant": 36,
-        "Civil Engineer": 35,
-        "Finance": 35,
-        "Business Analyst": 34,
-        "Electrical Engineering": 34,
-        "Public Relations": 34,
-        "Testing": 34,
-        "Digital Media": 33,
-        "Banking": 32,
-        "DevOps": 32,
-        "Java Developer": 32,
-        "Web Designing": 32,
-        "Architecture": 31,
-        "Aviation": 31,
-        "Arts": 30,
-        "DotNet Developer": 30,
-        "Health and Fitness": 28,
-        "Information Technology": 28,
-        "Advocate": 27,
-        "Apparel": 27,
-        "Designing": 27,
-        "Operations Manager": 27,
-        "Human Resources": 25,
-        "PMO": 23,
-        "SAP Developer": 23,
-        "Agriculture": 22,
-        "BPO": 20,
-        "Database": 20,
-        "ETL Developer": 20,
-        "SQL Developer": 20,
-        "Python Developer": 16,
-        "Food and Beverages": 15,
-        "React Developer": 12,
-        "Blockchain": 4
-      }
-    },
-    "classes_missing_from_test": [],
-    "classes_missing_from_validation": []
-  },
   "matching_fit": {
     "train": {
-      "classes": 3,
-      "majority": "weak_positive",
-      "majority_share": 0.464,
-      "smallest": 632,
-      "largest": 3990,
-      "ratio_largest_to_smallest": 6.3,
-      "counts": {
-        "weak_positive": 3990,
-        "medium_positive": 3981,
-        "strong_positive": 632
-      }
+      "strong_fit": 506,
+      "medium_fit": 3993,
+      "weak_fit": 3992,
+      "no_fit": 3984
     },
     "validation": {
-      "classes": 3,
-      "majority": "medium_positive",
-      "majority_share": 0.472,
-      "smallest": 66,
-      "largest": 507,
-      "ratio_largest_to_smallest": 7.7,
-      "counts": {
-        "medium_positive": 507,
-        "weak_positive": 502,
-        "strong_positive": 66
-      }
+      "strong_fit": 6,
+      "medium_fit": 641,
+      "weak_fit": 362,
+      "no_fit": 710
     },
     "test": {
-      "classes": 3,
-      "majority": "medium_positive",
-      "majority_share": 0.467,
-      "smallest": 76,
-      "largest": 512,
-      "ratio_largest_to_smallest": 6.7,
-      "counts": {
-        "medium_positive": 512,
-        "weak_positive": 508,
-        "strong_positive": 76
-      }
+      "strong_fit": 10,
+      "medium_fit": 592,
+      "weak_fit": 361,
+      "no_fit": 707
     }
   },
-  "matching_score_by_fit": {
-    "medium_positive": {
-      "min": 0.58,
-      "max": 0.68,
-      "mean": 0.608
+  "matching_fit_majority_share": {
+    "train": 0.32,
+    "validation": 0.413,
+    "test": 0.423
+  },
+  "skill_extraction": {
+    "train": {
+      "examples": 1853,
+      "empty_share": 0.226,
+      "skill_phrases": 2172,
+      "knowledge_phrases": 2764,
+      "phrases_not_found_in_sentence": 0,
+      "median_phrase_words": 2
     },
-    "strong_positive": {
-      "min": 0.68,
-      "max": 0.76,
-      "mean": 0.696
+    "validation": {
+      "examples": 1067,
+      "empty_share": 0.22,
+      "skill_phrases": 1042,
+      "knowledge_phrases": 973,
+      "phrases_not_found_in_sentence": 0,
+      "median_phrase_words": 2
     },
-    "weak_positive": {
-      "min": 0.43,
-      "max": 0.58,
-      "mean": 0.553
+    "test": {
+      "examples": 1039,
+      "empty_share": 0.226,
+      "skill_phrases": 1014,
+      "knowledge_phrases": 896,
+      "phrases_not_found_in_sentence": 0,
+      "median_phrase_words": 2
     }
   },
-  "matching_all_pairs_positive": true,
-  "djinni_main_skill": {
+  "skill_area_main_skill": {
     "train": {
       "classes": 41,
       "majority": "JavaScript",
-      "majority_share": 0.129,
-      "smallest": 13,
-      "largest": 1553,
-      "ratio_largest_to_smallest": 119.5
+      "majority_share": 0.164,
+      "smallest": 5,
+      "largest": 1565,
+      "top": {
+        "JavaScript": 1565,
+        "QA": 1254,
+        "Design": 722,
+        "Project Manager": 583,
+        "Java": 497,
+        ".NET": 450,
+        "PHP": 309,
+        "Marketing": 302,
+        "Python": 302,
+        "QA Automation": 262,
+        "Other": 246,
+        "Node.js": 221
+      }
     },
     "validation": {
-      "classes": 41,
+      "classes": 39,
       "majority": "JavaScript",
-      "majority_share": 0.121,
+      "majority_share": 0.169,
       "smallest": 1,
-      "largest": 177,
-      "ratio_largest_to_smallest": 177.0
+      "largest": 208,
+      "top": {
+        "JavaScript": 208,
+        "QA": 165,
+        "Design": 101,
+        "Project Manager": 73,
+        "Java": 72,
+        ".NET": 58,
+        "Python": 46,
+        "PHP": 40,
+        "Marketing": 36,
+        "HR": 31,
+        "QA Automation": 28,
+        "Product Manager": 27
+      }
     },
     "test": {
-      "classes": 41,
+      "classes": 40,
       "majority": "JavaScript",
-      "majority_share": 0.125,
+      "majority_share": 0.169,
       "smallest": 1,
-      "largest": 190,
-      "ratio_largest_to_smallest": 190.0
+      "largest": 203,
+      "top": {
+        "JavaScript": 203,
+        "QA": 159,
+        "Project Manager": 68,
+        "Java": 66,
+        "Design": 65,
+        ".NET": 58,
+        "PHP": 49,
+        "Python": 39,
+        "Other": 39,
+        "QA Automation": 39,
+        "Marketing": 37,
+        "Node.js": 32
+      }
     }
   },
-  "skills_gap_train": {
-    "examples": 5807,
-    "missing_share_of_all_required_skills": 0.943,
-    "examples_with_no_match": 0.508,
-    "examples_with_everything_matched": 0.0,
-    "accuracy_of_always_answering_all_missing": 0.943
+  "skill_area_years": {
+    "train": {
+      "classes": 15,
+      "majority": "3",
+      "majority_share": 0.103,
+      "smallest": 213,
+      "largest": 989,
+      "top": {
+        "3": 989,
+        "0": 972,
+        "5": 911,
+        "2": 858,
+        "1": 855,
+        "4": 842,
+        "11": 808,
+        "0.5": 697,
+        "1.5": 548,
+        "6": 527,
+        "2.5": 401,
+        "7": 392,
+        "8": 317,
+        "10": 241
+      }
+    },
+    "validation": {
+      "classes": 15,
+      "majority": "0",
+      "majority_share": 0.115,
+      "smallest": 22,
+      "largest": 141,
+      "top": {
+        "0": 141,
+        "3": 122,
+        "4": 118,
+        "1": 116,
+        "11": 107,
+        "5": 106,
+        "2": 97,
+        "0.5": 93,
+        "7": 62,
+        "6": 61,
+        "2.5": 54,
+        "1.5": 54,
+        "8": 40,
+        "10": 35
+      }
+    },
+    "test": {
+      "classes": 15,
+      "majority": "2",
+      "majority_share": 0.104,
+      "smallest": 29,
+      "largest": 125,
+      "top": {
+        "2": 125,
+        "5": 116,
+        "0": 114,
+        "3": 114,
+        "1": 110,
+        "4": 105,
+        "11": 101,
+        "0.5": 76,
+        "1.5": 69,
+        "6": 65,
+        "7": 54,
+        "2.5": 51,
+        "9": 36,
+        "8": 34
+      }
+    }
+  },
+  "job_to_skills": {
+    "train": {
+      "list_examples": 626,
+      "main_skill_examples": 11992,
+      "skills_per_list_median": 5,
+      "main_skill": {
+        "classes": 41,
+        "majority": "JavaScript",
+        "majority_share": 0.129,
+        "smallest": 13,
+        "largest": 1547,
+        "top": {
+          "JavaScript": 1547,
+          "Java": 730,
+          ".NET": 665,
+          "DevOps": 662,
+          "Other": 618,
+          "Marketing": 605,
+          "QA Automation": 603,
+          "Node.js": 576,
+          "QA": 554,
+          "PHP": 463,
+          "Python": 458,
+          "Project Manager": 389
+        }
+      }
+    },
+    "validation": {
+      "list_examples": 67,
+      "main_skill_examples": 1486,
+      "skills_per_list_median": 5,
+      "main_skill": {
+        "classes": 41,
+        "majority": "JavaScript",
+        "majority_share": 0.122,
+        "smallest": 3,
+        "largest": 181,
+        "top": {
+          "JavaScript": 181,
+          "Java": 94,
+          ".NET": 81,
+          "QA Automation": 78,
+          "Other": 77,
+          "QA": 75,
+          "Node.js": 71,
+          "Python": 69,
+          "DevOps": 68,
+          "Marketing": 56,
+          "PHP": 56,
+          "Project Manager": 47
+        }
+      }
+    },
+    "test": {
+      "list_examples": 89,
+      "main_skill_examples": 1522,
+      "skills_per_list_median": 5,
+      "main_skill": {
+        "classes": 39,
+        "majority": "JavaScript",
+        "majority_share": 0.126,
+        "smallest": 1,
+        "largest": 192,
+        "top": {
+          "JavaScript": 192,
+          ".NET": 93,
+          "Other": 88,
+          "DevOps": 83,
+          "QA Automation": 81,
+          "QA": 78,
+          "Java": 71,
+          "PHP": 69,
+          "Python": 64,
+          "Node.js": 61,
+          "Marketing": 55,
+          "Sales": 51
+        }
+      }
+    },
+    "target_skills_not_in_text_train": {
+      "checked": 3437,
+      "not_found": 0
+    }
   },
   "profile_train": {
-    "examples": 3808,
+    "examples": 3771,
     "all_skills_literally_in_input": 1.0,
     "no_education": 0.001,
-    "no_job_title": 0.0,
-    "company_is_fresher_or_unknown": 0.001
+    "no_job_title": 0.0
   },
-  "nonameee_job_skills_train": {
-    "examples": 918,
-    "mean_share_of_target_skills_found_in_text": 0.359
-  },
-  "flags_all_splits": {
-    "job_or_resume_text_mostly_uppercase": 1135,
-    "prompt_at_least_1990_chars|job_to_skills": 6381,
-    "html_leftovers": 32,
-    "five_or_more_placeholders": 3,
-    "over_10_percent_non_ascii_letters": 32,
-    "escaped_newline_text": 2,
-    "prompt_at_least_1990_chars|resume_job_matching": 10604,
-    "prompt_at_least_1990_chars|resume_to_category": 9188,
-    "input_under_150_chars": 3
-  },
-  "left_after_scrub": {
-    "urls_any_case_left": 392,
-    "ten_digit_numbers_left": 1972
-  },
-  "resume_atlas_contact_leftovers": {
-    "examples": 11885,
-    "with_email_fragment": 1606,
-    "with_ten_digit_number": 1793,
-    "with_either": 2759,
-    "unique_email_fragments": 1002,
-    "unique_ten_digit_numbers": 689,
-    "numbers_that_look_like_placeholders": 90,
-    "most_common_numbers": [
-      [
-        "0123456789",
-        191
-      ],
-      [
-        "1234567899",
-        127
-      ],
-      [
-        "1234567890",
-        118
-      ],
-      [
-        "5555555555",
-        87
-      ],
-      [
-        "0000000000",
-        75
-      ]
-    ]
-  },
-  "most_repeated_answers_train": [
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"DevOps Engineer\", \"main_skill\": \"DevOps\"}",
-      "times": 119
-    },
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"Project Manager\", \"main_skill\": \"Project Manager\"}",
-      "times": 92
-    },
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"Business Analyst\", \"main_skill\": \"Business Analyst\"}",
-      "times": 80
-    },
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"Java Developer\", \"main_skill\": \"Java\"}",
-      "times": 67
-    },
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"Senior Java Developer\", \"main_skill\": \"Java\"}",
-      "times": 58
-    },
-    {
-      "task": "job_to_skills",
-      "answer": "{\"job_title\": \"Senior DevOps Engineer\", \"main_skill\": \"DevOps\"}",
-      "times": 50
-    }
-  ],
   "career_qa_train": {
-    "examples": 1408,
-    "unique_answers": 1408,
+    "examples": 1410,
+    "unique_answers": 1410,
     "median_answer_chars": 205,
     "answers_over_300_chars": 5
+  },
+  "flags_all_splits": {
+    "job_or_resume_text_mostly_uppercase": 778,
+    "prompt_at_least_1990_chars|job_to_skills": 6065,
+    "html_leftovers": 34,
+    "over_10_percent_non_ascii_letters": 72,
+    "prompt_at_least_1990_chars|resume_job_matching": 15599,
+    "prompt_at_least_1990_chars|resume_to_skill_area": 1177,
+    "prompt_at_least_1990_chars|skill_extraction": 12
+  },
+  "left_after_scrub": {
+    "emails": 0,
+    "urls_any_case": 0,
+    "ten_digit_numbers": 0,
+    "placeholders_EMAIL_PHONE_URL": 2094,
+    "social_handle_words_in_resumes": 2211
   }
 }

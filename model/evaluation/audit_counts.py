@@ -9,7 +9,7 @@ from common import MANIFESTS, PROCESSED, SYSTEM
 SPLITS = ["train", "validation", "test"]
 OUT = MANIFESTS / "audit"
 BAD_TOKENS = ["<|im_start|>", "<|im_end|>", "<think>", "</think>", "<|endoftext|>"]
-FIT = {"weak_positive", "medium_positive", "strong_positive"}
+FIT = {"no_fit", "weak_fit", "medium_fit", "strong_fit"}
 
 
 def load(split):
@@ -18,8 +18,6 @@ def load(split):
 
 def check_answer(task, answer):
     # returns an error text or None
-    if task == "resume_to_category":
-        return None if answer and "\n" not in answer and len(answer) < 60 else "category not a short single line"
     if task == "career_qa":
         return None if len(answer) > 20 else "answer too short"
     try:
@@ -28,12 +26,14 @@ def check_answer(task, answer):
         return "answer is not valid json"
     if task == "resume_to_profile":
         ok = isinstance(data, dict) and all(isinstance(data.get(k), list) for k in ("job_titles", "skills", "education"))
+    elif task == "resume_to_skill_area":
+        ok = isinstance(data, dict) and isinstance(data.get("main_skill"), str) and isinstance(data.get("experience_years"), (int, float))
     elif task == "job_to_skills":
         ok = isinstance(data, list) or (isinstance(data, dict) and {"job_title", "main_skill"} <= set(data))
     elif task == "resume_job_matching":
-        ok = isinstance(data, dict) and data.get("fit") in FIT and 0 <= data.get("score", -1) <= 1
-    elif task == "skills_gap":
-        ok = isinstance(data, dict) and isinstance(data.get("matched"), list) and isinstance(data.get("missing"), list)
+        ok = isinstance(data, dict) and set(data) == {"fit"} and data["fit"] in FIT
+    elif task == "skill_extraction":
+        ok = isinstance(data, dict) and isinstance(data.get("skills"), list) and isinstance(data.get("knowledge"), list)
     else:
         ok = False
     return None if ok else "json has the wrong shape"

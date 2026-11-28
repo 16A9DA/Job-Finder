@@ -15,8 +15,8 @@ THRESHOLDS = [0.99, 0.95, 0.9, 0.8]
 
 
 def resume_part(task, user):
-    # cut the resume out of the prompt
-    text = user.split("Resume:\n", 1)[1]
+    # cut the resume or cv out of the prompt
+    text = user.split("Resume:\n", 1)[1] if "Resume:\n" in user else user.split("CV:\n", 1)[1]
     return text.split("\n\nJob: ", 1)[0] if task == "resume_job_matching" else text
 
 
@@ -28,9 +28,10 @@ def job_part(task, user):
 
 # pool name -> (tasks, function that cuts the text out)
 POOLS = {
-    "resume": (["resume_to_category", "resume_to_profile", "resume_job_matching"], resume_part),
+    "resume": (["resume_to_profile", "resume_job_matching", "resume_to_skill_area"], resume_part),
     "job": (["job_to_skills", "resume_job_matching"], job_part),
     "question": (["career_qa"], lambda task, user: user),
+    "sentence": (["skill_extraction"], lambda task, user: user.split("Sentence:\n", 1)[1]),
 }
 
 

@@ -2,160 +2,91 @@
   "report": {
     "resume": {
       "documents": {
-        "train|resume_job_matching": 4625,
-        "train|resume_to_category": 9174,
-        "train|resume_to_profile": 3794,
-        "validation|resume_job_matching": 596,
-        "validation|resume_to_category": 1143,
-        "validation|resume_to_profile": 457,
-        "test|resume_job_matching": 603,
-        "test|resume_to_category": 1254,
-        "test|resume_to_profile": 466
+        "train|resume_job_matching": 5967,
+        "train|resume_to_profile": 3751,
+        "train|resume_to_skill_area": 9571,
+        "validation|resume_job_matching": 694,
+        "validation|resume_to_profile": 485,
+        "validation|resume_to_skill_area": 1228,
+        "test|resume_job_matching": 687,
+        "test|resume_to_profile": 481,
+        "test|resume_to_skill_area": 1199
       },
       "exact": {
-        "unique_texts": 22112,
+        "unique_texts": 24063,
         "texts_in_more_than_one_split": 0
       },
       "near_duplicate_vs_train": {
         "validation|resume_job_matching": {
-          "n": 596,
-          "sim>=0.8": 133,
-          "sim>=0.8_same_answer": 18,
-          "sim>=0.95": 24,
-          "sim>=0.9": 63,
-          "sim>=0.95_same_answer": 4,
-          "sim>=0.9_same_answer": 9,
-          "sim>=0.99": 1,
-          "sim>=0.99_same_answer": 1
-        },
-        "validation|resume_to_category": {
-          "n": 1143,
-          "sim>=0.99": 8,
-          "sim>=0.99_same_answer": 8,
-          "sim>=0.95": 61,
-          "sim>=0.95_same_answer": 59,
-          "sim>=0.9": 86,
-          "sim>=0.9_same_answer": 83,
-          "sim>=0.8": 118,
-          "sim>=0.8_same_answer": 115
+          "n": 694,
+          "sim>=0.8": 111,
+          "sim>=0.8_same_answer": 47,
+          "sim>=0.9": 2,
+          "sim>=0.9_same_answer": 2
         },
         "validation|resume_to_profile": {
-          "n": 457,
-          "sim>=0.95": 2,
-          "sim>=0.9": 3,
-          "sim>=0.8": 7,
-          "sim>=0.8_same_answer": 2,
-          "sim>=0.99": 1,
-          "sim>=0.9_same_answer": 1
+          "n": 485,
+          "sim>=0.8": 2
+        },
+        "validation|resume_to_skill_area": {
+          "n": 1228
         },
         "test|resume_job_matching": {
-          "n": 603,
-          "sim>=0.8": 162,
-          "sim>=0.9": 79,
-          "sim>=0.8_same_answer": 19,
-          "sim>=0.95": 36,
-          "sim>=0.95_same_answer": 5,
-          "sim>=0.9_same_answer": 9,
-          "sim>=0.99": 2,
-          "sim>=0.99_same_answer": 1
-        },
-        "test|resume_to_category": {
-          "n": 1254,
-          "sim>=0.9": 99,
-          "sim>=0.9_same_answer": 96,
-          "sim>=0.8": 125,
-          "sim>=0.8_same_answer": 122,
-          "sim>=0.99": 7,
-          "sim>=0.99_same_answer": 7,
-          "sim>=0.95": 49,
-          "sim>=0.95_same_answer": 48
+          "n": 687,
+          "sim>=0.8": 101,
+          "sim>=0.8_same_answer": 44,
+          "sim>=0.9": 3,
+          "sim>=0.9_same_answer": 1
         },
         "test|resume_to_profile": {
-          "n": 466,
-          "sim>=0.9": 7,
-          "sim>=0.9_same_answer": 1,
-          "sim>=0.8": 7,
-          "sim>=0.8_same_answer": 1,
-          "sim>=0.95": 3
+          "n": 481,
+          "sim>=0.8": 5,
+          "sim>=0.8_same_answer": 3
+        },
+        "test|resume_to_skill_area": {
+          "n": 1199
         }
       }
     },
     "job": {
       "documents": {
-        "train|job_to_skills": 12892,
-        "train|resume_job_matching": 850,
-        "validation|job_to_skills": 1579,
-        "validation|resume_job_matching": 395,
-        "test|job_to_skills": 1624,
-        "test|resume_job_matching": 431
+        "train|job_to_skills": 12568,
+        "train|resume_job_matching": 901,
+        "validation|job_to_skills": 1550,
+        "validation|resume_job_matching": 106,
+        "test|job_to_skills": 1604,
+        "test|resume_job_matching": 112
       },
       "exact": {
-        "unique_texts": 16972,
-        "texts_in_more_than_one_split": 514
+        "unique_texts": 16841,
+        "texts_in_more_than_one_split": 0
       },
       "near_duplicate_vs_train": {
         "validation|job_to_skills": {
-          "n": 1579,
-          "sim>=0.9": 67,
-          "sim>=0.9_from_other_task": 58,
-          "sim>=0.8": 113,
-          "sim>=0.8_from_other_task": 86,
-          "sim>=0.99": 10,
-          "sim>=0.99_from_other_task": 10,
-          "sim>=0.95": 19,
-          "sim>=0.95_from_other_task": 18,
-          "sim>=0.8_same_answer": 4,
-          "sim>=0.9_same_answer": 1
-        },
-        "validation|resume_job_matching": {
-          "n": 395,
-          "sim>=0.99": 373,
-          "sim>=0.95": 377,
-          "sim>=0.9": 381,
-          "sim>=0.8": 390,
-          "sim>=0.99_same_answer": 65,
-          "sim>=0.95_same_answer": 65,
-          "sim>=0.9_same_answer": 65,
-          "sim>=0.8_same_answer": 65,
-          "sim>=0.95_from_other_task": 2,
-          "sim>=0.9_from_other_task": 6,
-          "sim>=0.8_from_other_task": 15
-        },
-        "test|job_to_skills": {
-          "n": 1624,
-          "sim>=0.95": 22,
-          "sim>=0.95_from_other_task": 14,
-          "sim>=0.9": 63,
-          "sim>=0.9_from_other_task": 49,
-          "sim>=0.8": 105,
-          "sim>=0.8_from_other_task": 73,
-          "sim>=0.99": 8,
-          "sim>=0.99_from_other_task": 6,
-          "sim>=0.9_same_answer": 2,
+          "n": 1550,
+          "sim>=0.8": 12,
           "sim>=0.8_same_answer": 4
         },
+        "validation|resume_job_matching": {
+          "n": 106
+        },
+        "test|job_to_skills": {
+          "n": 1604,
+          "sim>=0.8": 13,
+          "sim>=0.8_same_answer": 3
+        },
         "test|resume_job_matching": {
-          "n": 431,
-          "sim>=0.99": 393,
-          "sim>=0.99_same_answer": 76,
-          "sim>=0.95": 399,
-          "sim>=0.95_same_answer": 76,
-          "sim>=0.9": 409,
-          "sim>=0.9_same_answer": 76,
-          "sim>=0.8": 424,
-          "sim>=0.8_same_answer": 76,
-          "sim>=0.8_from_other_task": 31,
-          "sim>=0.9_from_other_task": 16,
-          "sim>=0.95_from_other_task": 6,
-          "sim>=0.99_from_other_task": 1
+          "n": 112,
+          "sim>=0.8": 1,
+          "sim>=0.8_from_other_task": 1
         }
       }
     },
     "question": {
       "documents": {
-        "train|career_qa": 1408,
-        "validation|career_qa": 176,
-        "test|career_qa": 180
+        "train|career_qa": 1410,
+        "validation|career_qa": 194,
+        "test|career_qa": 160
       },
       "exact": {
         "unique_texts": 1764,
@@ -163,18 +94,51 @@
       },
       "near_duplicate_vs_train": {
         "validation|career_qa": {
-          "n": 176,
+          "n": 194,
+          "sim>=0.8": 10,
+          "sim>=0.9": 1
+        },
+        "test|career_qa": {
+          "n": 160,
           "sim>=0.8": 12,
           "sim>=0.99": 1,
           "sim>=0.95": 1,
-          "sim>=0.9": 2
+          "sim>=0.9": 1
+        }
+      }
+    },
+    "sentence": {
+      "documents": {
+        "train|skill_extraction": 1849,
+        "validation|skill_extraction": 1067,
+        "test|skill_extraction": 1034
+      },
+      "exact": {
+        "unique_texts": 3942,
+        "texts_in_more_than_one_split": 8
+      },
+      "near_duplicate_vs_train": {
+        "validation|skill_extraction": {
+          "n": 1067,
+          "sim>=0.99": 8,
+          "sim>=0.95": 9,
+          "sim>=0.9": 12,
+          "sim>=0.8": 20,
+          "sim>=0.9_same_answer": 9,
+          "sim>=0.8_same_answer": 14,
+          "sim>=0.99_same_answer": 5,
+          "sim>=0.95_same_answer": 6
         },
-        "test|career_qa": {
-          "n": 180,
-          "sim>=0.99": 2,
-          "sim>=0.95": 2,
-          "sim>=0.9": 2,
-          "sim>=0.8": 14
+        "test|skill_extraction": {
+          "n": 1034,
+          "sim>=0.99": 8,
+          "sim>=0.99_same_answer": 6,
+          "sim>=0.95": 10,
+          "sim>=0.95_same_answer": 6,
+          "sim>=0.9": 15,
+          "sim>=0.9_same_answer": 8,
+          "sim>=0.8": 18,
+          "sim>=0.8_same_answer": 8
         }
       }
     }
@@ -182,71 +146,94 @@
   "closest_examples": {
     "resume": [
       {
-        "similarity": 1.0,
-        "eval_split": "validation",
-        "eval_task": "resume_to_profile",
-        "matched_train_task": "resume_to_profile",
-        "text_start": "EXPERIENCE DevOps Engineer at Parkar Consulting and Labs. Working on the DevOps team; Hands on experience with AWS and Python EDUCATION B.E. SKILLS C, SQL, PL/SQL, JAVA, JAVAEE, Javascript, HTML, CSS, jquery, mysql, Spri"
-      },
-      {
-        "similarity": 1.0,
+        "similarity": 0.902,
         "eval_split": "test",
-        "eval_task": "resume_to_category",
-        "matched_train_task": "resume_to_category",
-        "text_start": "roger kuo 201 sansome st 202 san francisco ca 94104 rogerkuo2gmailcom 14155010345 consultant objective successful entrepreneur seeking leverage extensive experience ecommerce social commerce startup business development "
+        "eval_task": "resume_job_matching",
+        "matched_train_task": "resume_job_matching",
+        "text_start": "Target position: Executive - VAT Objective: To design, develop and manage products in the field of consumer electronics devices, networking protocols, internet applications and connected devices. Vision to create persona"
       },
       {
-        "similarity": 1.0,
+        "similarity": 0.902,
+        "eval_split": "test",
+        "eval_task": "resume_job_matching",
+        "matched_train_task": "resume_job_matching",
+        "text_start": "Target position: Senior iOS Engineer Objective: Skills: net photo agile analyst, apple, automation, banking, budgets, business plan, closing, com, consulting, content, contracts, credit, encryption, client, customer sati"
+      },
+      {
+        "similarity": 0.901,
         "eval_split": "validation",
-        "eval_task": "resume_to_category",
-        "matched_train_task": "resume_to_category",
-        "text_start": "aastha duseja 3 9953776253 infogetsetresumescom linkedin linkedincomcompanygetsetresumes sales consultant leveraging 7 years experience dedicated sales consultant proven ability generate revenue prospecting customer rela"
+        "eval_task": "resume_job_matching",
+        "matched_train_task": "resume_job_matching",
+        "text_start": "Target position: HR Officer Objective: Skills: microsoft office word excel power point outlook, abila mip fund accounting software, quickbooks quickbooks pro quicken, adp paychex payroll experts quickbooks payroll system"
       }
     ],
     "job": [
       {
-        "similarity": 1.0,
+        "similarity": 0.897,
         "eval_split": "validation",
-        "eval_task": "resume_job_matching",
-        "matched_train_task": "resume_job_matching",
-        "text_start": "Finance Manager, WW Ops Finance - Trans Support\nDESCRIPTION AMAZON'S \"LAST MILE\" DELIVERY SERVICE PARTNER (DSP) PROGRAM IS RESPONSIBLE FOR DELIVERING PACKAGES (AND SMILES) TO HOUSEHOLDS/BUSINESSES ACROSS THE PLANET. OUR "
+        "eval_task": "job_to_skills",
+        "matched_train_task": "job_to_skills",
+        "text_start": "What you need to know We offer training in a variety of technologies. Select from either: Salesforce development (APEX) Salesforce administrator What you need to do: 1. Apply for one of the above technology track 2. Take"
       },
       {
-        "similarity": 1.0,
-        "eval_split": "test",
-        "eval_task": "resume_job_matching",
-        "matched_train_task": "resume_job_matching",
-        "text_start": "Finance Manager, WW Ops Finance - Trans Support\nDESCRIPTION AMAZON'S \"LAST MILE\" DELIVERY SERVICE PARTNER (DSP) PROGRAM IS RESPONSIBLE FOR DELIVERING PACKAGES (AND SMILES) TO HOUSEHOLDS/BUSINESSES ACROSS THE PLANET. OUR "
+        "similarity": 0.884,
+        "eval_split": "validation",
+        "eval_task": "job_to_skills",
+        "matched_train_task": "job_to_skills",
+        "text_start": "About the vacancy The client is a leading commodity trading company. The company has built a management system and is It\u2019s a management system used across the industry. The client is looking for a full-time remote Senior"
       },
       {
-        "similarity": 1.0,
+        "similarity": 0.883,
         "eval_split": "validation",
-        "eval_task": "resume_job_matching",
-        "matched_train_task": "resume_job_matching",
-        "text_start": "Information Technology Operations Project Manager\nJOB TITLE: IT OPERATIONS PROJECT MANAGERPAY RATE: $75 TO $80 PER HOUR.DURATION: UP TO 6 MONTHS CONTRACTLOCATION: REMOTEESSENTIAL FUNCTIONSMANAGE PROJECTS UNDER THE IT OPS"
+        "eval_task": "job_to_skills",
+        "matched_train_task": "job_to_skills",
+        "text_start": "**Project Description:** Working in a team that is responsible to set up operations in new countries and provide management with up-to-date information on global and local trends and other information that has a potentia"
       }
     ],
     "question": [
       {
         "similarity": 1.0,
+        "eval_split": "test",
+        "eval_task": "career_qa",
+        "matched_train_task": "career_qa",
+        "text_start": "How does Career Compass understand my needs?"
+      },
+      {
+        "similarity": 0.918,
         "eval_split": "validation",
         "eval_task": "career_qa",
         "matched_train_task": "career_qa",
-        "text_start": "How can I interact with Career Compass?"
+        "text_start": "Does Career Compass remember my progress?"
+      },
+      {
+        "similarity": 0.878,
+        "eval_split": "validation",
+        "eval_task": "career_qa",
+        "matched_train_task": "career_qa",
+        "text_start": "Where do AI Software Engineers typically work?"
+      }
+    ],
+    "sentence": [
+      {
+        "similarity": 1.0,
+        "eval_split": "validation",
+        "eval_task": "skill_extraction",
+        "matched_train_task": "skill_extraction",
+        "text_start": "Proficiency in one or more modern programming languages"
       },
       {
         "similarity": 1.0,
-        "eval_split": "test",
-        "eval_task": "career_qa",
-        "matched_train_task": "career_qa",
-        "text_start": "What does a Software Engineer do?"
+        "eval_split": "validation",
+        "eval_task": "skill_extraction",
+        "matched_train_task": "skill_extraction",
+        "text_start": "At least 2 years of experience in Software Engineering"
       },
       {
         "similarity": 1.0,
-        "eval_split": "test",
-        "eval_task": "career_qa",
-        "matched_train_task": "career_qa",
-        "text_start": "What can Career Compass do for me?"
+        "eval_split": "validation",
+        "eval_task": "skill_extraction",
+        "matched_train_task": "skill_extraction",
+        "text_start": "1+ years of experience in Agile practices"
       }
     ]
   }
