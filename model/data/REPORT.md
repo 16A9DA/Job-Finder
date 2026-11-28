@@ -1,5 +1,7 @@
 # Dataset report
 
+Status: first collection round. Several statements here were corrected by the audit and the rebuild (resume-atlas was dropped, skills gap and category tasks were removed). See `REBUILD_REPORT.md` for the current data.
+
 Date of review: 2026-11-28. Scope: dataset research, collection and preparation for fine-tuning Qwen3-1.7B. No training was run.
 
 ## 1. Method

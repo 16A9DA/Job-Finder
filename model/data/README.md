@@ -1,15 +1,17 @@
 # Model data
 
-Training data for fine-tuning Qwen3-1.7B on career tasks. Nothing here starts training. This folder only collects, cleans and splits public data.
+Training data for fine-tuning Qwen3-1.7B on career tasks. Nothing here starts training. This folder collects, cleans, groups and splits public data.
+
+Read next: `REBUILD_REPORT.md` for the current data, `AUDIT_REPORT.md` for the audit that led to it, `REPORT.md` for the first collection round.
 
 ## Folders
 
 | Folder | Content | In git |
 | --- | --- | --- |
 | `raw/` | Files exactly as downloaded from Hugging Face | No |
-| `interim/` | Cleaned examples, one file per task | No |
+| `interim/` | Cleaned examples, one file per task, plus `pools.json` | No |
 | `processed/` | Final `train.jsonl`, `validation.jsonl`, `test.jsonl` | No |
-| `manifests/` | Dataset list, download log, counts | Yes |
+| `manifests/` | Dataset lists, download log, counts, audit results | Yes |
 
 Raw, interim and processed files are rebuilt by the scripts, so they stay out of git. Model weights are ignored too.
 
@@ -18,72 +20,90 @@ Raw, interim and processed files are rebuilt by the scripts, so they stay out of
 Run from the repo root.
 
 ```bash
-pip install huggingface_hub pandas pyarrow
+pip install huggingface_hub pandas pyarrow scikit-learn transformers
 python model/scripts/download.py
-python model/scripts/inspect_raw.py
 python model/scripts/prepare.py
 python model/scripts/split.py
+python model/evaluation/check_template.py
 ```
 
 | Script | What it does |
 | --- | --- |
-| `download.py` | Downloads the approved datasets at a fixed Hub revision. Saves size and sha256 in `manifests/download_log.json`. |
-| `inspect_raw.py` | Counts rows, empty cells, emails, links and phones. Saves `manifests/raw_profile.json`. |
-| `prepare.py` | Scrubs contact details, builds chat examples per task, removes invalid rows, repeats and conflicting answers. Saves `manifests/prepare_stats.json`. |
-| `split.py` | Splits 80, 10, 10 by group, checks for leakage, writes the final files. Saves `manifests/processed_stats.json`. |
-| `common.py` | Shared helpers. |
+| `scripts/download.py` | Downloads the approved datasets at a fixed Hub revision. Saves size and sha256 in `manifests/download_log.json`. |
+| `scripts/inspect_raw.py` | Counts rows, empty cells and contact data in the raw files. |
+| `scripts/prepare.py` | Scrubs contact details, builds chat examples per task, removes invalid rows, repeats and conflicting answers. |
+| `scripts/split.py` | Groups related texts, splits 80, 10, 10 by group, checks for leakage, writes the final files. |
+| `scripts/common.py` | Scrubber, text keys, hash split and near duplicate grouping. |
+| `evaluation/audit_*.py` | Read only checks. Results go to `manifests/audit/`. |
+| `evaluation/check_template.py` | Checks that training text starts with the exact inference prompt. |
 
 ## Datasets used
 
-Full details, row counts and reasons for rejected datasets are in `manifests/datasets.json`.
+Details, row counts and the reasons for every rejected dataset are in `manifests/datasets.json` and `manifests/datasets_round2.json`.
 
 | Dataset | License | Used for |
 | --- | --- | --- |
 | datasetmaster/resumes | MIT | Resume to profile |
-| ahmedheakl/resume-atlas | MIT | Resume to job category |
-| nonameee12233/job-resume-matching | MIT | Job to skills, resume and job matching, skills gap |
-| lang-uk/recruitment-dataset-job-descriptions-english | MIT | Job to skills |
+| nonameee12233/job-resume-matching | MIT | Job to skills, resume and job matching |
+| lang-uk/recruitment-dataset-job-descriptions-english | MIT | Job to skills (title and main skill) |
+| lang-uk/recruitment-dataset-candidate-profiles-english | MIT | Resume to skill area |
+| jjzha/skillspan | CC BY 4.0 | Skill extraction |
 | Pradeep016/career-guidance-qa-dataset | CC BY 4.0 | Career questions and answers |
 | VamshiSurya/Career-Guidance | MIT | Career questions and answers |
 
-Pradeep016/career-guidance-qa-dataset needs attribution under CC BY 4.0. Keep this table in any publication of the model.
+ahmedheakl/resume-atlas was dropped after the audit (contact data left in its text). CC BY 4.0 sources need attribution in any publication of the model. Cite the SkillSpan paper (Zhang et al., NAACL 2022).
+
+## Tasks and size
+
+| Task | Train | Validation | Test |
+| --- | --- | --- | --- |
+| job_to_skills | 12,618 | 1,553 | 1,611 |
+| resume_job_matching | 12,475 | 1,719 | 1,670 |
+| resume_to_skill_area | 9,571 | 1,228 | 1,199 |
+| resume_to_profile | 3,771 | 487 | 481 |
+| skill_extraction | 1,771 | 1,068 | 1,038 |
+| career_qa | 1,410 | 194 | 160 |
+| **All** | **41,616** | **6,249** | **6,159** |
+
+Longest example is 944 tokens with the Qwen3 chat template, so a sequence length of 1,024 fits.
+
+No data exists yet for resume improvement and job specific CV generation.
 
 ## Example format
 
-Each line of the final files is one chat example. The tokenizer for Qwen3 turns `messages` into its chat template at training time.
+Each line of the final files is one chat example.
 
 ```json
 {
-  "task": "resume_to_category",
-  "source": "ahmedheakl/resume-atlas",
+  "task": "resume_job_matching",
+  "source": "nonameee12233/job-resume-matching",
   "messages": [
     {"role": "system", "content": "..."},
     {"role": "user", "content": "..."},
-    {"role": "assistant", "content": "..."}
+    {"role": "assistant", "content": "{\"fit\": \"medium_fit\"}"}
   ]
 }
 ```
 
-## Result
-
-| Split | Examples |
-| --- | --- |
-| train | 41,999 |
-| validation | 5,190 |
-| test | 5,456 |
-
-Longest example is about 830 tokens, so a sequence length of 1024 fits.
+Convention for training and inference: render with the Qwen3 chat template and `enable_thinking=False`, and compute the loss on the answer tokens only. `check_template.py` confirms that every training text starts with the exact inference prompt.
 
 ## Splits and leakage
 
-The split uses a hash of a group key, not random numbers, so it repeats exactly. The group is the resume text, the job id or the question, depending on the task. The same resume found in two datasets gets the same key and stays in one split. `split.py` stops with an error if a group or a user text appears in two splits. Last run: 0 found.
+Every resume text, job text and question belongs to a group. Texts that are near copies (cosine similarity 0.9 or higher) are merged into one group. A hash of the group decides its split, so the split repeats exactly and no random numbers are used. Resume and job groups are shared across tasks, so a job used in two tasks stays in one split.
 
-One known overlap: the same job post can appear in the test split of matching and in the train split of job skills, because jobs are grouped by job id there and matching is grouped by candidate. See `REPORT.md`.
+A resume and job pair is only used when both sides are in the same split. Skill extraction keeps the official SkillSpan train, dev and test splits.
+
+`split.py` stops with an error if a resume group, job group, question or input text appears in two splits. Last run: 0 found.
 
 ## Personal data
 
-Emails, links and phone numbers are replaced with `[EMAIL]`, `[URL]` and `[PHONE]`. A check on the final train file finds 0 emails. The structured resume set has about 95 percent synthetic records, and its name, email and phone fields are never read.
+Emails, links and phone numbers are replaced with `[EMAIL]`, `[URL]` and `[PHONE]`. In the final files the audit finds 0 emails, 0 links and 0 bare 10 digit numbers. CVs that mention a social handle are excluded. Personal names cannot be detected with these tools, so some names may remain in the candidate CVs.
 
-## Gaps
+## Known limits
 
-No suitable public dataset was found for resume improvement or for job specific resume generation. See `REPORT.md`.
+Short version, see `REBUILD_REPORT.md` for numbers.
+
+* Matching labels come from the authors' formula. No fit pairs are derived by me. Evaluation uses only about 110 distinct jobs and 6 to 10 strong_fit examples.
+* Profile extraction is a copy task from a mostly synthetic source.
+* Text is cut at 2,000 characters (1,500 per side in matching).
+* Career question answering is small.

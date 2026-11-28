@@ -1,5 +1,7 @@
 # Dataset quality audit
 
+Status: this audit describes the first version of the data. The findings were acted on in the rebuild, see `REBUILD_REPORT.md` for the current numbers.
+
 Date: 2026-11-28. Scope: `model/data/processed/{train,validation,test}.jsonl` (52,645 examples) before any Qwen3-1.7B fine-tuning. Nothing was downloaded except the Qwen3 tokenizer files, nothing was trained, and no existing data or script was changed. All checks are read-only scripts in `model/evaluation/`, their raw numbers are in `model/data/manifests/audit/`.
 
 ## 0. Summary
