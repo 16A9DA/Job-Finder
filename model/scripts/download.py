@@ -1,11 +1,5 @@
-"""Download the approved datasets listed in manifests/datasets.json.
-
-Files go to data/raw/<owner>__<name>/. A log with the exact Hub revision
-and a file hash is written to manifests/download_log.json so the run
-can be repeated and checked.
-
-Run from the repo root:  python model/scripts/download.py
-"""
+# downloads the datasets listed in manifests/datasets.json into data/raw
+# run: python model/scripts/download.py
 import hashlib
 import json
 from pathlib import Path
@@ -35,6 +29,8 @@ def main():
         repo = entry["id"]
         # pin the exact version, so later edits on the Hub do not change our data
         revision = api.dataset_info(repo).sha
+        if not revision:
+            raise RuntimeError(f"no revision found for {repo}")
         out = DATA / "raw" / repo.replace("/", "__")
         out.mkdir(parents=True, exist_ok=True)
         print(f"{repo} @ {revision[:8]}")
