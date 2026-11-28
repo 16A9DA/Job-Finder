@@ -1,0 +1,113 @@
+{
+  "datasetmaster/resumes": {
+    "license_in_manifest": "mit",
+    "license_on_hub_now": "mit",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "3a53af8a0ac0eb7a6a0d83aca29d6e3fc103c446",
+    "current_revision": "3a53af8a0ac0eb7a6a0d83aca29d6e3fc103c446",
+    "revision_unchanged": true,
+    "last_modified": "2025-02-21",
+    "card_has_source_section": true,
+    "card_mentions_personal_data": true,
+    "card_lines_about_origin": [
+      "This dataset contains a merged collection of real and synthetic resume data in JSON format. The resumes have been normalized to a common schema to facilitate the development of NLP models for candidate-job matching in the technical recruitment domain.",
+      "This dataset is a combined collection of real resumes and synthetically generated CVs.",
+      "- **Real Resumes:** Collected and normalized from various CV submissions.",
+      "- **Synthetic Resumes:** Generated using custom Python scripts leveraging Faker, with role-specific constraints.",
+      "- **Additional Resources:** [Optional links to any papers or blogs describing the project]",
+      "- **Data Augmentation:** The synthetic resumes provide additional samples to augment limited real-world data.",
+      "- **Personalized Hiring Decisions:** The dataset is intended for model training and research purposes. It should not be used as the sole basis for hiring decisions without further validation.",
+      "- **Personal Information:** Contains name, contact details, location, summary, and social profiles."
+    ]
+  },
+  "ahmedheakl/resume-atlas": {
+    "license_in_manifest": "mit",
+    "license_on_hub_now": "mit",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "3f80ca910fa9964890afb7845c09e239d07b9b1d",
+    "current_revision": "3f80ca910fa9964890afb7845c09e239d07b9b1d",
+    "revision_unchanged": true,
+    "last_modified": "2024-07-01",
+    "card_has_source_section": false,
+    "card_mentions_personal_data": false,
+    "card_lines_about_origin": []
+  },
+  "nonameee12233/job-resume-matching": {
+    "license_in_manifest": "mit",
+    "license_on_hub_now": "mit",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "6186dded39f983b96a1a2eb4d1ecf365a90a46f9",
+    "current_revision": "6186dded39f983b96a1a2eb4d1ecf365a90a46f9",
+    "revision_unchanged": true,
+    "last_modified": "2026-06-09",
+    "card_has_source_section": true,
+    "card_mentions_personal_data": false,
+    "card_lines_about_origin": [
+      "| `source_row` | integer | Source row index from the original resume data |",
+      "| `job_description` | string | Original job description |",
+      "- Additional validation may be required before using models trained on this dataset in real recruitment workflows.",
+      "If you use this dataset in a project, report, or experiment, please cite the dataset repository.",
+      "Please update the dataset license before publishing. Use a license that matches your data source permissions and intended sharing policy."
+    ]
+  },
+  "lang-uk/recruitment-dataset-job-descriptions-english": {
+    "license_in_manifest": "mit",
+    "license_on_hub_now": "mit",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "b56a6054c10f1266a141e37c8df66c79ff2863af",
+    "current_revision": "b56a6054c10f1266a141e37c8df66c79ff2863af",
+    "revision_unchanged": true,
+    "last_modified": "2024-06-02",
+    "card_has_source_section": true,
+    "card_mentions_personal_data": true,
+    "card_lines_about_origin": [
+      "The [Djinni Recruitment Dataset](https://github.com/Stereotypes-in-LLMs/recruitment-dataset) (English Job Descriptions part) contains 150,000 job descriptions and 230,000 anonymized candidate CVs, posted between 2020-2023 on the [Djinni](https://djinni.co/) IT",
+      "- **Recommender Systems and Semantic Search:** It serves as a key resource for enhancing job recommendation engines and semantic search functionalities, making the job search process more intuitive and tailored to individual preferences.",
+      "## BibTeX entry and citation info",
+      "title = \"Introducing the Djinni Recruitment Dataset: A Corpus of Anonymized {CV}s and Job Postings\","
+    ]
+  },
+  "Pradeep016/career-guidance-qa-dataset": {
+    "license_in_manifest": "cc-by-4.0",
+    "license_on_hub_now": "cc-by-4.0",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "892b392cb3471adc5de06204e1db3fdfd4c3c42f",
+    "current_revision": "892b392cb3471adc5de06204e1db3fdfd4c3c42f",
+    "revision_unchanged": true,
+    "last_modified": "2025-01-26",
+    "card_has_source_section": false,
+    "card_mentions_personal_data": false,
+    "card_lines_about_origin": [
+      "If you use this dataset in your research or application, please cite it as follows:"
+    ]
+  },
+  "VamshiSurya/Career-Guidance": {
+    "license_in_manifest": "mit",
+    "license_on_hub_now": "mit",
+    "license_matches": true,
+    "gated": false,
+    "private": false,
+    "pinned_revision": "aabf99f6003b3c23a847216e4e9e73c1507d9b23",
+    "current_revision": "aabf99f6003b3c23a847216e4e9e73c1507d9b23",
+    "revision_unchanged": true,
+    "last_modified": "2025-05-28",
+    "card_has_source_section": true,
+    "card_mentions_personal_data": true,
+    "card_lines_about_origin": [
+      "The **Career Compass Instruction Dataset** is a curated set of instruction-response pairs designed to train or evaluate conversational AI systems that provide personalized career guidance. It reflects real queries students may ask and informative answers from ",
+      "| response | The AI-generated response based on the instruction |",
+      "\"response\": \"Career Compass is a conversational AI platform that helps students discover career paths, build skill-based roadmaps, and access tailored learning resources.\"",
+      "This dataset was curated as part of the Career Compass project, an open-source initiative to make career guidance more accessible and intelligent using conversational AI and machine learning."
+    ]
+  }
+}
