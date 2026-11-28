@@ -10,7 +10,7 @@ The data is well formed and fits the context window, but it is **not ready for t
 
 | # | Finding | Severity | Section |
 | --- | --- | --- | --- |
-| A | resume-atlas still contains personal contact fragments in 23% of its examples. My scrubber could not catch them. | High | 7 |
+| A | resume-atlas still contains personal contact fragments in 23% of its examples. The regex scrubber could not detect them. | High | 7 |
 | B | Test answers for `job_to_skills` are visible inside training `skills_gap` prompts (74 of 108 test examples). Matching and gap test jobs are almost all seen in training. | High | 3 |
 | C | About 8% of category test resumes and 13% of matching test resumes have a near-duplicate in train, and for category the twin has the same label 96 times out of 99. | Medium | 4 |
 | D | The Qwen3 chat template adds an empty think block to training text, which does not match default inference. | Medium | 5 |
@@ -18,7 +18,7 @@ The data is well formed and fits the context window, but it is **not ready for t
 
 Checks that passed: no format errors in 52,645 examples, no example above 950 tokens, no resume text shared exactly between splits, licenses and revisions unchanged on the Hub.
 
-Two statements in my earlier `REPORT.md` need correcting. First, "final train file: 0 emails" was true for normal emails only. Second, the job overlap between tasks was described as a small known overlap, but it is large (section 3).
+Two statements in the earlier `REPORT.md` are corrected here. First, "final train file: 0 emails" was true for normal emails only. Second, the job overlap between tasks was described as a small known overlap, but it is large (section 3).
 
 ## 1. Examples per task and split
 
@@ -50,7 +50,7 @@ The nonameee tables supply matching, skills gap and part of job skills, so 36.5%
 
 ## 3. Job IDs across tasks and splits
 
-Job IDs are not stored in the processed files. I rebuilt them: `job_to_skills` rows from nonameee carry the job id in the interim group key, matching rows were matched to the raw job table by their job text, and skills gap rows by their required skill list.
+Job IDs are not stored in the processed files. They were rebuilt as follows: `job_to_skills` rows from nonameee carry the job id in the interim group key, matching rows were matched to the raw job table by their job text, and skills gap rows by their required skill list.
 
 | Task | Examples | Job id found | Ambiguous |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Job IDs are not stored in the processed files. I rebuilt them: `job_to_skills` r
 
 Validation is similar (for example 1,052 of 1,075 matching examples).
 
-**Direct answer leak.** The skills gap prompt contains the line `Required job skills: ...`, which is the job's skill list. That list is the answer to `job_to_skills` for the same job (the prompt keeps up to 20 skills, the answer up to 15). I checked this directly: for the nonameee part of `job_to_skills`, the test answer appears word for word as the start of a training skills gap prompt in **74 of 108** test examples (68.5%), and in 85 of 118 validation examples (72%). A model can score well on that test by memorising.
+**Direct answer leak.** The skills gap prompt contains the line `Required job skills: ...`, which is the job's skill list. That list is the answer to `job_to_skills` for the same job (the prompt keeps up to 20 skills, the answer up to 15). Checked directly: for the nonameee part of `job_to_skills`, the test answer appears word for word as the start of a training skills gap prompt in **74 of 108** test examples (68.5%), and in 85 of 118 validation examples (72%). A model can score well on that test by memorising.
 
 The lang-uk part (93% of `job_to_skills`) is not affected: 14 of 1,625 test job texts (0.9%) also occur in train `job_to_skills`. Reposts inside one source are rare: 39 repeated texts among 15,000 lang-uk jobs, 24 among 1,144 nonameee jobs.
 
@@ -139,7 +139,7 @@ Single turn only, constant system prompt, no tool or multi-turn examples.
 | resume_job_matching | 735.1 | 751 | 833 | 871 | 950 | 21.9 |
 | **All train** | **397.6** | 345 | 788 | 834 | 950 | 31.4 |
 
-Validation and test are within a few tokens of train for every task (largest example: validation 885, test 925). No example exceeds 1,024 tokens, so a maximum sequence length of 1,024 loses nothing. My earlier character-based estimate (max about 830) was about 14% too low.
+Validation and test are within a few tokens of train for every task (largest example: validation 885, test 925). No example exceeds 1,024 tokens, so a maximum sequence length of 1,024 loses nothing. The earlier character-based estimate (max about 830) was about 14% too low.
 
 Train text is about 16.7 million tokens per epoch. Answer side tokens are 31.4 on average, which includes about 6 tokens of think block, end token and newline, so the loss covers only about 8% of the tokens. For matching the answer is 22 tokens against about 735 prompt tokens.
 
@@ -151,7 +151,7 @@ Train text is about 16.7 million tokens per epoch. Answer side tokens are 31.4 o
 
 **Djinni job to main skill.** 41 skills in train, largest JavaScript 12.9% (1,553), smallest 13. Test has skills with 1 example. Some answers repeat many times: the answer for title "DevOps Engineer" with skill "DevOps" occurs 119 times, "Project Manager" 92 times.
 
-**Skills gap.** 94.3% of all required skills are labelled missing. 50.8% of examples have no matched skill, and 0% have everything matched. Always answering "all missing" gets 94.3% of the skills right. The labels come from exact text comparison, so "machine learning" versus "ml" counts as a gap. I consider this task unreliable as built.
+**Skills gap.** 94.3% of all required skills are labelled missing. 50.8% of examples have no matched skill, and 0% have everything matched. Always answering "all missing" gets 94.3% of the skills right. The labels come from exact text comparison, so "machine learning" versus "ml" counts as a gap. This task is considered unreliable as built.
 
 **Profile.** The answer is copied from the input by construction: 100% of target skills appear literally in the input text. Only 0.1% have no education and 0.1% have a company of "Fresher" or "Unknown". This is an easy copying task and it comes from a mostly synthetic source, so it will not show real parsing ability.
 
@@ -162,12 +162,12 @@ Train text is about 16.7 million tokens per epoch. Answer side tokens are 31.4 o
 **Other flags (all splits).** 1,135 job or resume texts are mostly uppercase (nonameee job posts). 32 contain HTML leftovers, 32 have more than 10% non-ASCII letters, 3 have five or more placeholders, 3 are under 150 characters, 2 contain escaped newline text. These are small.
 
 **Personal data left after scrubbing.** This is the most important quality finding.
-* Uppercase links (`HTTPS://...`) were not removed because my link pattern was lowercase only: 392 left, nearly all job board links in job posts.
-* **resume-atlas:** the dataset removed `@` and `.` characters, so emails look like `jamesmarcusgmailcom`, and phones are bare 10-digit numbers. My scrubber missed both. **2,759 of 11,885 atlas examples (23.2%)** contain at least one: 1,606 with an email fragment, 1,793 with a 10-digit number. There are 1,002 distinct email fragments and 689 distinct numbers, of which only about 90 look like placeholders (`0123456789`, `5555555555`). Names appear at the start of many resumes as well and were never audited. Some of this may be fake data, but I cannot tell, so I treat it as personal data.
+* Uppercase links (`HTTPS://...`) were not removed because the link pattern was lowercase only: 392 left, nearly all job board links in job posts.
+* **resume-atlas:** the dataset removed `@` and `.` characters, so emails look like `jamesmarcusgmailcom`, and phones are bare 10-digit numbers. The scrubber missed both. **2,759 of 11,885 atlas examples (23.2%)** contain at least one: 1,606 with an email fragment, 1,793 with a 10-digit number. There are 1,002 distinct email fragments and 689 distinct numbers, of which only about 90 look like placeholders (`0123456789`, `5555555555`). Names appear at the start of many resumes as well and were never audited. Some of this may be fake data, but this cannot be determined, so it is treated as personal data.
 
 ## 8. Licenses on the original Hugging Face repositories
 
-Read live from the Hub on 2026-11-28 and compared with my manifest.
+Read live from the Hub on 2026-11-28 and compared with the manifest.
 
 | Dataset | License on Hub | Same as manifest | Gated | Revision changed since download |
 | --- | --- | --- | --- | --- |
@@ -191,7 +191,7 @@ Action for the thesis: cite every source, state the declared licenses, and state
 
 ## 9. Proposed changes to existing scripts (not applied)
 
-I did not change any script or data. These are my proposals for you to approve.
+No script or data was changed by this audit. The proposals below are pending approval.
 
 | # | Change | Fixes |
 | --- | --- | --- |
@@ -199,19 +199,19 @@ I did not change any script or data. These are my proposals for you to approve.
 | 2 | Group `job_to_skills`, `skills_gap` and `resume_job_matching` by job as well as by candidate. Practical rule: choose 10% of jobs and 10% of candidates for test and 10% each for validation, keep a pair only when candidate and job are in the same split, and drop the cross pairs. | B |
 | 3 | Remove the `Required job skills` line from the skills gap prompt for jobs whose skills are asked in `job_to_skills`, or drop the nonameee part of `job_to_skills`. Rule 2 already prevents the leak. | B |
 | 4 | Before splitting, link near-duplicate resumes (cosine 0.9 or higher) into one group with union-find, so twins share a split. Also write a `test_clean.jsonl` with the leaked and near-duplicate examples removed, to report next to the full test score. | C |
-| 5 | Pick one template convention. I propose non-thinking (`enable_thinking=False`) for training, validation and testing, with loss on the answer tokens only. Add a small test that renders a training example and an inference prompt and checks the prefix is identical. | D |
+| 5 | Pick one template convention. Proposed: non-thinking (`enable_thinking=False`) for training, validation and testing, with loss on the answer tokens only. Add a small test that renders a training example and an inference prompt and checks the prefix is identical. | D |
 | 6 | Drop `skills_gap` from the first training run, or rebuild it with normalised skills (lowercase, singular, an alias list). | E |
 | 7 | For matching, remove the redundant score from the answer. Create negative pairs (resume and job from different categories with low skill overlap), labelled as derived, so the model can answer "does not fit". | E |
-| 8 | Raise the clip limit (about 4,000 characters, about 1,000 tokens for resumes), or truncate sections intelligently (keep education and skills). Sequence length 2,048 on a T4 with a 4-bit adapter and batch size 1 is likely possible, but I have not tested it. | truncation |
+| 8 | Raise the clip limit (about 4,000 characters, about 1,000 tokens for resumes), or truncate sections intelligently (keep education and skills). Sequence length 2,048 on a T4 with a 4-bit adapter and batch size 1 is likely possible, but this was not tested. | truncation |
 | 9 | Balance the mix: cap answers that repeat more than about 20 times, upsample or weight Q&A and profile, and report results per task rather than only overall. | imbalance |
 
 ## 10. Proposal: a high-quality dataset for resume improvement and job-specific CV generation
 
-No suitable public dataset exists (checked in the first report), so I propose to build a small, careful one, label it as synthetic, and prove its quality instead of assuming it.
+No suitable public dataset exists (checked in the first report), so a small, carefully built dataset is proposed, labelled as synthetic, with its quality verified rather than assumed.
 
 **Principles.** No invented facts (every employer, title, date, degree, skill and number in an output must come from the input profile). Every example records its origin. Every rule that filters data is written down and counted. Humans check a sample.
 
-**Raw material I already have and have approved.** About 4,800 structured resumes with no personal contact data (mostly synthetic), 1,167 real job posts, 142,000 IT job posts, and strong and medium match pairs to link profiles to jobs.
+**Approved raw material.** About 4,800 structured resumes with no personal contact data (mostly synthetic), 1,167 real job posts, 142,000 IT job posts, and strong and medium match pairs to link profiles to jobs.
 
 ### Dataset A: resume improvement
 
@@ -235,9 +235,9 @@ Task: structured profile plus job description in, tailored resume out.
 
 ### Evaluation set (shared)
 
-A human-written test set of 100 to 200 examples, written by me or by volunteers with a signed consent and, if real resumes are used, approval from the university ethics process. Metrics: rate of facts not in the profile (main metric, should be 0), job skill coverage within the supported limit, human rubric on 100 samples, and an LLM judge only as a second opinion. Compare the base Qwen3-1.7B, the fine-tuned model and the teacher.
+A human-written test set of 100 to 200 examples, written by the author or by volunteers with a signed consent and, if real resumes are used, approval from the university ethics process. Metrics: rate of facts not in the profile (main metric, should be 0), job skill coverage within the supported limit, human rubric on 100 samples, and an LLM judge only as a second opinion. Compare the base Qwen3-1.7B, the fine-tuned model and the teacher.
 
-### Risks and how I handle them
+### Risks and mitigations
 
 | Risk | Handling |
 | --- | --- |

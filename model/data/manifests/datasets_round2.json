@@ -41,7 +41,7 @@
       "fills": "skills_gap rebuild: map different wordings to one skill",
       "structure": "Full ESCO v1.1.0 skill list with preferred label and description. Query and relevance tables are very large (6.25M rows for test) and are not needed.",
       "why": "Fixes the main weakness of the current skills gap labels (exact text match). Only the 1.9 MB corpus file is needed.",
-      "limits": "The repository license is CC BY 4.0, but I could not open the official ESCO terms page (404 and 429 errors), so the ESCO license itself is not confirmed.",
+      "limits": "The repository license is CC BY 4.0, but the official ESCO terms page could not be opened (404 and 429 errors), so the ESCO license itself is not confirmed.",
       "next_check": "Confirm the ESCO license on the official site before use."
     },
     {
@@ -150,13 +150,13 @@
   "findings": [
     "Resume improvement: no dataset found again in 8 more searches (resume enhancement, optimization, rewrite, bullet points, tailoring, cover letter, coach, interview). The gap is real.",
     "Job specific CV generation: only iteratecv-resume-tailoring exists, with a broken license chain. The gap is real.",
-    "Negative matching examples: the only 'No Fit' labels sit in sets derived from the unlicensed cnamuangtoun dataset. We should build negatives ourselves from the approved data.",
+    "Negative matching examples: the only 'No Fit' labels sit in sets derived from the unlicensed cnamuangtoun dataset. Negatives should be built from the approved data.",
     "Human labelled skills are available. This lets us replace the weakest label (keyword extracted skills) with spans written by people, and gives an evaluation set."
   ],
   "esco_license_check": {
     "date": "2026-11-28",
     "found": "The European Commission legal notice says content owned by the EU on its websites is licensed CC BY 4.0 unless a specific notice says otherwise. The ESCO site (esco.ec.europa.eu) is a Commission site and its download page says the dataset is free of charge.",
-    "not_found": "No ESCO specific license page could be opened (several URLs returned 404 or 429), so I found no ESCO specific exception and no ESCO specific confirmation.",
+    "not_found": "No ESCO specific license page could be opened (several URLs returned 404 or 429), so no ESCO-specific exception or confirmation was found.",
     "status": "probable CC BY 4.0, not confirmed at ESCO level. Deferred: ESCO is not downloaded in this rebuild because skills gap is dropped."
   }
 }

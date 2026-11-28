@@ -103,7 +103,7 @@ Emails, links and phone numbers are replaced with `[EMAIL]`, `[URL]` and `[PHONE
 
 Short version, see `REBUILD_REPORT.md` for numbers.
 
-* Matching labels come from the authors' formula. No fit pairs are derived by me. Evaluation uses only about 110 distinct jobs and 6 to 10 strong_fit examples.
+* Matching labels come from the authors' formula. No-fit pairs are derived, not human labelled. Evaluation uses only about 110 distinct jobs and 6 to 10 strong_fit examples.
 * Profile extraction is a copy task from a mostly synthetic source.
 * Text is cut at 2,000 characters (1,500 per side in matching).
 * Career question answering is small.

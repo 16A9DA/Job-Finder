@@ -15,8 +15,8 @@
       ],
       "structure": "JSON per line: personal_info, experience, education, skills, projects, certifications, achievements, publications, workshops, internships, teaching_experience",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "Full file scan: 4607 rows have an email field. About 4600 use example.com, example.org or example.net, so they are synthetic. 7 look real (one person, city.ac.uk). No emails outside personal_info. Our scripts never read personal_info and scrub all other text.",
-      "limitations": "Card says it merges real and synthetic CVs, mix is not labelled per row. The email check suggests about 95 percent synthetic. We have no raw resume text, only the JSON, so the input text is rendered from the JSON. Mostly technical roles."
+      "pii_scan": "Full file scan: 4607 rows have an email field. About 4600 use example.com, example.org or example.net, so they are synthetic. 7 look real (one person, city.ac.uk). No emails outside personal_info. The scripts never read personal_info and scrub all other text.",
+      "limitations": "Card says it merges real and synthetic CVs, mix is not labelled per row. The email check suggests about 95 percent synthetic. No raw resume text is available, only the JSON, so the input text is rendered from the JSON. Mostly technical roles."
     },
     {
       "id": "nonameee12233/job-resume-matching",
@@ -37,7 +37,7 @@
       "structure": "cv.csv: candidate_id, resume_text, clean_skills, experience_text, education_text. job.csv: job_id, job_title, category, job_description, clean_skills. matches.csv: candidate_id, job_id, final_score, label_strength and component scores.",
       "download_method": "huggingface_hub.hf_hub_download",
       "pii_scan": "Full file scan: cv.csv 0 emails and 0 phones. job.csv has 152 emails and 60 phones, these are recruiter contacts inside job posts. Scrubbed in prepare step.",
-      "limitations": "Match scores are computed by the authors' formula (semantic, skill, position, category, experience, education), not human labels. They measure agreement with that formula. Skills are keyword extracted. Embedding columns are dropped by our scripts."
+      "limitations": "Match scores are computed by the authors' formula (semantic, skill, position, category, experience, education), not human labels. They measure agreement with that formula. Skills are keyword extracted. Embedding columns are dropped by the scripts."
     },
     {
       "id": "lang-uk/recruitment-dataset-job-descriptions-english",
@@ -53,7 +53,7 @@
       ],
       "structure": "Position, Long Description, Company Name, Exp Years, Primary Keyword, English Level, Published, Long Description_lang, id",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "0 emails in first 100 rows. Company names present, dropped by our scripts.",
+      "pii_scan": "0 emails in first 100 rows. Company names present, dropped by the scripts.",
       "limitations": "IT jobs only, from one Ukrainian platform (Djinni), 2020 to 2023. Text is normal English (checked: 93 percent of descriptions contain 'the'). Primary Keyword is a single main skill, not a full skill list."
     },
     {
@@ -123,7 +123,7 @@
       ],
       "structure": "Position, Moreinfo, Looking For, Highlights, Primary Keyword, English Level, Experience Years, CV, CV_lang, id",
       "download_method": "huggingface_hub.hf_hub_download",
-      "pii_scan": "Full scan, see manifests/audit/candidates.json. 0 emails. Social handles in about 5,000 CVs, which we exclude. Some personal names remain and cannot be measured.",
+      "pii_scan": "Full scan, see manifests/audit/candidates.json. 0 emails. Social handles in about 5,000 CVs, which are excluded. Some personal names remain and cannot be measured.",
       "limitations": "IT candidates from one platform, short free text (median 751 characters), labels are written by the candidates themselves. Approved with conditions listed in datasets_round2.json."
     }
   ],
@@ -142,7 +142,7 @@
     },
     {
       "id": "opensporks/resumes",
-      "reason": "CC0, but it is the scraped LiveCareer resume set with real-looking resumes. Loader fails (pdf decoding). Same text family as resume-atlas, which we already use."
+      "reason": "CC0, but it is the scraped LiveCareer resume set with real-looking resumes. Loader fails (pdf decoding). Same text family as resume-atlas (dropped after the audit)."
     },
     {
       "id": "Avik812/Resume_Dataset",
@@ -184,7 +184,7 @@
   "gaps": [
     "Resume improvement (rewrite suggestions): no permissive public dataset found.",
     "Job-specific resume generation: none found with a clean license and no personal data.",
-    "Skills gap: no direct dataset. We derive it from skills lists in nonameee12233/job-resume-matching (job skills minus candidate skills)."
+    "Skills gap: no direct dataset. It is derived from skills lists in nonameee12233/job-resume-matching (job skills minus candidate skills)."
   ],
   "dropped_after_audit": [
     {

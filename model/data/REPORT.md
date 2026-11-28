@@ -7,7 +7,7 @@ Date of review: 2026-11-28. Scope: dataset research, collection and preparation 
 ## 1. Method
 
 1. Searched the Hugging Face Hub (API search by keyword, sorted by downloads) for resume, job description, matching, career guidance, skill gap and resume generation data. Over 100 distinct candidates appeared.
-2. Shortlisted 19. For each one I read the dataset card, checked the license field, and streamed real rows to see the columns and sample values. The card alone was never trusted.
+2. Shortlisted 19. For each, the dataset card was read, the license field checked, and real rows streamed to inspect columns and sample values. The card alone was never trusted.
 3. Scanned for emails and phone numbers. First on 100 rows, then on the full files for the approved ones.
 4. Approved 6 datasets and rejected 13, each with a written reason in `manifests/datasets.json`.
 5. Downloaded the approved ones at a fixed revision and built the chat examples.
@@ -21,7 +21,7 @@ The first scan on 100 rows was misleading for one dataset. The structured resume
 | datasetmaster/resumes | MIT | 4,817 | Structured JSON resumes. About 95 percent synthetic. |
 | ahmedheakl/resume-atlas | MIT | 13,389 | Resume text with a category label. Small words removed. |
 | nonameee12233/job-resume-matching | MIT | 9,544 resumes, 1,167 jobs, 122,560 pairs | Real job posts. Match scores come from a formula. |
-| lang-uk/recruitment-dataset-job-descriptions-english | MIT | 141,897 | IT jobs from one platform. We sample 15,000. |
+| lang-uk/recruitment-dataset-job-descriptions-english | MIT | 141,897 | IT jobs from one platform. A sample of 15,000 is used. |
 | Pradeep016/career-guidance-qa-dataset | CC BY 4.0 | 1,620 | Short question and answer pairs. Needs attribution. |
 | VamshiSurya/Career-Guidance | MIT | 1,785 | AI career focus. Mostly repeated rows. |
 
@@ -48,9 +48,9 @@ Validation has 5,190 examples and test has 5,456, about 10 percent each.
 
 **Job description to skills.** The nonameee skill lists come from the authors' keyword extraction, not from people, so they can miss skills or add odd ones. lang-uk gives only one main skill per job and covers IT jobs only. Real, normal English text, which is good.
 
-**Resume and job matching.** The score is computed by the authors' formula from meaning similarity, skills, position, category, experience and education. It is not a human judgement. Every pair in the file is positive (weak, medium or strong), so there are no clear mismatches. A model trained on this cannot learn to say a resume does not fit. The label mix is also artificial: strong pairs are 0.6 percent in the file but about 7 percent in our sample, because we keep all strong pairs and sample the other two.
+**Resume and job matching.** The score is computed by the authors' formula from meaning similarity, skills, position, category, experience and education. It is not a human judgement. Every pair in the file is positive (weak, medium or strong), so there are no clear mismatches. A model trained on this cannot learn to say a resume does not fit. The label mix is also artificial: strong pairs are 0.6 percent in the file but about 7 percent in the sample, because all strong pairs are kept and the other two labels are sampled.
 
-**Skills gap.** Derived by comparing the candidate skill list with the job skill list using exact text match. Result: 94 percent of required skills are labelled missing and 51 percent of examples have no matched skill. Different wording ("machine learning" and "ml") counts as missing. This label is noisy and I consider it unreliable. Options: drop it for the first training run, or rebuild it with a better skill match.
+**Skills gap.** Derived by comparing the candidate skill list with the job skill list using exact text match. Result: 94 percent of required skills are labelled missing and 51 percent of examples have no matched skill. Different wording ("machine learning" and "ml") counts as missing. This label is noisy and considered unreliable. Options: drop it for the first training run, or rebuild it with a better skill match.
 
 **Career questions and answers.** Small. Answers are short and generic, median 205 characters, and the origin of the answers is not documented. VamshiSurya contributes only 121 train examples because most rows were repeats. This will teach tone, not real advice quality.
 

@@ -16,7 +16,7 @@ All numbers below come from the audit scripts in `model/evaluation/`, rerun on t
 
 New data added: `jjzha/skillspan` (human labelled skills) and the real candidate CVs from `lang-uk`. Round 2 research found nothing for resume improvement or CV generation, so those two tasks still have no data.
 
-ESCO and O*NET were not downloaded. They would only be used to rebuild skills gap, which is dropped for now. The ESCO license is probably CC BY 4.0 through the European Commission legal notice, but I could not confirm it at ESCO level. O*NET is CC BY 4.0, read on the official page.
+ESCO and O*NET were not downloaded. They would only be used to rebuild skills gap, which is dropped for now. The ESCO license is probably CC BY 4.0 through the European Commission legal notice, but it could not be confirmed at ESCO level. O*NET is CC BY 4.0, read on the official page.
 
 ## 2. Final dataset
 
@@ -38,7 +38,7 @@ Sources of train examples: nonameee 13,101, lang-uk jobs 11,992, lang-uk candida
 
 **Grouping.** Every resume text, job text and question belongs to a group. Near copies are merged with TF-IDF cosine similarity of 0.9 or higher, using a union-find. A group is assigned to one split by a hash. Resume and job texts share this across tasks, so a job used in matching and in job_to_skills lands in the same split for both. Validation and test therefore contain jobs and resumes that training never saw.
 
-**Matching pairs.** A pair is only valid when the candidate and the job are in the same split. I decide the split of each candidate and job first, then choose pairs split by split. Train is capped (4,000 medium, 4,000 weak, all 506 strong, 4,000 negatives). Validation and test use every pair that exists plus 800 negatives each. Answer is now `{"fit": ...}` with labels no_fit, weak_fit, medium_fit and strong_fit. The score was removed because it only repeated the label.
+**Matching pairs.** A pair is only valid when the candidate and the job are in the same split. The split of each candidate and job is decided first, then pairs are chosen split by split. Train is capped (4,000 medium, 4,000 weak, all 506 strong, 4,000 negatives). Validation and test use every pair that exists plus 800 negatives each. Answer is now `{"fit": ...}` with labels no_fit, weak_fit, medium_fit and strong_fit. The score was removed because it only repeated the label.
 
 **Negatives.** A negative is a candidate and a job with no skill in common that are not listed as a match. Half come from different categories and half from the same category. This is derived data, not human labelled.
 
@@ -84,16 +84,16 @@ Train text is about 17.1 million tokens per epoch. With the non-thinking templat
 
 ## 6. Remaining risks
 
-1. **Names in candidate CVs.** I could not measure personal names (no name detector installed). A manual look found some. This is a limitation to state in the thesis.
+1. **Names in candidate CVs.** Personal names could not be measured (no name detector installed). A manual inspection found some. This is a limitation of the data.
 2. **Matching labels** still come from the authors' formula, not from people, and strong_fit is almost empty in the evaluation sets.
 3. **Near duplicate check is approximate.** It misses paraphrases. Five skillspan sentences differ only by punctuation or case across splits (exact copies are removed, these are not).
 4. **Upstream license of nonameee** is unverified (its card asks for a license check). resume-atlas file is dropped but its raw copy is still on disk in `model/data/raw` (untracked, not read by any script).
 5. **Text is cut** at 2,000 characters (1,500 per side for matching). Skills mentioned later cannot be predicted. Raising the limit was postponed.
 6. **No data yet** for resume improvement or job specific CV generation.
 
-## 7. Not done, and for your decision
+## 7. Open items
 
-* Raising the text limit (proposal 8) and rebalancing the task mix (proposal 9). I postponed them until a baseline run shows whether they matter.
+* Raising the text limit (proposal 8) and rebalancing the task mix (proposal 9). They are postponed until a baseline run shows whether they matter.
 * A small pilot (about 300 examples) for resume improvement and CV generation, following the plan in `AUDIT_REPORT.md` section 10.
 * Rebuilding skills gap with ESCO or O*NET.
 * A baseline run of the untouched Qwen3-1.7B on the validation set.
