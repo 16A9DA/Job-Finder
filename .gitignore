@@ -37,6 +37,3 @@ model/data/processed/*
 *.ckpt
 model/training/outputs/
 model/training/checkpoints/
-
-# resume text excerpts from the quality audit
-model/data/manifests/audit/resume_quality_examples.json
