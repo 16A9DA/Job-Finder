@@ -2,25 +2,19 @@
 
 | File | What it does |
 | --- | --- |
-| `baseline_qwen3.ipynb` | Colab notebook. Runs the untouched Qwen3-1.7B on a fixed sample of validation, scores it per task, and compares it with simple no-AI baselines. Everything is inside the notebook, no other files are needed. |
+| `baseline_qwen3.ipynb` | Colab notebook. Rebuilds the data from the public Hugging Face files, runs the untouched Qwen3-1.7B on a fixed sample of validation, scores it per task, and compares it with simple no-AI baselines. Everything is inside the notebook. |
 | `check_template.py` | Mac script. Checks that every training text starts with the exact inference prompt. |
 | `audit_*.py` | Mac scripts. Data checks, see `../data/REBUILD_REPORT.md`. |
 
 ## Running the notebook
 
-1. On the Mac, make the data zip from the repo root:
-
-   ```
-   cd model/data && zip -j ../colab_data.zip processed/*.jsonl manifests/processed_hashes.json
-   ```
-
-   The zip is ignored by git. It is about 26 MB.
-2. Open `baseline_qwen3.ipynb` in Google Colab (File, Upload notebook).
-3. Runtime, Change runtime type, T4 GPU.
-4. Run the cells from top to bottom. The upload cell asks for `colab_data.zip`.
+1. Open `baseline_qwen3.ipynb` in Google Colab (File, Open notebook, GitHub).
+2. Runtime, Change runtime type, T4 GPU.
+3. Run the cells from top to bottom. Nothing needs to be uploaded.
+4. The data cells download about 600 MB and take a few minutes. They end with a hash check against the Mac copy. If it says DIFFERENT, stop and tell me before using the results.
 5. The last cell downloads the model answers and the scores. Keep both files, the tuned model is compared against them.
 
-The second cell compares the three data files against hashes saved on the Mac, so the notebook stops if the data is not the file we built.
+The data cells are copies of `model/scripts/common.py`, `prepare.py` and `split.py`. If those scripts change, the notebook must be rebuilt from them.
 
 ## Rules for fair comparison
 
