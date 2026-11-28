@@ -6,6 +6,7 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 
 | File | Purpose |
 | --- | --- |
+| `generate_resume_data.ipynb` | Kaggle notebook. A larger open model (Qwen3-8B) writes resume examples from the structured profiles of `datasetmaster/resumes`: resume generation, resume improvement and professional summary. Outputs are checked against the source and examples that add new facts are rejected. Test profiles are never used. |
 | `finetune_qwen3.ipynb` | Kaggle notebook. Rebuilds the dataset with the same pinned files and hash check as the baseline, trains a LoRA adapter, scores the fixed validation sample and runs a retention check. |
 
 ## Method
@@ -29,6 +30,20 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | `ft_validation_scores.json` | Scores in the same format as `../evaluation/result/base_validation_scores.json`, plus training settings |
 | `retention.jsonl` | Answers to general prompts with the adapter and with the base model |
 | `adapter/` | LoRA weights, not tracked in git |
+
+## Synthetic resume data
+
+Qwen3-8B (Apache 2.0) is the teacher. Claude models are not used to create training data because the provider policy does not allow training another model on their outputs without authorization.
+
+| Task | Input | Target |
+| --- | --- | --- |
+| `resume_generation` | structured profile | complete resume |
+| `resume_improvement` | plain rendering of the profile | restructured resume with stronger wording |
+| `profile_summary` | structured profile | summary of two to three sentences |
+
+An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, or contains a number, capitalised name or tool name that the source does not. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
+
+Outputs: `synthetic_v2.jsonl` (kept examples in chat format), `synthetic_rejected.jsonl`, `synthetic_stats.json`.
 
 ## Retention check
 
