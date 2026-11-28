@@ -6,33 +6,33 @@
     "conflict": 0,
     "kept": 4739
   },
-  "resume_to_category": {
-    "built": 13389,
+  "resume_to_skill_area": {
+    "built": 11998,
     "invalid": 0,
-    "duplicate": 1143,
-    "conflict": 361,
-    "kept": 11885
+    "duplicate": 0,
+    "conflict": 0,
+    "kept": 11998
   },
   "job_to_skills": {
-    "built": 16167,
+    "built": 15794,
     "invalid": 0,
-    "duplicate": 0,
-    "conflict": 23,
-    "kept": 16144
+    "duplicate": 4,
+    "conflict": 8,
+    "kept": 15782
   },
   "resume_job_matching": {
-    "built": 10774,
+    "built": 18774,
     "invalid": 0,
     "duplicate": 0,
     "conflict": 0,
-    "kept": 10774
+    "kept": 18774
   },
-  "skills_gap": {
-    "built": 7995,
+  "skill_extraction": {
+    "built": 4139,
     "invalid": 0,
-    "duplicate": 656,
-    "conflict": 0,
-    "kept": 7339
+    "duplicate": 150,
+    "conflict": 50,
+    "kept": 3939
   },
   "career_qa": {
     "built": 3405,
@@ -40,5 +40,46 @@
     "duplicate": 1613,
     "conflict": 0,
     "kept": 1764
+  },
+  "details": {
+    "job_to_skills": {
+      "nonameee_skills_seen": 14588,
+      "nonameee_skills_found_in_text": 4821
+    },
+    "matching_pairs_built": {
+      "strong_fit": {
+        "pairs": 774,
+        "different_category_share": 0.047
+      },
+      "medium_fit": {
+        "pairs": 6000,
+        "different_category_share": 0.07
+      },
+      "weak_fit": {
+        "pairs": 6000,
+        "different_category_share": 0.179
+      },
+      "no_fit": {
+        "pairs": 6000,
+        "different_category_share": 0.5
+      }
+    },
+    "skillspan": {
+      "train": {
+        "sentences": 4800,
+        "with_span": 1476,
+        "without_span_kept": 442
+      },
+      "dev": {
+        "sentences": 3174,
+        "with_span": 842,
+        "without_span_kept": 252
+      },
+      "test": {
+        "sentences": 3569,
+        "with_span": 867,
+        "without_span_kept": 260
+      }
+    }
   }
 }

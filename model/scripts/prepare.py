@@ -1,11 +1,14 @@
 import json
+import re
 
+import numpy as np
 import pandas as pd
 
-from common import INTERIM, MANIFESTS, RAW, clip, scrub, text_key
+from common import INTERIM, MANIFESTS, RAW, SOCIAL, clip, scrub
 
 SEED = 13
 NONAME = RAW / "nonameee12233__job-resume-matching"
+FIT_NAME = {"strong_positive": "strong_fit", "medium_positive": "medium_fit", "weak_positive": "weak_fit"}
 
 
 def s(value):
@@ -13,8 +16,12 @@ def s(value):
     return "" if pd.isna(value) else str(value).strip()
 
 
-def example(task, source, group, user, assistant):
-    return {"task": task, "source": source, "group": group, "user": user, "assistant": assistant}
+def example(task, source, user, assistant, resume=None, job=None, group=None, split=None):
+    # resume, job and group are only used later to keep related examples in one split
+    return {
+        "task": task, "source": source, "user": user, "assistant": assistant,
+        "resume_text": resume, "job_text": job, "group": group, "fixed_split": split,
+    }
 
 
 def clean_list(items):
@@ -36,6 +43,11 @@ def skill_list(raw):
         return []
 
 
+def norm(text):
+    # lowercase, letters and digits only, so "Node.js," and "node js" compare equal
+    return " " + re.sub(r"[^a-z0-9+#]+", " ", str(text).lower()).strip() + " "
+
+
 def collect_names(node, out):
     # walks the nested skills object and gathers skill names
     if isinstance(node, dict):
@@ -50,6 +62,12 @@ def collect_names(node, out):
                 out.append(value)
             else:
                 collect_names(value, out)
+
+
+def detok(text):
+    # tokens joined with spaces, then spaces before punctuation removed
+    text = re.sub(r" ([,.;:!?)\]])", r"\1", text)
+    return re.sub(r"([(\[]) ", r"\1", text)
 
 
 # ---- task builders ----
@@ -90,29 +108,46 @@ def build_profiles():
 
         user = "Extract the job titles, skills and education from this resume. Answer with JSON.\n\nResume:\n" + text
         target = {"job_titles": titles, "skills": skills, "education": education}
-        out.append(example("resume_to_profile", "datasetmaster/resumes", text_key(text), user, json.dumps(target, ensure_ascii=False)))
+        out.append(example("resume_to_profile", "datasetmaster/resumes", user, json.dumps(target, ensure_ascii=False), resume=text))
     return out
 
 
-def build_categories():
-    df = pd.read_csv(RAW / "ahmedheakl__resume-atlas/train.csv")
+def build_candidate_cvs():
+    # real CVs, two labels the candidate wrote on the platform
+    path = RAW / "lang-uk__recruitment-dataset-candidate-profiles-english/data/train-00000-of-00001.parquet"
+    df = pd.read_parquet(path, columns=["CV", "Primary Keyword", "Experience Years"])
+    df = df.dropna()
+    df = df[df["CV"].str.len() >= 200]
+    # leave out CVs that point to a person (handles, profiles)
+    df = df[~df["CV"].str.contains(SOCIAL)]
+    df = df.sample(12000, random_state=SEED)
     out = []
-    for text, category in zip(df.Text, df.Category):
-        text, category = clip(scrub(s(text)), 2000), s(category)
-        user = "Which job category fits this resume? Answer with the category name only.\n\nResume:\n" + text
-        out.append(example("resume_to_category", "ahmedheakl/resume-atlas", text_key(text), user, category))
-    return out
-
-
-def build_job_skills(jobs):
-    out = []
-    for _, j in jobs.iterrows():
-        skills = skill_list(j.clean_skills_json)[:15]
-        desc = clip(scrub(s(j.job_description)), 2000)
-        if len(desc) < 100 or not skills:
+    for cv, keyword, years in zip(df["CV"], df["Primary Keyword"], df["Experience Years"]):
+        text = clip(scrub(cv), 2000)
+        if len(text) < 150 or not s(keyword):
             continue
-        user = f"List the key skills this job requires, as a JSON list.\n\nJob title: {s(j.job_title)}\nJob description:\n{desc}"
-        out.append(example("job_to_skills", "nonameee12233/job-resume-matching", f"job:{j.job_id}", user, json.dumps(skills)))
+        years = int(years) if float(years).is_integer() else float(years)
+        user = "From this CV, give the candidate's main skill area and years of experience. Answer with JSON keys main_skill and experience_years.\n\nCV:\n" + text
+        target = {"main_skill": s(keyword), "experience_years": years}
+        out.append(example("resume_to_skill_area", "lang-uk/recruitment-dataset-candidate-profiles", user, json.dumps(target, ensure_ascii=False), resume=text))
+    return out
+
+
+def build_job_skills(job_df):
+    out = []
+    kept_skills = total_skills = 0
+    for _, j in job_df.iterrows():
+        desc = clip(scrub(s(j.job_description)), 2000)
+        skills = skill_list(j.clean_skills_json)[:15]
+        # keep only skills that are written in the text we show, so the answer can be found in the input
+        text_norm = norm(desc)
+        found = [x for x in skills if norm(x) in text_norm]
+        total_skills += len(skills)
+        kept_skills += len(found)
+        if len(desc) < 100 or len(found) < 3:
+            continue
+        user = f"List the key skills this job requires that are written in the text, as a JSON list.\n\nJob title: {s(j.job_title)}\nJob description:\n{desc}"
+        out.append(example("job_to_skills", "nonameee12233/job-resume-matching", user, json.dumps(found), job=desc))
 
     # second source: one main skill per job, sampled so it does not drown the rest
     path = RAW / "lang-uk__recruitment-dataset-job-descriptions-english/data/train-00000-of-00001.parquet"
@@ -125,55 +160,106 @@ def build_job_skills(jobs):
             continue
         user = "Give the job title and the main skill this job needs. Answer with JSON.\n\nJob description:\n" + desc
         target = {"job_title": title, "main_skill": skill}
-        out.append(example("job_to_skills", "lang-uk/recruitment-dataset", f"djinni:{d['id']}", user, json.dumps(target, ensure_ascii=False)))
-    return out
+        out.append(example("job_to_skills", "lang-uk/recruitment-dataset", user, json.dumps(target, ensure_ascii=False), job=desc))
+    return out, {"nonameee_skills_seen": total_skills, "nonameee_skills_found_in_text": kept_skills}
 
 
-def sample_pairs(matches):
-    # label counts are very uneven, so keep all strong ones and sample the rest
+def build_matching(rng):
+    cv_df = pd.read_csv(NONAME / "cv.csv", usecols=["candidate_id", "resume_text", "clean_skills_json", "inferred_category"])
+    job_df = pd.read_csv(NONAME / "job.csv", usecols=["job_id", "job_title", "job_description", "clean_skills_json", "category"])
+    matches = pd.read_csv(NONAME / "matches.csv", usecols=["candidate_id", "job_id", "label_strength"])
+
+    cv = {r.candidate_id: clip(scrub(s(r.resume_text)), 1500) for r in cv_df.itertuples()}
+    jobs = {r.job_id: (s(r.job_title), clip(scrub(s(r.job_description)), 1500)) for r in job_df.itertuples()}
+    cand_skills = {r.candidate_id: {x.lower() for x in skill_list(r.clean_skills_json)} for r in cv_df.itertuples()}
+    job_skills = {r.job_id: {x.lower() for x in skill_list(r.clean_skills_json)} for r in job_df.itertuples()}
+    cand_cat = {r.candidate_id: s(r.inferred_category).upper() or "UNKNOWN" for r in cv_df.itertuples()}
+    job_cat = {r.job_id: s(r.category).upper() or "UNKNOWN" for r in job_df.itertuples()}
+
+    # positives: keep all strong pairs, sample the other two because they are much bigger
     parts = []
-    for label, n in [("strong_positive", None), ("medium_positive", 5000), ("weak_positive", 5000)]:
+    for label, n in [("strong_positive", None), ("medium_positive", 6000), ("weak_positive", 6000)]:
         rows = matches[matches.label_strength == label]
         parts.append(rows if n is None else rows.sample(min(n, len(rows)), random_state=SEED))
-    return pd.concat(parts)
+    pairs = [(r.candidate_id, r.job_id, FIT_NAME[r.label_strength]) for r in pd.concat(parts).itertuples()]
 
-
-def build_matching(cv, jobs, pairs):
-    out = []
-    for m in pairs.itertuples():
-        c, j = cv.get(m.candidate_id), jobs.get(m.job_id)
-        if c is None or j is None:
+    # negatives: a candidate and a job with no skill in common, not listed as a match.
+    # Half come from different categories and half from the same category. If all were
+    # cross category the model could learn "different category means no fit" and skip the text.
+    # These are derived, not human labelled.
+    known = set(zip(matches.candidate_id, matches.job_id))
+    cand_ids, job_ids = list(cv), list(jobs)
+    negatives = {"different": set(), "same": set()}
+    tries = 0
+    while min(len(v) for v in negatives.values()) < 3000 and tries < 2000000:
+        tries += 1
+        c, j = cand_ids[rng.integers(len(cand_ids))], job_ids[rng.integers(len(job_ids))]
+        if (c, j) in known or "UNKNOWN" in (cand_cat[c], job_cat[j]) or (cand_skills[c] & job_skills[j]):
             continue
+        kind = "same" if cand_cat[c] == job_cat[j] else "different"
+        if len(negatives[kind]) < 3000:
+            negatives[kind].add((c, j))
+    pairs += [(c, j, "no_fit") for kind in negatives for c, j in sorted(negatives[kind])]
+
+    out, cross = [], {}
+    for c, j, label in pairs:
+        title, desc = jobs[j]
         user = (
-            "Rate how well this resume fits the job. Answer with JSON: fit (weak_positive, medium_positive "
-            "or strong_positive) and score from 0 to 1.\n\n"
-            f"Resume:\n{c['text']}\n\nJob: {j['title']}\n{j['text']}"
+            "Rate how well this resume fits the job. Answer with JSON: fit is one of no_fit, weak_fit, medium_fit or strong_fit.\n\n"
+            f"Resume:\n{cv[c]}\n\nJob: {title}\n{desc}"
         )
-        target = {"fit": m.label_strength, "score": round(float(m.final_score), 2)}
-        out.append(example("resume_job_matching", "nonameee12233/job-resume-matching", c["key"], user, json.dumps(target)))
-    return out
+        out.append(example("resume_job_matching", "nonameee12233/job-resume-matching", user, json.dumps({"fit": label}), resume=cv[c], job=desc))
+        stat = cross.setdefault(label, [0, 0])
+        stat[0] += 1
+        stat[1] += cand_cat[c] != job_cat[j]
+    info = {label: {"pairs": n, "different_category_share": round(d / n, 3)} for label, (n, d) in cross.items()}
+    return out, info
 
 
-def build_gap(cv, jobs, matches):
-    out = []
-    for m in matches.sample(8000, random_state=SEED + 1).itertuples():
-        c, j = cv.get(m.candidate_id), jobs.get(m.job_id)
-        if c is None or j is None:
-            continue
-        have, need = c["skills"][:30], j["skills"][:20]
-        if len(need) < 3 or not have:
-            continue
-        owned = {x.lower() for x in have}
-        target = {
-            "matched": [x for x in need if x.lower() in owned],
-            "missing": [x for x in need if x.lower() not in owned],
-        }
-        user = (
-            f"Candidate skills: {', '.join(have)}\nRequired job skills: {', '.join(need)}\n\n"
-            "Which required skills does the candidate have and which are missing? Answer with JSON keys matched and missing."
-        )
-        out.append(example("skills_gap", "derived from nonameee12233/job-resume-matching", c["key"], user, json.dumps(target)))
-    return out
+def build_skill_spans(rng):
+    # human labelled skill and knowledge spans in job ad sentences, official splits are kept
+    out, stats = [], {}
+    for name, split in [("train", "train"), ("dev", "validation"), ("test", "test")]:
+        # one json object per line
+        rows = [json.loads(line) for line in open(RAW / f"jjzha__skillspan/{name}.json") if line.strip()]
+        labelled, empty = [], []
+        for r in rows:
+            tokens = r["tokens"]
+            if len(tokens) < 5:
+                continue
+
+            def spans(tags):
+                found, current = [], []
+                for token, tag in zip(tokens, tags):
+                    if tag == "B":
+                        if current:
+                            found.append(current)
+                        current = [token]
+                    elif tag == "I" and current:
+                        current.append(token)
+                    else:
+                        if current:
+                            found.append(current)
+                        current = []
+                if current:
+                    found.append(current)
+                return [detok(" ".join(x)) for x in found]
+
+            skills, knowledge = spans(r["tags_skill"]), spans(r["tags_knowledge"])
+            item = (detok(" ".join(tokens)), skills, knowledge)
+            (labelled if skills or knowledge else empty).append(item)
+        # sentences without any span are the majority, keep some so the model learns to say nothing
+        keep_empty = int(0.3 * len(labelled))
+        picked = [empty[i] for i in rng.permutation(len(empty))[:keep_empty]]
+        stats[name] = {"sentences": len(rows), "with_span": len(labelled), "without_span_kept": len(picked)}
+        for text, skills, knowledge in labelled + picked:
+            user = (
+                "Find the skills and the knowledge areas mentioned in this job ad sentence. "
+                "Answer with JSON keys skills and knowledge, each a list of phrases copied from the sentence. "
+                "Use empty lists if there are none.\n\nSentence:\n" + text
+            )
+            out.append(example("skill_extraction", "jjzha/skillspan", user, json.dumps({"skills": skills, "knowledge": knowledge}, ensure_ascii=False), split=split))
+    return out, stats
 
 
 def build_qa():
@@ -186,7 +272,7 @@ def build_qa():
         df = pd.read_csv(RAW / path)
         for q, a in zip(df[q_col], df[a_col]):
             q, a = scrub(s(q)), scrub(s(a))
-            out.append(example("career_qa", source, "qa:" + text_key(q), q, a))
+            out.append(example("career_qa", source, q, a, group="qa:" + q.lower()))
     return out
 
 
@@ -194,7 +280,7 @@ def build_qa():
 
 
 def finish(task, items):
-    # drop broken rows, repeats and questions that have two different answers
+    # drop broken rows, repeats and inputs that have two different answers
     stats = {"built": len(items), "invalid": 0, "duplicate": 0, "conflict": 0}
     seen, kept = set(), []
     for x in items:
@@ -225,35 +311,27 @@ def finish(task, items):
     return stats
 
 
-def load_matching_tables():
-    cv_df = pd.read_csv(NONAME / "cv.csv", usecols=["candidate_id", "resume_text", "clean_skills_json"])
-    job_df = pd.read_csv(NONAME / "job.csv", usecols=["job_id", "job_title", "job_description", "clean_skills_json"])
-    matches = pd.read_csv(NONAME / "matches.csv", usecols=["candidate_id", "job_id", "final_score", "label_strength"])
-
-    cv = {}
-    for r in cv_df.itertuples():
-        text = clip(scrub(s(r.resume_text)), 1500)
-        cv[r.candidate_id] = {"text": text, "key": text_key(text), "skills": skill_list(r.clean_skills_json)}
-    jobs = {}
-    for r in job_df.itertuples():
-        jobs[r.job_id] = {
-            "title": s(r.job_title),
-            "text": clip(scrub(s(r.job_description)), 1500),
-            "skills": skill_list(r.clean_skills_json),
-        }
-    return cv, jobs, job_df, matches
-
-
 def main():
-    cv, jobs, job_df, matches = load_matching_tables()
+    INTERIM.mkdir(parents=True, exist_ok=True)
+    # remove files from older runs so a dropped task does not stay behind
+    for old in INTERIM.glob("*.jsonl"):
+        old.unlink()
+    rng = np.random.default_rng(SEED)
+
+    job_df = pd.read_csv(NONAME / "job.csv", usecols=["job_id", "job_title", "job_description", "clean_skills_json"])
+    job_items, job_info = build_job_skills(job_df)
+    matching_items, matching_info = build_matching(rng)
+    span_items, span_info = build_skill_spans(rng)
+
     stats = {
         "resume_to_profile": finish("resume_to_profile", build_profiles()),
-        "resume_to_category": finish("resume_to_category", build_categories()),
-        "job_to_skills": finish("job_to_skills", build_job_skills(job_df)),
-        "resume_job_matching": finish("resume_job_matching", build_matching(cv, jobs, sample_pairs(matches))),
-        "skills_gap": finish("skills_gap", build_gap(cv, jobs, matches)),
+        "resume_to_skill_area": finish("resume_to_skill_area", build_candidate_cvs()),
+        "job_to_skills": finish("job_to_skills", job_items),
+        "resume_job_matching": finish("resume_job_matching", matching_items),
+        "skill_extraction": finish("skill_extraction", span_items),
         "career_qa": finish("career_qa", build_qa()),
     }
+    stats["details"] = {"job_to_skills": job_info, "matching_pairs_built": matching_info, "skillspan": span_info}
     (MANIFESTS / "prepare_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
 
 
