@@ -1,23 +1,53 @@
 # Evaluation
 
-| File | What it does |
+Zero-shot baseline for Qwen3-1.7B and data quality checks.
+
+## Contents
+
+| File | Purpose |
 | --- | --- |
-| `baseline_qwen3.ipynb` | Colab notebook. Rebuilds the data from the public Hugging Face files, runs the untouched Qwen3-1.7B on a fixed sample of validation, scores it per task, and compares it with simple no-AI baselines. Everything is inside the notebook. |
-| `check_template.py` | Mac script. Checks that every training text starts with the exact inference prompt. |
-| `audit_*.py` | Mac scripts. Data checks, see `../data/REBUILD_REPORT.md`. |
+| `baseline_qwen3.ipynb` | Colab notebook. Rebuilds the dataset from the pinned Hugging Face files, evaluates the untouched model on a fixed validation sample, and compares it with rule-based baselines. |
+| `check_template.py` | Verifies that every training text starts with the exact inference prompt of the Qwen3 chat template. |
+| `audit_*.py` | Read-only dataset checks. Results are written to `../data/manifests/audit/`. See `../data/REBUILD_REPORT.md`. |
 
-## Running the notebook
+## Baseline notebook
 
-1. Open `baseline_qwen3.ipynb` in Google Colab (File, Open notebook, GitHub).
-2. Runtime, Change runtime type, T4 GPU.
-3. Run the cells from top to bottom. Nothing needs to be uploaded.
-4. The data cells download about 600 MB and take a few minutes. They end with a hash check against the Mac copy. If it says DIFFERENT, stop and tell me before using the results.
-5. The last cell downloads the model answers and the scores. Keep both files, the tuned model is compared against them.
+Environment: Google Colab with a T4 GPU. The notebook builds the dataset itself and ends with a SHA-256 check against `../data/manifests/processed_hashes.json`.
 
-The data cells are copies of `model/scripts/common.py`, `prepare.py` and `split.py`. If those scripts change, the notebook must be rebuilt from them.
+Sections:
 
-## Rules for fair comparison
+1. Dataset build (copies of `scripts/common.py`, `prepare.py`, `split.py`)
+2. Scorer with a self test on the real validation answers
+3. Fixed sample and rule-based baselines
+4. Generation with the base model, plus a variant that lists the allowed labels in the prompt
+5. Scoring and comparison
 
-* Use the same split, `PER_TASK` and `SEED` for the base model and the tuned model.
-* Do not use the test split until the very end. Use validation while working.
-* Score each task on its own. Strong_fit in matching has very few evaluation examples, so use the 3 label score.
+Outputs:
+
+| File | Content |
+| --- | --- |
+| `base_validation.jsonl` | One record per answer: task, prompt, reference, prediction, `cut_off` flag |
+| `base_validation_with_labels.jsonl` | Same for the label-list variant (skill area and main skill) |
+| `base_validation_scores.json` | Scores of the model, the variant and the baselines, cut-off share, token limits, sample settings |
+
+## Metrics
+
+| Task | Metrics |
+| --- | --- |
+| `resume_job_matching` | accuracy over 3 labels (`strong_fit` merged into `medium_fit`), fit versus no-fit accuracy |
+| `skill_extraction` | micro precision, recall and F1 over normalised phrases, exact match per example |
+| `job_to_skills` | F1 for skill lists, exact main skill for title and main skill answers |
+| `resume_to_skill_area` | exact main skill, experience years within one year |
+| `resume_to_profile` | F1 for job titles, skills and education |
+| `career_qa` | answer length ratio and a manual review sample of 30 answers |
+
+Baselines use no model: majority label, TF-IDF similarity, phrase lexicon, keyword guess and a copy rule.
+
+## Evaluation protocol
+
+* Base model and fine-tuned model use the same split, sample size and seed.
+* Validation is used during development. The test split is evaluated once at the end.
+* Each task is reported separately.
+* `strong_fit` has too few validation examples for a separate score, so matching is reported over three labels.
+* The share of answers cut off by the generation limit is reported next to every score.
+* Skill-area and main-skill answers use a label set from the training data. They are reported without and with the label list in the prompt.
