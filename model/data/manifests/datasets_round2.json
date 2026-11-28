@@ -1,0 +1,116 @@
+{
+  "note": "Second search round on 2026-11-28. Nothing here is downloaded or used yet. Cards were read, rows were streamed, license and row counts came from the Hub. Text quality was measured by counting common words, not by eye. Status: shortlist needs the checks listed in next_check before approval.",
+  "shortlist": [
+    {
+      "id": "jjzha/skillspan",
+      "url": "https://huggingface.co/datasets/jjzha/skillspan",
+      "license": "cc-by-4.0",
+      "rows": 11543,
+      "fills": "job_to_skills with human labels",
+      "structure": "tokens plus BIO tags for skill and knowledge spans. Sources: StackOverflow job ads (tech) and STAR (house). Company names are already replaced by <ORGANIZATION>.",
+      "why": "Human annotated spans, unlike the keyword extracted skills in nonameee. Gives a real test set for skill extraction.",
+      "limits": "Sentence level, not full job posts. Mostly English tech and some house-keeping jobs. Needs conversion from BIO tags to a skill list.",
+      "next_check": "Read the paper for the annotation process and original job ad source terms."
+    },
+    {
+      "id": "TechWolf/skill-extraction-tech, skill-extraction-house, skill-extraction-techwolf",
+      "url": "https://huggingface.co/datasets/TechWolf/skill-extraction-tech",
+      "license": "cc-by-4.0",
+      "rows": "1457, 1122 and 588",
+      "fills": "job_to_skills with skills linked to the ESCO taxonomy, evaluation only",
+      "structure": "validation and test splits only. Sentences with skill spans labelled with ESCO skills (v1.1.0). The techwolf part labels whole sentences.",
+      "why": "Human labelled and linked to a standard taxonomy, so synonyms are handled. Good held-out evaluation.",
+      "limits": "No train split, so it cannot be used for training and also stay an evaluation set. Small."
+    },
+    {
+      "id": "tabiya/job_ner_dataset",
+      "url": "https://huggingface.co/datasets/tabiya/job_ner_dataset",
+      "license": "cc-by-4.0",
+      "rows": 9970,
+      "fills": "job_to_skills, qualification and experience extraction",
+      "structure": "tokens and BIO tags: Skill, Qualification, Occupation, Domain, Experience.",
+      "why": "Human labelled spans for five entity types, more than only skills.",
+      "limits": "Sentence level. Source of the sentences not checked yet.",
+      "next_check": "Read the source of the sentences and annotation process."
+    },
+    {
+      "id": "TechWolf/Skill-normalisation-ESCO-graded (the corpus part)",
+      "url": "https://huggingface.co/datasets/TechWolf/Skill-normalisation-ESCO-graded",
+      "license": "cc-by-4.0 on the repository",
+      "rows": "13,891 skills in the corpus",
+      "fills": "skills_gap rebuild: map different wordings to one skill",
+      "structure": "Full ESCO v1.1.0 skill list with preferred label and description. Query and relevance tables are very large (6.25M rows for test) and are not needed.",
+      "why": "Fixes the main weakness of the current skills gap labels (exact text match). Only the 1.9 MB corpus file is needed.",
+      "limits": "The repository license is CC BY 4.0, but I could not open the official ESCO terms page (404 and 429 errors), so the ESCO license itself is not confirmed.",
+      "next_check": "Confirm the ESCO license on the official site before use."
+    },
+    {
+      "id": "O*NET 31.0 database (not on Hugging Face)",
+      "url": "https://www.onetcenter.org/license_db.html",
+      "license": "CC BY 4.0, read on the official page. Needs credit to USDOL/ETA and a note about changes. O*NET is a trademark of USDOL/ETA.",
+      "rows": "not checked",
+      "fills": "skills gap and job to skills reference, job titles with alternate titles and task statements per occupation",
+      "structure": "Tab separated text files per occupation: skills, knowledge, tasks, technology skills, alternate titles.",
+      "why": "Official, curated, license read at the source. Task statements could also be a fact base for resume bullets.",
+      "limits": "US occupations only. Download method is a direct file download from onetcenter.org, not the Hub.",
+      "next_check": "Download file list and sizes, check which files are needed."
+    },
+    {
+      "id": "lang-uk/recruitment-dataset-candidate-profiles-english",
+      "url": "https://huggingface.co/datasets/lang-uk/recruitment-dataset-candidate-profiles-english",
+      "license": "mit",
+      "rows": 210250,
+      "fills": "resume understanding with real, anonymized CVs",
+      "structure": "Position, Moreinfo, Looking For, Highlights, Primary Keyword, English Level, Experience Years, CV, CV_lang. Median CV length 608 characters.",
+      "why": "Real, normal English text (72 to 93 percent of CVs contain common small words). Same platform as the job posts already used, so the card documents it. Card says CVs are anonymized.",
+      "limits": "IT only, one platform, short free text, no structured fields like job history. A 100 row check found 0 emails and 21 phone-like strings, so a full scan is needed.",
+      "next_check": "Full scan for emails, phones, links and names before approval."
+    }
+  ],
+  "hold": [
+    {
+      "id": "abhaykanjoor/iteratecv-resume-tailoring",
+      "license": "mit",
+      "rows": 600,
+      "what": "Resume in JSON plus job description in, tailored resume JSON out. Same task as job specific CV generation.",
+      "measured": "Normal English text. Inputs use mostly email.com placeholders, but 7 rows contain real company email domains. Employer names such as Twitter appear.",
+      "problem": "The card says it is built from cnamuangtoun/resume-job-description-fit, which has no license, so the MIT label cannot be trusted. Outputs are LLM generated, and only 600 rows.",
+      "use": "Look at its prompt and output format only. Do not train on it."
+    },
+    {
+      "id": "0xnbk/resume-ats-score-v1-en",
+      "license": "apache-2.0",
+      "rows": 6374,
+      "what": "Resume text with an ATS score and a Fit label, includes No Fit.",
+      "problem": "Derived from the same unlicensed cnamuangtoun dataset. Scores are computed, not human."
+    },
+    {
+      "id": "jbeiroa/resume-summarization-dataset",
+      "license": "other",
+      "rows": 14515,
+      "what": "Resume and a markdown summary.",
+      "problem": "Synthetic resumes (email.com placeholders), summaries made with gpt-4o-mini, license field says other, and terms for training on those outputs were not checked."
+    },
+    {
+      "id": "AI-Mock-Interviewer/Train_data",
+      "license": "apache-2.0",
+      "rows": 6932,
+      "what": "Prompts like: Generate a Data Engineer interview question.",
+      "problem": "Interview question generation, no answers or counselling. Not one of the seven tasks."
+    }
+  ],
+  "rejected": [
+    {"id": "justinthelaw/Resume-Cover-Letter-SFT-Dataset", "reason": "Questions and answers about one real person's resume."},
+    {"id": "ShashiVish/cover-letter-dataset", "reason": "No license. Synthetic applicants such as John Doe."},
+    {"id": "aramasethu/career-coach-sft-dataset", "reason": "No license. Emails and phone-like strings in the first 100 rows."},
+    {"id": "cnamuangtoun/resume-job-description-fit", "reason": "Still no license and no card. Other sets are derived from it, which breaks their license chain."},
+    {"id": "adithegod/asked_before_cs_interview_questions", "reason": "Company specific question lists, no answers."},
+    {"id": "2024-mcm-everitt-ryan/job-postings-raw", "reason": "No license. Mixed scraped sources, 5 emails and 79 phone-like strings in 100 rows."}
+  ],
+  "findings": [
+    "Resume improvement: no dataset found again in 8 more searches (resume enhancement, optimization, rewrite, bullet points, tailoring, cover letter, coach, interview). The gap is real.",
+    "Job specific CV generation: only iteratecv-resume-tailoring exists, with a broken license chain. The gap is real.",
+    "Negative matching examples: the only 'No Fit' labels sit in sets derived from the unlicensed cnamuangtoun dataset. We should build negatives ourselves from the approved data.",
+    "Human labelled skills are available. This lets us replace the weakest label (keyword extracted skills) with spans written by people, and gives an evaluation set."
+  ]
+}
