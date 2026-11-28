@@ -48,7 +48,7 @@ def main():
     assert wrapped == perfect
 
     # 4. nonsense must not score well and must be counted as invalid
-    broken = score_all(records("validation", lambda g: "I cannot help with that."))
+    broken = score_all(records("validation", lambda _: "I cannot help with that."))
     assert broken["resume_job_matching"]["invalid_output"] == 1.0
     assert broken["skill_extraction"]["phrases_skills_and_knowledge"]["f1"] == 0.0
     assert broken["resume_to_skill_area"]["main_skill_exact"] == 0.0

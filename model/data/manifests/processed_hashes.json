@@ -1,0 +1,14 @@
+{
+  "train": {
+    "lines": 41616,
+    "sha256": "7f80bf4eda381609668a81761707e7311f77b60006017d84e44054cbdd14b4ca"
+  },
+  "validation": {
+    "lines": 6249,
+    "sha256": "1531da34d951e74c99e1bf3a795ba1bf8414e2fca9e60b60f00133f6cf5d6007"
+  },
+  "test": {
+    "lines": 6159,
+    "sha256": "9dae1e313aed89c14f5117c98c0d5ddc23f9ac7b841b56ab0a7b00957f75f5e6"
+  }
+}

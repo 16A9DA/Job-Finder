@@ -198,4 +198,8 @@ def score_all(records):
 
 if __name__ == "__main__":
     records = [json.loads(line) for line in open(sys.argv[1])]
-    print(json.dumps(score_all(records), indent=1))
+    result = json.dumps(score_all(records), indent=1)
+    print(result)
+    # optional second argument: where to save the scores
+    if len(sys.argv) > 2:
+        open(sys.argv[2], "w").write(result + "\n")

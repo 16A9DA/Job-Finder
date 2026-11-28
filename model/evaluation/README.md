@@ -1,0 +1,51 @@
+# Evaluation
+
+Scoring for the six tasks, simple baselines, and the runner that gets answers from a model.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `score.py` | Scores a file of predictions. Each line needs `task`, `gold` and `pred`. |
+| `test_score.py` | Self test. Real validation answers must score 1.0, wrapped output the same, nonsense must count as invalid. |
+| `baselines.py` | Scores simple rules with no AI. Results in `results/baselines.json`. |
+| `run_model.py` | Asks a model for answers on a fixed sample of validation or test. Works with a LoRA adapter later. |
+| `audit_*.py`, `check_template.py` | Data checks, see `../data/REBUILD_REPORT.md`. |
+
+## Baseline run on Google Colab
+
+Use a T4 runtime (Runtime, Change runtime type, T4 GPU). Each command is one Colab cell.
+
+```bash
+!git clone https://github.com/16A9DA/Job-Finder.git
+%cd Job-Finder
+!pip -q install huggingface_hub pyarrow scikit-learn
+```
+
+Rebuild the data. It downloads about 600 MB from Hugging Face.
+
+```bash
+!python model/scripts/download.py
+!python model/scripts/prepare.py
+!python model/scripts/split.py
+!python model/scripts/fingerprint.py
+```
+
+The last command must print `identical` three times. If it says `DIFFERENT`, the library versions changed the split slightly. Then compare the line counts (41616, 6249, 6159) and tell me before using the results.
+
+Run the untouched model on 200 examples per task from validation, then score it.
+
+```bash
+!python model/evaluation/run_model.py --split validation --per-task 200 --out model/evaluation/results/base_validation.jsonl
+!python model/evaluation/score.py model/evaluation/results/base_validation.jsonl model/evaluation/results/base_validation_scores.json
+```
+
+A stopped run continues where it left off, because finished examples are skipped. Download `results/base_validation.jsonl` and the scores file, or copy them to Google Drive before the session ends.
+
+Compare the scores with `results/baselines.json`. A model result only means something if it beats the simple baselines for the same task.
+
+## Rules for fair comparison
+
+* Use the same `--split`, `--per-task` and `--seed` for the base model and the tuned model.
+* Do not tune anything on the test split. Use validation while working and test once at the end.
+* Score each task on its own. Strong_fit in matching has only 6 and 10 evaluation examples, so use the 3 label score.
