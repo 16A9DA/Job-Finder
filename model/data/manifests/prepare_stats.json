@@ -1,0 +1,44 @@
+{
+  "resume_to_profile": {
+    "built": 4817,
+    "invalid": 0,
+    "duplicate": 78,
+    "conflict": 0,
+    "kept": 4739
+  },
+  "resume_to_category": {
+    "built": 13389,
+    "invalid": 0,
+    "duplicate": 1143,
+    "conflict": 361,
+    "kept": 11885
+  },
+  "job_to_skills": {
+    "built": 16167,
+    "invalid": 0,
+    "duplicate": 0,
+    "conflict": 23,
+    "kept": 16144
+  },
+  "resume_job_matching": {
+    "built": 10774,
+    "invalid": 0,
+    "duplicate": 0,
+    "conflict": 0,
+    "kept": 10774
+  },
+  "skills_gap": {
+    "built": 7995,
+    "invalid": 0,
+    "duplicate": 656,
+    "conflict": 0,
+    "kept": 7339
+  },
+  "career_qa": {
+    "built": 3405,
+    "invalid": 28,
+    "duplicate": 1613,
+    "conflict": 0,
+    "kept": 1764
+  }
+}

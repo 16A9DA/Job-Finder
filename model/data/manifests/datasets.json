@@ -25,7 +25,7 @@
       "structure": "Category (string label), Text (resume text)",
       "download_method": "huggingface_hub.hf_hub_download",
       "pii_scan": "Full file scan: 0 emails. Phone pattern matches in about 9500 places, the ones we looked at are placeholder numbers (555, 123 4567890, 999 999 9999). Scrubbed anyway.",
-      "limitations": "Text is lowercased with punctuation and digit separators removed, so it reads badly. Good for classification, weak for generation. Only a category label, no structured fields."
+      "limitations": "Text is lowercased with punctuation and common small words removed (checked: 0 percent of resumes contain 'the' or 'and'), so it reads badly. Good for classification, weak for generation. Only a category label, no structured fields."
     },
     {
       "id": "nonameee12233/job-resume-matching",
@@ -51,7 +51,7 @@
       "structure": "Position, Long Description, Company Name, Exp Years, Primary Keyword, English Level, Published, Long Description_lang, id",
       "download_method": "huggingface_hub.hf_hub_download",
       "pii_scan": "0 emails in first 100 rows. Company names present, dropped by our scripts.",
-      "limitations": "IT jobs only, from one Ukrainian platform (Djinni), 2020 to 2023. Descriptions have many small words removed (for example 'looking long term collaboration'), which hurts fluent generation. Primary Keyword is a single main skill, not a full skill list."
+      "limitations": "IT jobs only, from one Ukrainian platform (Djinni), 2020 to 2023. Text is normal English (checked: 93 percent of descriptions contain 'the'). Primary Keyword is a single main skill, not a full skill list."
     },
     {
       "id": "Pradeep016/career-guidance-qa-dataset",
@@ -89,7 +89,7 @@
     {"id": "Careerflow/ResumeBench", "reason": "Gated (needs login and accepting terms). Could not inspect rows."},
     {"id": "md-zain/resume-parser-dataset", "reason": "No license declared. 2.9 GB."},
     {"id": "mb7419/career-guidance-reddit", "reason": "Reddit posts. Personal stories, platform terms unclear. Not reviewed enough to trust."},
-    {"id": "InHawK/Job-Description-Chat-Dataset", "reason": "Template prompts with many small words removed, repetitive."},
+    {"id": "InHawK/Job-Description-Chat-Dataset", "reason": "One text column in Llama [INST] format with template style prompts. Not inspected beyond a few rows, no row level labels. Skipped, could be reconsidered."},
     {"id": "Rithankoushik/job-description-json", "reason": "Card says 80 pairs but the Hub shows a zip and a single text column. Could not verify the JD to JSON pairs."},
     {"id": "dhansuhkumar/skill-gap-skills", "reason": "No license declared, tiny."},
     {"id": "ChristianAR39/resume-feedback", "reason": "No license declared, 9 downloads, unverified."},
