@@ -41,7 +41,9 @@ Qwen3-8B (Apache 2.0) is the teacher for `resume_generation` and `profile_summar
 | `resume_improvement` | plain rendering of the profile, all fields the resume may use | the checked `resume_generation` output for the same profile |
 | `profile_summary` | structured profile | summary of two to three sentences |
 
-An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, or contains a number, capitalised name or tool name that the source does not. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
+The source profiles look machine generated: 38,249 responsibility lines contain only 522 distinct sentences, five of them make 21.6 percent of all lines, and company names resemble generated names. The synthetic resumes therefore inherit generic duties that do not always fit the job title. They are used for format, structure and faithfulness, not as examples of realistic careers.
+
+Capital-letter lines in the teacher output are repaired with the casing of the source words before the checks. An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, contains a number, capitalised name or tool name that the source does not, has bullet or summary lines whose longer words are mostly absent from the source, or writes a summary as bullets. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
 
 Outputs: `synthetic_v2.jsonl` (kept examples in chat format), `synthetic_rejected.jsonl`, `synthetic_stats.json`.
 
