@@ -33,12 +33,12 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 
 ## Synthetic resume data
 
-Qwen3-8B (Apache 2.0) is the teacher. Claude models are not used to create training data because the provider policy does not allow training another model on their outputs without authorization.
+Qwen3-8B (Apache 2.0) is the teacher for `resume_generation` and `profile_summary`. `resume_improvement` is derived from the checked resumes, because asking the teacher to rewrite a one-line plain resume made it copy that style. Claude models are not used to create training data because the provider policy does not allow training another model on their outputs without authorization.
 
 | Task | Input | Target |
 | --- | --- | --- |
 | `resume_generation` | structured profile | complete resume |
-| `resume_improvement` | plain rendering of the profile | restructured resume with stronger wording |
+| `resume_improvement` | plain rendering of the profile, all fields the resume may use | the checked `resume_generation` output for the same profile |
 | `profile_summary` | structured profile | summary of two to three sentences |
 
 An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, or contains a number, capitalised name or tool name that the source does not. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
