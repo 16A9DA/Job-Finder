@@ -1,5 +1,3 @@
-# downloads the datasets listed in manifests/datasets.json into data/raw
-# run: python model/scripts/download.py
 import hashlib
 import json
 from pathlib import Path

@@ -1,6 +1,3 @@
-# checks the raw files: row counts, empty cells, emails, links, phones
-# saves the numbers to manifests/raw_profile.json
-# run: python model/scripts/inspect_raw.py
 import json
 
 import pandas as pd
