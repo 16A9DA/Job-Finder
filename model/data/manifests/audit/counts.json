@@ -1,0 +1,95 @@
+{
+  "totals": {
+    "train": 41999,
+    "validation": 5190,
+    "test": 5456,
+    "all": 52645
+  },
+  "by_task": {
+    "train": {
+      "career_qa": 1408,
+      "job_to_skills": 12938,
+      "resume_job_matching": 8603,
+      "resume_to_category": 9435,
+      "resume_to_profile": 3808,
+      "skills_gap": 5807
+    },
+    "validation": {
+      "career_qa": 176,
+      "job_to_skills": 1581,
+      "resume_job_matching": 1075,
+      "resume_to_category": 1165,
+      "resume_to_profile": 464,
+      "skills_gap": 729
+    },
+    "test": {
+      "career_qa": 180,
+      "job_to_skills": 1625,
+      "resume_job_matching": 1096,
+      "resume_to_category": 1285,
+      "resume_to_profile": 467,
+      "skills_gap": 803
+    }
+  },
+  "by_source": {
+    "train": {
+      "Pradeep016/career-guidance-qa-dataset": 1287,
+      "VamshiSurya/Career-Guidance": 121,
+      "nonameee12233/job-resume-matching": 9521,
+      "lang-uk/recruitment-dataset": 12020,
+      "ahmedheakl/resume-atlas": 9435,
+      "datasetmaster/resumes": 3808,
+      "derived from nonameee12233/job-resume-matching": 5807
+    },
+    "validation": {
+      "Pradeep016/career-guidance-qa-dataset": 158,
+      "VamshiSurya/Career-Guidance": 18,
+      "nonameee12233/job-resume-matching": 1193,
+      "lang-uk/recruitment-dataset": 1463,
+      "ahmedheakl/resume-atlas": 1165,
+      "datasetmaster/resumes": 464,
+      "derived from nonameee12233/job-resume-matching": 729
+    },
+    "test": {
+      "Pradeep016/career-guidance-qa-dataset": 168,
+      "VamshiSurya/Career-Guidance": 12,
+      "nonameee12233/job-resume-matching": 1204,
+      "lang-uk/recruitment-dataset": 1517,
+      "ahmedheakl/resume-atlas": 1285,
+      "datasetmaster/resumes": 467,
+      "derived from nonameee12233/job-resume-matching": 803
+    }
+  },
+  "task_source_total": {
+    "career_qa": {
+      "Pradeep016/career-guidance-qa-dataset": 1613,
+      "VamshiSurya/Career-Guidance": 151
+    },
+    "job_to_skills": {
+      "nonameee12233/job-resume-matching": 1144,
+      "lang-uk/recruitment-dataset": 15000
+    },
+    "resume_job_matching": {
+      "nonameee12233/job-resume-matching": 10774
+    },
+    "resume_to_category": {
+      "ahmedheakl/resume-atlas": 11885
+    },
+    "resume_to_profile": {
+      "datasetmaster/resumes": 4739
+    },
+    "skills_gap": {
+      "derived from nonameee12233/job-resume-matching": 7339
+    }
+  },
+  "split_share_percent": {
+    "train": 79.78,
+    "validation": 9.86,
+    "test": 10.36
+  },
+  "format_errors": {
+    "train": {},
+    "validation": {},
+    "test": {}
+  }
+}
