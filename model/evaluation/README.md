@@ -24,13 +24,28 @@ Sections:
 4. Generation with the base model, plus a variant that lists the allowed labels in the prompt
 5. Scoring and comparison
 
-Outputs:
+Outputs, stored in `result/`:
 
 | File | Content |
 | --- | --- |
 | `base_validation.jsonl` | One record per answer: task, prompt, reference, prediction, `cut_off` flag |
 | `base_validation_with_labels.jsonl` | Same for the label-list variant (skill area and main skill) |
 | `base_validation_scores.json` | Scores of the model, the variant and the baselines, cut-off share, token limits, sample settings |
+
+## Results
+
+Validation sample of 200 examples per task (`career_qa` has 194), seed 13. Raw predictions and all scores are in `result/`.
+
+| Task | Metric | Best rule-based baseline | Qwen3-1.7B | Qwen3-1.7B with labels in prompt |
+| --- | --- | --- | --- | --- |
+| `resume_job_matching` | accuracy, 3 labels | 0.580 | 0.455 | n/a |
+| `resume_job_matching` | fit versus no-fit accuracy | 0.695 | 0.670 | n/a |
+| `skill_extraction` | phrase F1 | 0.225 | 0.324 | n/a |
+| `job_to_skills` | exact main skill | 0.381 | 0.000 | 0.619 |
+| `resume_to_skill_area` | exact main skill | 0.440 | 0.020 | 0.635 |
+| `resume_to_profile` | exact whole answer | 0.000 | 0.655 | n/a |
+
+Share of answers cut off at the token limit: 0.923 for `career_qa`, below 0.03 for every other task. Open answers in `career_qa` are on average 6.7 times longer than the reference.
 
 ## Metrics
 
