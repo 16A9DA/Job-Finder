@@ -109,36 +109,36 @@
     },
     "sentence": {
       "documents": {
-        "train|skill_extraction": 1849,
-        "validation|skill_extraction": 1067,
-        "test|skill_extraction": 1034
+        "train|skill_extraction": 1767,
+        "validation|skill_extraction": 1068,
+        "test|skill_extraction": 1032
       },
       "exact": {
-        "unique_texts": 3942,
-        "texts_in_more_than_one_split": 8
+        "unique_texts": 3862,
+        "texts_in_more_than_one_split": 5
       },
       "near_duplicate_vs_train": {
         "validation|skill_extraction": {
-          "n": 1067,
-          "sim>=0.99": 8,
-          "sim>=0.95": 9,
-          "sim>=0.9": 12,
-          "sim>=0.8": 20,
-          "sim>=0.9_same_answer": 9,
-          "sim>=0.8_same_answer": 14,
-          "sim>=0.99_same_answer": 5,
-          "sim>=0.95_same_answer": 6
+          "n": 1068,
+          "sim>=0.8": 17,
+          "sim>=0.99": 7,
+          "sim>=0.95": 7,
+          "sim>=0.9": 9,
+          "sim>=0.9_same_answer": 6,
+          "sim>=0.8_same_answer": 10,
+          "sim>=0.99_same_answer": 4,
+          "sim>=0.95_same_answer": 4
         },
         "test|skill_extraction": {
-          "n": 1034,
-          "sim>=0.99": 8,
+          "n": 1032,
+          "sim>=0.99": 7,
           "sim>=0.99_same_answer": 6,
           "sim>=0.95": 10,
-          "sim>=0.95_same_answer": 6,
-          "sim>=0.9": 15,
-          "sim>=0.9_same_answer": 8,
-          "sim>=0.8": 18,
-          "sim>=0.8_same_answer": 8
+          "sim>=0.95_same_answer": 7,
+          "sim>=0.9": 14,
+          "sim>=0.9_same_answer": 9,
+          "sim>=0.8": 17,
+          "sim>=0.8_same_answer": 9
         }
       }
     }
@@ -219,13 +219,6 @@
         "eval_split": "validation",
         "eval_task": "skill_extraction",
         "matched_train_task": "skill_extraction",
-        "text_start": "Proficiency in one or more modern programming languages"
-      },
-      {
-        "similarity": 1.0,
-        "eval_split": "validation",
-        "eval_task": "skill_extraction",
-        "matched_train_task": "skill_extraction",
         "text_start": "At least 2 years of experience in Software Engineering"
       },
       {
@@ -234,6 +227,13 @@
         "eval_task": "skill_extraction",
         "matched_train_task": "skill_extraction",
         "text_start": "1+ years of experience in Agile practices"
+      },
+      {
+        "similarity": 1.0,
+        "eval_split": "validation",
+        "eval_task": "skill_extraction",
+        "matched_train_task": "skill_extraction",
+        "text_start": "Proficiency in one or more modern programming languages"
       }
     ]
   }

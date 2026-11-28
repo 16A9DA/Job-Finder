@@ -28,11 +28,11 @@
     "kept": 16457
   },
   "skill_extraction": {
-    "built": 4139,
+    "built": 4058,
     "invalid": 0,
-    "duplicate": 128,
+    "duplicate": 129,
     "conflict": 52,
-    "kept": 3959
+    "kept": 3877
   },
   "career_qa": {
     "built": 3405,
@@ -87,8 +87,8 @@
     "skillspan": {
       "train": {
         "sentences": 4800,
-        "with_span": 1476,
-        "without_span_kept": 442
+        "with_span": 1416,
+        "without_span_kept": 424
       },
       "dev": {
         "sentences": 3174,
@@ -97,8 +97,8 @@
       },
       "test": {
         "sentences": 3569,
-        "with_span": 867,
-        "without_span_kept": 260
+        "with_span": 865,
+        "without_span_kept": 259
       }
     }
   }

@@ -26,26 +26,26 @@
   },
   "skill_extraction": {
     "train": {
-      "examples": 1853,
-      "empty_share": 0.226,
-      "skill_phrases": 2172,
-      "knowledge_phrases": 2764,
+      "examples": 1771,
+      "empty_share": 0.224,
+      "skill_phrases": 1764,
+      "knowledge_phrases": 2082,
       "phrases_not_found_in_sentence": 0,
       "median_phrase_words": 2
     },
     "validation": {
-      "examples": 1067,
-      "empty_share": 0.22,
+      "examples": 1068,
+      "empty_share": 0.221,
       "skill_phrases": 1042,
       "knowledge_phrases": 973,
       "phrases_not_found_in_sentence": 0,
       "median_phrase_words": 2
     },
     "test": {
-      "examples": 1039,
-      "empty_share": 0.226,
-      "skill_phrases": 1014,
-      "knowledge_phrases": 896,
+      "examples": 1038,
+      "empty_share": 0.227,
+      "skill_phrases": 1000,
+      "knowledge_phrases": 881,
       "phrases_not_found_in_sentence": 0,
       "median_phrase_words": 2
     }
@@ -288,8 +288,7 @@
     "html_leftovers": 34,
     "over_10_percent_non_ascii_letters": 72,
     "prompt_at_least_1990_chars|resume_job_matching": 15599,
-    "prompt_at_least_1990_chars|resume_to_skill_area": 1177,
-    "prompt_at_least_1990_chars|skill_extraction": 12
+    "prompt_at_least_1990_chars|resume_to_skill_area": 1177
   },
   "left_after_scrub": {
     "emails": 0,

@@ -1,9 +1,9 @@
 {
   "totals": {
-    "train": 41698,
-    "validation": 6248,
-    "test": 6160,
-    "all": 54106
+    "train": 41616,
+    "validation": 6249,
+    "test": 6159,
+    "all": 54024
   },
   "by_task": {
     "train": {
@@ -12,7 +12,7 @@
       "resume_job_matching": 12475,
       "resume_to_profile": 3771,
       "resume_to_skill_area": 9571,
-      "skill_extraction": 1853
+      "skill_extraction": 1771
     },
     "validation": {
       "career_qa": 194,
@@ -20,7 +20,7 @@
       "resume_job_matching": 1719,
       "resume_to_profile": 487,
       "resume_to_skill_area": 1228,
-      "skill_extraction": 1067
+      "skill_extraction": 1068
     },
     "test": {
       "career_qa": 160,
@@ -28,7 +28,7 @@
       "resume_job_matching": 1670,
       "resume_to_profile": 481,
       "resume_to_skill_area": 1199,
-      "skill_extraction": 1039
+      "skill_extraction": 1038
     }
   },
   "by_source": {
@@ -39,7 +39,7 @@
       "lang-uk/recruitment-dataset": 11992,
       "datasetmaster/resumes": 3771,
       "lang-uk/recruitment-dataset-candidate-profiles": 9571,
-      "jjzha/skillspan": 1853
+      "jjzha/skillspan": 1771
     },
     "validation": {
       "Pradeep016/career-guidance-qa-dataset": 182,
@@ -48,7 +48,7 @@
       "lang-uk/recruitment-dataset": 1486,
       "datasetmaster/resumes": 487,
       "lang-uk/recruitment-dataset-candidate-profiles": 1228,
-      "jjzha/skillspan": 1067
+      "jjzha/skillspan": 1068
     },
     "test": {
       "Pradeep016/career-guidance-qa-dataset": 148,
@@ -57,7 +57,7 @@
       "lang-uk/recruitment-dataset": 1522,
       "datasetmaster/resumes": 481,
       "lang-uk/recruitment-dataset-candidate-profiles": 1199,
-      "jjzha/skillspan": 1039
+      "jjzha/skillspan": 1038
     }
   },
   "task_source_total": {
@@ -79,13 +79,13 @@
       "lang-uk/recruitment-dataset-candidate-profiles": 11998
     },
     "skill_extraction": {
-      "jjzha/skillspan": 3959
+      "jjzha/skillspan": 3877
     }
   },
   "split_share_percent": {
-    "train": 77.07,
-    "validation": 11.55,
-    "test": 11.39
+    "train": 77.03,
+    "validation": 11.57,
+    "test": 11.4
   },
   "format_errors": {
     "train": {},

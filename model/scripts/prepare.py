@@ -248,7 +248,8 @@ def build_skill_spans(rng):
         labelled, empty = [], []
         for r in rows:
             tokens = r["tokens"]
-            if len(tokens) < 5:
+            # very short sentences are headers, very long ones are lists that do not fit the window
+            if len(tokens) < 5 or len(tokens) > 100:
                 continue
 
             def spans(tags):

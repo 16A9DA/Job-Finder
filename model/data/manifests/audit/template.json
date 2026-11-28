@@ -2,16 +2,16 @@
   "tokenizer": "Qwen/Qwen3-1.7B",
   "flag": "enable_thinking=False for training text and for inference prompt",
   "checks": {
-    "rows": 54106,
-    "text_starts_with_inference_prompt": 54106,
-    "token_ids_start_with_prompt_ids": 54106,
-    "rest_is_answer_plus_end_marker": 54106,
-    "same_as_default_template": 54106
+    "rows": 54024,
+    "text_starts_with_inference_prompt": 54024,
+    "token_ids_start_with_prompt_ids": 54024,
+    "rest_is_answer_plus_end_marker": 54024,
+    "same_as_default_template": 54024
   },
   "loss_tokens_per_example": {
-    "mean": 19.7,
+    "mean": 19.6,
     "median": 17,
-    "max": 394
+    "max": 158
   },
   "example": {
     "prompt_end": "ientist?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
