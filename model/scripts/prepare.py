@@ -4,7 +4,6 @@ import pandas as pd
 
 from common import INTERIM, MANIFESTS, RAW, clip, scrub, text_key
 
-SYSTEM = "You are a careful career assistant. Use only the information given."
 SEED = 13
 NONAME = RAW / "nonameee12233__job-resume-matching"
 

@@ -1,0 +1,51 @@
+{
+  "removed_for_overlap": {},
+  "leakage_check": {
+    "groups_in_many_splits": 0,
+    "user_texts_in_many_splits": 0
+  },
+  "splits": {
+    "train": {
+      "examples": 41999,
+      "by_task": {
+        "career_qa": 1408,
+        "job_to_skills": 12938,
+        "resume_job_matching": 8603,
+        "resume_to_category": 9435,
+        "resume_to_profile": 3808,
+        "skills_gap": 5807
+      },
+      "approx_tokens_median": 506,
+      "approx_tokens_p95": 803,
+      "approx_tokens_max": 832
+    },
+    "validation": {
+      "examples": 5190,
+      "by_task": {
+        "career_qa": 176,
+        "job_to_skills": 1581,
+        "resume_job_matching": 1075,
+        "resume_to_category": 1165,
+        "resume_to_profile": 464,
+        "skills_gap": 729
+      },
+      "approx_tokens_median": 501,
+      "approx_tokens_p95": 803,
+      "approx_tokens_max": 823
+    },
+    "test": {
+      "examples": 5456,
+      "by_task": {
+        "career_qa": 180,
+        "job_to_skills": 1625,
+        "resume_job_matching": 1096,
+        "resume_to_category": 1285,
+        "resume_to_profile": 467,
+        "skills_gap": 803
+      },
+      "approx_tokens_median": 509,
+      "approx_tokens_p95": 803,
+      "approx_tokens_max": 820
+    }
+  }
+}

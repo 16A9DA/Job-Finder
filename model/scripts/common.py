@@ -8,6 +8,8 @@ INTERIM = DATA / "interim"
 PROCESSED = DATA / "processed"
 MANIFESTS = DATA / "manifests"
 
+SYSTEM = "You are a careful career assistant. Use only the information given."
+
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 URL = re.compile(r"(?:https?://|www\.)\S+")
 # phone: needs 10 or more digits with optional separators, so years like 20162018 are not matched
