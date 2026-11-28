@@ -64,7 +64,29 @@
       "structure": "Position, Moreinfo, Looking For, Highlights, Primary Keyword, English Level, Experience Years, CV, CV_lang. Median CV length 608 characters.",
       "why": "Real, normal English text (72 to 93 percent of CVs contain common small words). Same platform as the job posts already used, so the card documents it. Card says CVs are anonymized.",
       "limits": "IT only, one platform, short free text, no structured fields like job history. A 100 row check found 0 emails and 21 phone-like strings, so a full scan is needed.",
-      "next_check": "Full scan for emails, phones, links and names before approval."
+      "next_check": "Full scan for emails, phones, links and names before approval.",
+      "full_scan": {
+        "rows": 210250,
+        "language": "all en",
+        "emails": 0,
+        "rows_with_url_in_cv": 2559,
+        "rows_with_social_handle_in_cv": 5180,
+        "rows_with_phone_in_cv": 10,
+        "rows_with_ten_digit_number_in_cv": 68,
+        "linkedin_profile_urls_in_60k_cvs": 3,
+        "bare_domains_with_a_path_in_60k_cvs": 1059,
+        "small_word_check_the_and_to": "69, 92 and 73 percent of CVs contain them, so the text is normal English",
+        "names": "Not measurable without a name detector (spacy, flair and presidio are not installed). A manual look at rare capitalised pairs found real looking names (for example David Merritt, Rebeca Espindola), so a small share of CVs mention people.",
+        "median_cv_chars": 751,
+        "duplicate_cv_texts": 0
+      },
+      "decision": "approved with conditions",
+      "conditions": [
+        "Exclude any CV that mentions skype, telegram handles, linkedin, github profile, behance, facebook, instagram or t.me.",
+        "Replace bare links that have a path with [URL], keep tech names such as asp.net or socket.io.",
+        "Use only CV text and two labels written by the candidate: Primary Keyword and Experience Years.",
+        "State the residual name risk in the thesis."
+      ]
     }
   ],
   "hold": [
@@ -100,17 +122,41 @@
     }
   ],
   "rejected": [
-    {"id": "justinthelaw/Resume-Cover-Letter-SFT-Dataset", "reason": "Questions and answers about one real person's resume."},
-    {"id": "ShashiVish/cover-letter-dataset", "reason": "No license. Synthetic applicants such as John Doe."},
-    {"id": "aramasethu/career-coach-sft-dataset", "reason": "No license. Emails and phone-like strings in the first 100 rows."},
-    {"id": "cnamuangtoun/resume-job-description-fit", "reason": "Still no license and no card. Other sets are derived from it, which breaks their license chain."},
-    {"id": "adithegod/asked_before_cs_interview_questions", "reason": "Company specific question lists, no answers."},
-    {"id": "2024-mcm-everitt-ryan/job-postings-raw", "reason": "No license. Mixed scraped sources, 5 emails and 79 phone-like strings in 100 rows."}
+    {
+      "id": "justinthelaw/Resume-Cover-Letter-SFT-Dataset",
+      "reason": "Questions and answers about one real person's resume."
+    },
+    {
+      "id": "ShashiVish/cover-letter-dataset",
+      "reason": "No license. Synthetic applicants such as John Doe."
+    },
+    {
+      "id": "aramasethu/career-coach-sft-dataset",
+      "reason": "No license. Emails and phone-like strings in the first 100 rows."
+    },
+    {
+      "id": "cnamuangtoun/resume-job-description-fit",
+      "reason": "Still no license and no card. Other sets are derived from it, which breaks their license chain."
+    },
+    {
+      "id": "adithegod/asked_before_cs_interview_questions",
+      "reason": "Company specific question lists, no answers."
+    },
+    {
+      "id": "2024-mcm-everitt-ryan/job-postings-raw",
+      "reason": "No license. Mixed scraped sources, 5 emails and 79 phone-like strings in 100 rows."
+    }
   ],
   "findings": [
     "Resume improvement: no dataset found again in 8 more searches (resume enhancement, optimization, rewrite, bullet points, tailoring, cover letter, coach, interview). The gap is real.",
     "Job specific CV generation: only iteratecv-resume-tailoring exists, with a broken license chain. The gap is real.",
     "Negative matching examples: the only 'No Fit' labels sit in sets derived from the unlicensed cnamuangtoun dataset. We should build negatives ourselves from the approved data.",
     "Human labelled skills are available. This lets us replace the weakest label (keyword extracted skills) with spans written by people, and gives an evaluation set."
-  ]
+  ],
+  "esco_license_check": {
+    "date": "2026-11-28",
+    "found": "The European Commission legal notice says content owned by the EU on its websites is licensed CC BY 4.0 unless a specific notice says otherwise. The ESCO site (esco.ec.europa.eu) is a Commission site and its download page says the dataset is free of charge.",
+    "not_found": "No ESCO specific license page could be opened (several URLs returned 404 or 429), so I found no ESCO specific exception and no ESCO specific confirmation.",
+    "status": "probable CC BY 4.0, not confirmed at ESCO level. Deferred: ESCO is not downloaded in this rebuild because skills gap is dropped."
+  }
 }
