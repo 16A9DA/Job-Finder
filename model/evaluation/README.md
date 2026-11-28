@@ -16,11 +16,17 @@ Scoring for the six tasks, simple baselines, and the runner that gets answers fr
 
 Use a T4 runtime (Runtime, Change runtime type, T4 GPU). Each command is one Colab cell.
 
-```bash
-!git clone https://github.com/16A9DA/Job-Finder.git
+The repository is private, so Colab needs a read-only GitHub token. Create a fine-grained token with read access to this repository only, add it in Colab under Secrets (the key icon) with the name `GH_TOKEN`, and turn on notebook access. Never paste the token into a cell or commit it.
+
+```python
+from google.colab import userdata
+token = userdata.get("GH_TOKEN")
+!git clone -q https://{token}@github.com/16A9DA/Job-Finder.git
 %cd Job-Finder
 !pip -q install huggingface_hub pyarrow scikit-learn
 ```
+
+If you prefer, make the repository public instead, or upload a zip of the repository to Colab or Drive and unzip it.
 
 Rebuild the data. It downloads about 600 MB from Hugging Face.
 
