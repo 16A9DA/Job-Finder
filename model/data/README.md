@@ -117,6 +117,7 @@ Short version, see `REBUILD_REPORT.md` for numbers.
 | File | Content |
 | --- | --- |
 | `synthetic_raw.jsonl` | Unfiltered teacher outputs, 2,000 profiles for resume generation and summary |
+| `synthetic_rejected.jsonl` | Outputs that failed a check, with the reasons and the words that were not in the source |
 | `synthetic_v2.jsonl` | Examples that passed the checks, in chat format with the split of the source profile |
 | `synthetic_stats.json` | Counts and rejection reasons |
 
