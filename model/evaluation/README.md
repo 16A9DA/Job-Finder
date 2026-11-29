@@ -82,4 +82,4 @@ The test split is evaluated once with `final_test.ipynb`. The procedure is fixed
 | Resume tasks | 60 test profiles that were not used for training data, checked with the rules of the training notebook: length, layout, first person, filler, capital-letter lines, invented facts |
 | Fixed beforehand | sample size, seed, metrics, decoding (greedy, same token limits), adapter fingerprint |
 
-The adapter is identified by the SHA-256 fingerprint of `adapter_model.safetensors` (`7af3a6c4...5a42`), which the notebook verifies before use. Results are stored in `result/test/`.
+The adapter is identified by the SHA-256 fingerprint of `adapter_model.safetensors` (`7af3a6c4...5a42`), which the notebook verifies before use. Results are stored in `result/test/` (`scores/` and `predictions/`) and discussed in `../training/README.md` under Final test.

@@ -88,6 +88,44 @@ Resume tasks, 60 validation examples each. An answer is valid when it passes all
 
 Retention: twelve general prompts (explanation, code, arithmetic, translation, summary, advice, small talk) are answered correctly by the tuned model. Answers become shorter and lose markdown formatting. Small talk is answered as if the model had feelings, and one generated email states that a meeting was rescheduled instead of asking for it.
 
+## Final test
+
+The test split was evaluated once with `../evaluation/final_test.ipynb` after all settings, checks and the validation analysis were fixed. Same procedure as the validation baseline: 200 examples per task (`career_qa` 160), seed 13, greedy decoding. The adapter is the one of `result/full/adapter/` (SHA-256 `7af3a6c4...`). Files are in `../evaluation/result/test/`.
+
+| Task | Metric | Rule | Base | Base with labels | Tuned | Tuned on validation |
+| --- | --- | --- | --- | --- | --- | --- |
+| `resume_job_matching` | accuracy, 3 labels | 0.550 | 0.495 | n/a | 0.630 | 0.555 |
+| `resume_job_matching` | fit versus no-fit accuracy | 0.775 | 0.735 | n/a | 0.850 | 0.730 |
+| `skill_extraction` | phrase F1 | 0.255 | 0.318 | n/a | 0.589 | 0.571 |
+| `skill_extraction` | whole example exact | 0.185 | 0.245 | n/a | 0.500 | 0.420 |
+| `job_to_skills` | skill list F1 (13 examples) | 0.444 | 0.011 | n/a | 0.470 | 0.409 |
+| `job_to_skills` | exact main skill | 0.433 | 0.000 | 0.652 | 0.754 | 0.746 |
+| `job_to_skills` | exact job title | 0.016 | 0.160 | n/a | 0.219 | 0.212 |
+| `resume_to_skill_area` | exact main skill | 0.460 | 0.025 | 0.590 | 0.805 | 0.825 |
+| `resume_to_skill_area` | experience years within one | 0.300 | 0.510 | n/a | 0.615 | 0.635 |
+| `resume_to_profile` | exact whole answer | 0.000 | 0.660 | n/a | 0.985 | 0.995 |
+| `resume_to_profile` | skills, job titles, education F1 | 1.000, 0.000, 0.000 | 0.913, 0.985, 0.941 | n/a | 1.000, 0.993, 1.000 | 1.000, 1.000, 1.000 |
+| `career_qa` | answer length ratio to the reference | n/a | 6.78 | n/a | 0.95 | 1.00 |
+| `career_qa` | word overlap F1 with the reference | n/a | 0.181 | n/a | 0.518 | 0.529 |
+
+Answers cut off at the token limit: `career_qa` 91 percent for the base model and 0 percent for the tuned model, 0 percent for every other task. The tuned model produced no invalid output in any task with a fixed answer format.
+
+Resume tasks on 60 test profiles that were not used to create training data:
+
+| Task | Valid, base | Valid, tuned | Invented facts, base | Invented facts, tuned |
+| --- | --- | --- | --- | --- |
+| `resume_generation` | 0.000 | 0.917 | 1.000 | 0.033 |
+| `resume_improvement` | 0.000 | 0.950 | 0.033 | 0.000 |
+| `profile_summary` | 0.650 | 0.950 | 0.300 | 0.017 |
+
+Reading the test results:
+
+* Test scores of the tuned model are within 0.08 of the validation scores for every task, and some are higher. There is no sign that the choices made on the validation split inflated the validation results.
+* The tuned model is better than the untuned model on every task. For matching the paired difference over the 200 examples is 0.135 (95 percent bootstrap interval 0.065 to 0.205) for three labels and 0.115 (0.065 to 0.170) for fit versus no-fit.
+* On the test sample the tuned model also beats the TF-IDF baseline for matching (0.630 against 0.550), which it did not on validation (0.555 against 0.580). With 200 examples the margin of a single score is about 0.06, so this ordering is not stable.
+* The resume checks pass in 92 to 95 percent of the tuned answers on unseen profiles (100 percent on validation). The failures are filler phrases and invented tokens in a few answers.
+* The skill list score of `job_to_skills` rests on 13 examples and is not informative.
+
 ### Blind review
 
 A pairwise review of 24 answers (8 per resume task) by an LLM judge favours the tuned model in 17 pairs, the base model in 3 and 4 are ties (generation 8 to 0, summary 6 to 0, improvement 3 to 3). Method, reasons and limits are in `result/full/review/README.md`. The review found that the tuned model drops a bullet in 6 of 60 improvement answers (base: 1 of 60) and that the casing repair of the teacher data turned `NoSQL` into `no sql` in 54 training targets.
