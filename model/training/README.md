@@ -16,7 +16,7 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | Base model | `Qwen/Qwen3-1.7B`, fp16 |
 | Adapter | LoRA, rank 16, alpha 32, dropout 0.05, all attention and MLP projections |
 | Optimiser | learning rate 2e-4, cosine schedule, 3% warmup |
-| Batch | 4 per step, 8 accumulation steps, effective 32 |
+| Batch | 2 per step, 16 accumulation steps, effective 32 |
 | Sequence limit | 1536 tokens, longer examples are dropped |
 | Loss | answer tokens and end marker only. The prompt is rendered as at inference with `enable_thinking=False`. |
 
