@@ -105,6 +105,6 @@ Each run has its own folder under `result/`, with the same sub folders.
 | `result/<run>/scores/` | Score files |
 | `result/<run>/predictions/` | Answers to the validation prompts |
 | `result/<run>/retention/` | Answers to the general prompts with the adapter on and off |
-| `result/<run>/adapter/` | LoRA adapter. Only `adapter_config.json` is tracked, the weights stay out of git. |
+| `result/<run>/adapter/` | LoRA adapter with its own README. `adapter_config.json` and `README.md` are tracked, the weights stay out of git and the tokenizer is the one of the base model. |
 
 `pilot` and `pilot_2` are short test runs on 2,000 examples, the second one after the batch size fix. The full run is stored in `full`.
