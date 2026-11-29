@@ -7,6 +7,7 @@ Zero-shot baseline for Qwen3-1.7B and data quality checks.
 | File | Purpose |
 | --- | --- |
 | `baseline_qwen3.ipynb` | Notebook for Kaggle or Colab. Rebuilds the dataset from the pinned Hugging Face files, evaluates the untouched model on a fixed validation sample, and compares it with rule-based baselines. |
+| `final_test.ipynb` | Final evaluation on the test split. Runs the untuned model, the untuned model with the allowed labels, the tuned model and the rule-based baselines on the same sample, and the three resume tasks on test profiles. |
 | `check_template.py` | Verifies that every training text starts with the exact inference prompt of the Qwen3 chat template. |
 | `audit_*.py` | Read-only dataset checks. Results are written to `../data/manifests/audit/`. See `../data/REBUILD_REPORT.md`. |
 
@@ -68,3 +69,17 @@ Baselines use no model: majority label, TF-IDF similarity, phrase lexicon, keywo
 * `strong_fit` has too few validation examples for a separate score, so matching is reported over three labels.
 * The share of answers cut off by the generation limit is reported next to every score.
 * Skill-area and main-skill answers use a label set from the training data. They are reported without and with the label list in the prompt.
+
+## Final test
+
+The test split is evaluated once with `final_test.ipynb`. The procedure is fixed before the run and matches the validation baseline.
+
+| Item | Setting |
+| --- | --- |
+| Sample | 200 examples per task from the test split, seed 13 (`career_qa` has 160) |
+| Systems | untuned Qwen3-1.7B, untuned with the allowed labels in the prompt, tuned with the adapter of `../training/result/full/adapter/`, rule-based baselines |
+| Metrics | those of the validation baseline, listed under Metrics |
+| Resume tasks | 60 test profiles that were not used for training data, checked with the rules of the training notebook: length, layout, first person, filler, capital-letter lines, invented facts |
+| Fixed beforehand | sample size, seed, metrics, decoding (greedy, same token limits), adapter fingerprint |
+
+The adapter is identified by the SHA-256 fingerprint of `adapter_model.safetensors` (`7af3a6c4...5a42`), which the notebook verifies before use. Results are stored in `result/test/`.
