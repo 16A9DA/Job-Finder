@@ -60,6 +60,42 @@ Twelve general prompts unrelated to the training tasks are answered with the ada
 
 Free text has no exact reference, so every answer for resume generation, resume improvement and profile summary is checked for length, section layout, first person, filler phrases, capital-letter lines, and numbers, names or tools that the input does not contain. The share of answers that pass all checks is reported for the base and the tuned model on the same validation prompts, together with the word overlap with the reference text. The stored teacher outputs pass the same checks (100 percent for resumes and summaries), which is the upper reference.
 
+## Results of the full run
+
+Run `full`: 19,101 training examples, one epoch, 597 optimizer steps, effective batch 32, learning rate 2e-4, LoRA rank 16. Evaluation uses the validation sample of the baseline (200 examples per task, seed 13). Files are in `result/full/`.
+
+Original tasks. The rule column is the best rule-based baseline of `../evaluation/`, base is the untouched Qwen3-1.7B, base with labels lists the allowed labels in the prompt.
+
+| Task | Metric | Rule | Base | Base with labels | Tuned |
+| --- | --- | --- | --- | --- | --- |
+| `resume_job_matching` | accuracy, 3 labels | 0.580 | 0.455 | n/a | 0.555 |
+| `resume_job_matching` | fit versus no-fit accuracy | 0.695 | 0.670 | n/a | 0.730 |
+| `skill_extraction` | phrase F1 | 0.225 | 0.324 | n/a | 0.571 |
+| `job_to_skills` | exact main skill | 0.381 | 0.000 | 0.619 | 0.746 |
+| `resume_to_skill_area` | exact main skill | 0.440 | 0.020 | 0.635 | 0.825 |
+| `resume_to_skill_area` | experience years within one | 0.380 | 0.500 | n/a | 0.635 |
+| `resume_to_profile` | exact whole answer | 0.000 | 0.655 | n/a | 0.995 |
+
+`career_qa`: answers are as long as the reference (length ratio 1.0, base 6.7), none is cut off at the token limit (base 92 percent), and the word overlap with the reference rises from 0.19 to 0.53. The share of invalid outputs is 0 for every task with a fixed answer format.
+
+Resume tasks, 60 validation examples each. An answer is valid when it passes all rule checks of the evaluation section below.
+
+| Task | Valid, base | Valid, tuned | Invented facts, base | Invented facts, tuned | Overlap with reference, base | Overlap with reference, tuned |
+| --- | --- | --- | --- | --- | --- | --- |
+| `resume_generation` | 0.00 | 1.00 | 1.00 | 0.00 | 0.585 | 0.973 |
+| `resume_improvement` | 0.00 | 1.00 | 0.00 | 0.00 | 0.939 | 0.969 |
+| `profile_summary` | 0.60 | 1.00 | 0.40 | 0.00 | 0.528 | 0.774 |
+
+Retention: twelve general prompts (explanation, code, arithmetic, translation, summary, advice, small talk) are answered correctly by the tuned model. Answers become shorter and lose markdown formatting. Small talk is answered as if the model had feelings, and one generated email states that a meeting was rescheduled instead of asking for it.
+
+### Limits
+
+* Matching with three labels stays below the TF-IDF baseline (0.555 against 0.580). The improvement is clearer for fit versus no-fit.
+* The resume checks are the rules that filtered the training data, so a valid answer shows that the trained format is followed and no facts are added, not that the resume is good. A blind manual review is needed for a quality claim.
+* About 95 percent of the source profiles are templated, so the near perfect scores of `resume_to_profile` and the resume tasks describe this data, not unseen real resumes.
+* Training used at most 3,000 examples per original task, and the validation sample is small for the resume tasks.
+* The adapter weights are kept outside git.
+
 ## Result folders
 
 Each run has its own folder under `result/`, with the same sub folders.
