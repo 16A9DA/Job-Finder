@@ -24,33 +24,44 @@ source .venv/bin/activate
 pip install -r requirement.txt
 ```
 
-PDF parsing needs system packages `tesseract` and `poppler`.
+`requirement.txt` covers the web app and the API. The data pipeline and the tests use `model/requirements.txt`. PDF parsing needs the system packages `tesseract` and `poppler`.
 
 ## Usage
 
-API:
-
-```bash
-uvicorn main:app --reload
-```
-
-`POST /uploadfile` accepts a PDF. Response holds `Profile` and `Job`. Non PDF input returns 400. Processing failure returns 500.
-
-Web:
+Web app:
 
 ```bash
 cd frontend
 python manage.py runserver
 ```
 
-Data pipeline, from repo root:
+Settings come from the environment (`DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`). The defaults are meant for local development.
+
+Data pipeline, from the repo root:
 
 ```bash
+pip install -r model/requirements.txt
 python model/scripts/download.py
 python model/scripts/prepare.py
 python model/scripts/split.py
 python model/evaluation/check_template.py
 ```
+
+Tests:
+
+```bash
+python -m pytest model/tests
+```
+
+The tests cover the cleaning and splitting functions and check that notebooks, fingerprints, stored results and the numbers in the documentation agree.
+
+## Status
+
+| Part | State |
+| --- | --- |
+| Fine-tuned model and its evaluation | Complete. See `model/README.md`. |
+| Web app (`frontend/`) | Pages for the home view and the profile. Not connected to the model. |
+| API (`main.py`) | Prototype of the PDF upload endpoint. It imports `project` and `mlmodel`, which were removed from the repository together with the earlier parsing code, so it does not run in this state. The fine-tuned model replaces those modules. |
 
 ## Notes
 

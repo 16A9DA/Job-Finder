@@ -22,7 +22,7 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 
 Training uses the 3,920 synthetic train examples and the original examples capped at 3,000 per task (15,181 of 41,616), 19,101 in total, to fit the compute budget. A pilot on two T4 GPUs processed 1.7 examples per second, so one pass over all 45,536 examples would take about 7.4 hours. Examples are at most 1,064 tokens long. No example exceeds the 1536 token limit.
 
-`PILOT = True` trains on 2000 examples and scores 25 per task to test the pipeline. The full run uses all training examples and the same 200 per task sample as the baseline.
+The notebook is stored with the settings of the reported run (`PILOT = False`). With `PILOT = True` it trains on 2000 examples and scores 25 per task to test the pipeline. The full run uses the 19,101 examples described above and scores the same 200 examples per task as the baseline.
 
 ## Outputs
 
