@@ -1,0 +1,98 @@
+{
+ "R01": {
+  "winner": "B",
+  "reason": "A adds placeholders, certifications, education years and extra sections"
+ },
+ "R02": {
+  "winner": "A",
+  "reason": "B adds availability and interests, and attributes the 60 percent to audits"
+ },
+ "R03": {
+  "winner": "B",
+  "reason": "A adds three certifications, a second language and a society membership"
+ },
+ "R04": {
+  "winner": "B",
+  "reason": "A adds Git, Docker, Jenkins and AWS skills and location placeholders"
+ },
+ "R05": {
+  "winner": "B",
+  "reason": "A adds location placeholders, an open end date and an education focus"
+ },
+ "R06": {
+  "winner": "A",
+  "reason": "B adds an additional information section and a certification placeholder"
+ },
+ "R07": {
+  "winner": "B",
+  "reason": "A adds a 20 percent engagement figure and certification placeholders"
+ },
+ "R08": {
+  "winner": "A",
+  "reason": "B adds Docker, Kubernetes and monitoring to the skills and an invented impact"
+ },
+ "R09": {
+  "winner": "A",
+  "reason": "both keep all facts, B starts with a stray label"
+ },
+ "R10": {
+  "winner": "A",
+  "reason": "B turns NoSQL into 'no sql' in titles and skills"
+ },
+ "R11": {
+  "winner": "tie",
+  "reason": "both keep all facts, B has the shorter skills line, A is more consistent"
+ },
+ "R12": {
+  "winner": "A",
+  "reason": "B adds the city Pune to the institute, A keeps the facts but the wording is unchanged"
+ },
+ "R13": {
+  "winner": "B",
+  "reason": "A drops the data visualization bullet of the first job"
+ },
+ "R14": {
+  "winner": "tie",
+  "reason": "both keep all facts"
+ },
+ "R15": {
+  "winner": "B",
+  "reason": "A is the input without structure, B adds sections and bullets"
+ },
+ "R16": {
+  "winner": "B",
+  "reason": "A drops the machine learning bullet, B keeps all facts but only reformats"
+ },
+ "R17": {
+  "winner": "B",
+  "reason": "A is written in the first person"
+ },
+ "R18": {
+  "winner": "A",
+  "reason": "B adds fluff and a cloud focus that the profile does not state"
+ },
+ "R19": {
+  "winner": "tie",
+  "reason": "both faithful, B reads slightly better"
+ },
+ "R20": {
+  "winner": "B",
+  "reason": "A claims over eight years, the dates give about six"
+ },
+ "R21": {
+  "winner": "B",
+  "reason": "A is written in the first person"
+ },
+ "R22": {
+  "winner": "tie",
+  "reason": "both faithful, A reads better, B stays closer to the source"
+ },
+ "R23": {
+  "winner": "A",
+  "reason": "B claims over six years and adds filler about impactful projects"
+ },
+ "R24": {
+  "winner": "B",
+  "reason": "A is written in the first person"
+ }
+}

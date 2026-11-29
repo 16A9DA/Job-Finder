@@ -88,12 +88,17 @@ Resume tasks, 60 validation examples each. An answer is valid when it passes all
 
 Retention: twelve general prompts (explanation, code, arithmetic, translation, summary, advice, small talk) are answered correctly by the tuned model. Answers become shorter and lose markdown formatting. Small talk is answered as if the model had feelings, and one generated email states that a meeting was rescheduled instead of asking for it.
 
+### Blind review
+
+A pairwise review of 24 answers (8 per resume task) by an LLM judge favours the tuned model in 17 pairs, the base model in 3 and 4 are ties (generation 8 to 0, summary 6 to 0, improvement 3 to 3). Method, reasons and limits are in `result/full/review/README.md`. The review found that the tuned model drops a bullet in 6 of 60 improvement answers (base: 1 of 60) and that the casing repair of the teacher data turned `NoSQL` into `no sql` in 54 training targets.
+
 ### Limits
 
 * Matching with three labels stays below the TF-IDF baseline (0.555 against 0.580). The improvement is clearer for fit versus no-fit.
 * The resume checks are the rules that filtered the training data, so a valid answer shows that the trained format is followed and no facts are added, not that the resume is good. A blind manual review is needed for a quality claim.
 * About 95 percent of the source profiles are templated, so the near perfect scores of `resume_to_profile` and the resume tasks describe this data, not unseen real resumes.
 * Training used at most 3,000 examples per original task, and the validation sample is small for the resume tasks.
+* The valid share of `resume_improvement` is a format effect. The base answers keep the facts and fail only the layout rule, and the blind review rates the two models equal on this task.
 * The adapter weights are kept outside git.
 
 ## Result folders

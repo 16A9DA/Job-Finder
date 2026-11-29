@@ -1,0 +1,98 @@
+{
+ "R01": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R02": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R03": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R04": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R05": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R06": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R07": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R08": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R09": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R10": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R11": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R12": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R13": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R14": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R15": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R16": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R17": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R18": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R19": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R20": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R21": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R22": {
+  "A": "base",
+  "B": "tuned"
+ },
+ "R23": {
+  "A": "tuned",
+  "B": "base"
+ },
+ "R24": {
+  "A": "base",
+  "B": "tuned"
+ }
+}
