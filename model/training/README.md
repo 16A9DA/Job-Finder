@@ -29,7 +29,7 @@ Training uses the 3,920 synthetic train examples and the original examples cappe
 | File | Content |
 | --- | --- |
 | `ft_validation.jsonl` | Predictions on the validation sample |
-| `ft_validation_scores.json` | Scores in the same format as `../evaluation/result/base_validation_scores.json`, the resume task checks for the base and the tuned model, plus training settings |
+| `ft_validation_scores.json` | Scores in the same format as `../evaluation/result/baseline/scores/base_validation_scores.json`, the resume task checks for the base and the tuned model, plus training settings |
 | `synth_validation.jsonl` | Base and tuned answers for the resume tasks |
 | `retention.jsonl` | Answers to general prompts with the adapter and with the base model |
 | `adapter/` | LoRA weights, not tracked in git |
@@ -59,3 +59,16 @@ Twelve general prompts unrelated to the training tasks are answered with the ada
 ## Resume task evaluation
 
 Free text has no exact reference, so every answer for resume generation, resume improvement and profile summary is checked for length, section layout, first person, filler phrases, capital-letter lines, and numbers, names or tools that the input does not contain. The share of answers that pass all checks is reported for the base and the tuned model on the same validation prompts, together with the word overlap with the reference text. The stored teacher outputs pass the same checks (100 percent for resumes and summaries), which is the upper reference.
+
+## Result folders
+
+Each run has its own folder under `result/`, with the same sub folders.
+
+| Folder | Content |
+| --- | --- |
+| `result/<run>/scores/` | Score files |
+| `result/<run>/predictions/` | Answers to the validation prompts |
+| `result/<run>/retention/` | Answers to the general prompts with the adapter on and off |
+| `result/<run>/adapter/` | LoRA adapter. Only `adapter_config.json` is tracked, the weights stay out of git. |
+
+`pilot` is the short test run on 2,000 examples. The full run is stored in `full`.

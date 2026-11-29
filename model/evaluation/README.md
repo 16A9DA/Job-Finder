@@ -24,7 +24,7 @@ Sections:
 4. Generation with the base model, plus a variant that lists the allowed labels in the prompt
 5. Scoring and comparison
 
-Outputs, stored in `result/`:
+Outputs, stored in `result/baseline/` (`predictions/` and `scores/`):
 
 | File | Content |
 | --- | --- |
@@ -34,7 +34,7 @@ Outputs, stored in `result/`:
 
 ## Results
 
-Validation sample of 200 examples per task (`career_qa` has 194), seed 13. Raw predictions and all scores are in `result/`.
+Validation sample of 200 examples per task (`career_qa` has 194), seed 13. Raw predictions are in `result/baseline/predictions/` and all scores in `result/baseline/scores/`.
 
 | Task | Metric | Best rule-based baseline | Qwen3-1.7B | Qwen3-1.7B with labels in prompt |
 | --- | --- | --- | --- | --- |
