@@ -1,0 +1,39 @@
+{
+ "generated": {
+  "resume_generation": 2000,
+  "profile_summary": 2000
+ },
+ "kept": {
+  "resume_generation": 1420,
+  "resume_improvement": 1420,
+  "profile_summary": 1502
+ },
+ "kept_by_split": {
+  "resume_generation/train": 1283,
+  "resume_improvement/train": 1283,
+  "resume_generation/validation": 137,
+  "resume_improvement/validation": 137,
+  "profile_summary/train": 1354,
+  "profile_summary/validation": 148
+ },
+ "rejection_reasons": {
+  "profile_summary/cut_off": 2,
+  "profile_summary/filler": 119,
+  "profile_summary/first_person": 2,
+  "profile_summary/invented": 50,
+  "profile_summary/length": 23,
+  "profile_summary/random_summary": 333,
+  "profile_summary/unsupported_line": 1,
+  "resume_generation/filler": 40,
+  "resume_generation/first_person": 22,
+  "resume_generation/invented": 16,
+  "resume_generation/length": 13,
+  "resume_generation/missing_company": 123,
+  "resume_generation/no_bullets": 101,
+  "resume_generation/random_summary": 333,
+  "resume_generation/sections": 14,
+  "resume_generation/unsupported_line": 28
+ },
+ "teacher": "Qwen/Qwen3-8B",
+ "pilot": false
+}

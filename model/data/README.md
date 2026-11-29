@@ -109,3 +109,15 @@ Short version, see `REBUILD_REPORT.md` for numbers.
 * Profile extraction is a copy task from a mostly synthetic source.
 * Text is cut at 2,000 characters (1,500 per side in matching).
 * Career question answering is small.
+
+## Synthetic resume data
+
+`synthetic/` holds the output of `model/training/generate_resume_data.ipynb`. It is tracked in git because the teacher run on a GPU cannot be repeated exactly.
+
+| File | Content |
+| --- | --- |
+| `synthetic_raw.jsonl` | Unfiltered teacher outputs, 2,000 profiles for resume generation and summary |
+| `synthetic_v2.jsonl` | Examples that passed the checks, in chat format with the split of the source profile |
+| `synthetic_stats.json` | Counts and rejection reasons |
+
+Kept examples: 1,420 resume generation, 1,420 resume improvement and 1,502 profile summary. 333 of the 2,000 profiles were left out because their summary is random words. Only train and validation profiles were used, the test split is untouched.

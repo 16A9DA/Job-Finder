@@ -45,7 +45,9 @@ The source profiles look machine generated: 38,249 responsibility lines contain 
 
 Capital-letter lines in the teacher output are repaired with the casing of the source words before the checks. An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, contains a number, capitalised name or tool name that the source does not, has bullet or summary lines whose longer words are mostly absent from the source, or writes a summary as bullets. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
 
-Outputs: `synthetic_v2.jsonl` (kept examples in chat format), `synthetic_rejected.jsonl`, `synthetic_stats.json`.
+Outputs: `synthetic_raw.jsonl` (all teacher outputs), `synthetic_v2.jsonl` (kept examples in chat format), `synthetic_rejected.jsonl` and `synthetic_stats.json`. The results of the run are stored in `../data/synthetic/`. Rescoring of the raw outputs with updated checks runs on the saved raw file and needs no GPU.
+
+Profiles with a one-off summary in a templated profile are skipped, since that text is random words.
 
 ## Retention check
 
