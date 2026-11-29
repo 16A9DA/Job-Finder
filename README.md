@@ -65,4 +65,4 @@ The tests cover the cleaning and splitting functions and check that notebooks, f
 
 ## Notes
 
-Raw, interim and processed data and model weights stay out of git. Scripts rebuild the data. The adapter weights of the fine-tuned model (67 MB) are kept outside the repository, only their configuration is tracked.
+Raw, interim and processed data and model weights stay out of git. Scripts rebuild the data. The adapter weights of the fine-tuned model (67 MB) are kept outside the repository in the Hugging Face repository `rayyantanweer/qwen3-career-adapter`, only their configuration is tracked.
