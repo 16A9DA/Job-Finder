@@ -7,7 +7,7 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | File | Purpose |
 | --- | --- |
 | `generate_resume_data.ipynb` | Kaggle notebook. A larger open model (Qwen3-8B) writes resume examples from the structured profiles of `datasetmaster/resumes`: resume generation, resume improvement and professional summary. Outputs are checked against the source and examples that add new facts are rejected. Test profiles are never used. |
-| `finetune_qwen3.ipynb` | Kaggle notebook. Rebuilds the dataset with the same pinned files and hash check as the baseline, trains a LoRA adapter, scores the fixed validation sample and runs a retention check. |
+| `finetune_qwen3.ipynb` | Kaggle notebook. Rebuilds the dataset with the same pinned files and hash check as the baseline, adds the synthetic resume examples (attached as a dataset and verified by hash), trains a LoRA adapter, scores the fixed validation sample, compares the base and the tuned model on the three resume tasks and runs a retention check. |
 
 ## Method
 
@@ -20,6 +20,8 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | Sequence limit | 1536 tokens, longer examples are dropped |
 | Loss | answer tokens and end marker only. The prompt is rendered as at inference with `enable_thinking=False`. |
 
+Training uses the 41,616 original examples and the 3,920 synthetic train examples. No example exceeds the 1536 token limit.
+
 `PILOT = True` trains on 2000 examples and scores 25 per task to test the pipeline. The full run uses all training examples and the same 200 per task sample as the baseline.
 
 ## Outputs
@@ -27,7 +29,8 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | File | Content |
 | --- | --- |
 | `ft_validation.jsonl` | Predictions on the validation sample |
-| `ft_validation_scores.json` | Scores in the same format as `../evaluation/result/base_validation_scores.json`, plus training settings |
+| `ft_validation_scores.json` | Scores in the same format as `../evaluation/result/base_validation_scores.json`, the resume task checks for the base and the tuned model, plus training settings |
+| `synth_validation.jsonl` | Base and tuned answers for the resume tasks |
 | `retention.jsonl` | Answers to general prompts with the adapter and with the base model |
 | `adapter/` | LoRA weights, not tracked in git |
 
@@ -52,3 +55,7 @@ Profiles with a one-off summary in a templated profile are skipped, since that t
 ## Retention check
 
 Twelve general prompts unrelated to the training tasks are answered with the adapter enabled and disabled, to check that conversational ability is kept.
+
+## Resume task evaluation
+
+Free text has no exact reference, so every answer for resume generation, resume improvement and profile summary is checked for length, section layout, first person, filler phrases, capital-letter lines, and numbers, names or tools that the input does not contain. The share of answers that pass all checks is reported for the base and the tuned model on the same validation prompts, together with the word overlap with the reference text. The stored teacher outputs pass the same checks (100 percent for resumes and summaries), which is the upper reference.
