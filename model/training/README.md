@@ -71,4 +71,4 @@ Each run has its own folder under `result/`, with the same sub folders.
 | `result/<run>/retention/` | Answers to the general prompts with the adapter on and off |
 | `result/<run>/adapter/` | LoRA adapter. Only `adapter_config.json` is tracked, the weights stay out of git. |
 
-`pilot` is the short test run on 2,000 examples. The full run is stored in `full`.
+`pilot` and `pilot_2` are short test runs on 2,000 examples, the second one after the batch size fix. The full run is stored in `full`.
