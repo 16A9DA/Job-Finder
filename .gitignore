@@ -51,3 +51,8 @@ docs/
 
 # merged model, llama.cpp and the conversion environment
 model/serving/build/
+
+# orchestrator runs: checkpoints and saved messages
+orchestrator/checkpoints.sqlite*
+orchestrator/outbox/
+

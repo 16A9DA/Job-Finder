@@ -17,7 +17,7 @@ The application is built for job seekers. A CV is read, a profile is extracted, 
 | `model/training/` | Synthetic data generation, LoRA fine-tuning, adapter and results of each run. See `model/training/README.md`. |
 | `model/serving/` | Merge of the adapter into the base model and its use through Ollama. See `model/serving/README.md`. |
 | `model/tests/` | Automated tests of the data functions and of the consistency of the repository. |
-| `orchestrator/` | Workflow around the model. Currently the rule checks applied to generated text. See `orchestrator/README.md`. |
+| `orchestrator/` | LangGraph workflow around the model: state, checkpointer, guardrails and human approval steps. See `orchestrator/README.md`. |
 | `frontend/` | Django web application. Home and profile pages. |
 | `main.py` | Earlier prototype of a FastAPI endpoint for PDF upload. |
 
@@ -26,7 +26,8 @@ The application is built for job seekers. A CV is read, a profile is extracted, 
 | File | Used for |
 | --- | --- |
 | `requirement.txt` | Web application and API |
-| `model/requirements.txt` | Data pipeline, audits and tests |
+| `model/requirements.txt` | Data pipeline, audits and model tests |
+| `orchestrator/requirements.txt` | Orchestrator and its tests |
 
 PDF parsing needs the system packages `tesseract` and `poppler`. The notebooks of the model work were run on Kaggle with two T4 GPUs and install their own packages.
 
@@ -54,6 +55,7 @@ Tests:
 
 ```bash
 python -m pytest model/tests
+python -m pytest orchestrator/tests
 ```
 
 The tests cover the cleaning and splitting functions and check that notebooks, fingerprints, stored results and the numbers in the documentation agree.
@@ -64,7 +66,7 @@ The tests cover the cleaning and splitting functions and check that notebooks, f
 | --- | --- |
 | Fine-tuned model and its evaluation | Complete. See `model/README.md`. |
 | Local serving of the model | Complete. The 8 bit model runs through Ollama at about 40 tokens per second on an Apple M3. |
-| Orchestrator | Rule checks for generated text are implemented. The workflow graph is in development. |
+| Orchestrator | Implemented and tested with a fake model, and run end to end with the real model. Sending is limited to an outbox, the Greenhouse source is not yet tested against the live service. |
 | Web application | Pages for the home view and the profile. Not connected to the model. |
 | API prototype (`main.py`) | Imports the modules `project` and `mlmodel`, which were removed from the repository together with the earlier parsing code, so it does not run in this state. The model and the orchestrator take its place. |
 
