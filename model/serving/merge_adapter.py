@@ -4,7 +4,7 @@ from pathlib import Path
 
 import torch
 from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM
 
 BASE = "Qwen/Qwen3-1.7B"
 # fingerprint of the adapter that was evaluated on the test split
@@ -20,9 +20,7 @@ weights = Path(args.adapter) / "adapter_model.safetensors"
 digest = hashlib.sha256(weights.read_bytes()).hexdigest()
 assert digest == ADAPTER_SHA256, "adapter differs from the evaluated one"
 
-tokenizer = AutoTokenizer.from_pretrained(BASE)
 model = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float16)
 model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload()
 model.save_pretrained(args.out)
-tokenizer.save_pretrained(args.out)
 print("merged model saved to", args.out)
