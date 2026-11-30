@@ -10,7 +10,7 @@ Runs the fine-tuned model on a local machine through Ollama. The adapter of `../
 | `merge_adapter.py` | Merges the adapter into the base model. Checks the SHA-256 fingerprint of the adapter first. |
 | `build_gguf.sh` | Converts the merged model with `llama.cpp` in a separate virtual environment (`build/venv`), because the converter needs transformers 4, and creates the Ollama model with the `Modelfile`. The tokenizer files are taken from the base model. |
 | `Modelfile` | Ollama definition. The template passes the prompt unchanged, so the format is the one built by `prompt.py`. Greedy decoding. |
-| `check_ollama.py` | Answers the 180 stored test prompts of the resume tasks through Ollama and compares them with the answers of the evaluated fp16 model. |
+| `check_ollama.py` | Answers the 180 stored test prompts of the resume tasks through Ollama and scores the answers with the rule checks of `../../orchestrator/guardrails.py`. Reports, per task, the valid share and the invented facts next to the evaluated fp16 model, plus identical answers, word overlap and speed. The answers are saved to `build/ollama_answers.jsonl`. |
 
 ## Setup
 
@@ -38,4 +38,4 @@ print(json.load(urllib.request.urlopen(request))["response"])
 
 ## Check of the conversion
 
-Quantization changes the weights slightly. `check_ollama.py` reports how many of the 180 answers are identical to the fp16 answers, the mean word overlap and the generation speed. The result is recorded in this file after the first run.
+Quantization changes the weights slightly, so single words differ from the fp16 answers and later words follow. Identical text is therefore a strict measure. The decisive measure is the share of answers that pass the rule checks of the evaluation. The result is recorded in this file after the run.

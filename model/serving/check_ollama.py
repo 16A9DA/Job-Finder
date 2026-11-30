@@ -1,13 +1,19 @@
 import json
+import sys
 import time
 import urllib.request
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1]))
+from orchestrator.guardrails import check_text
 from prompt import render
 
-HERE = Path(__file__).resolve().parent
 STORED = HERE.parent / "evaluation/result/test/predictions/resume_test.jsonl"
+SCORES = HERE.parent / "evaluation/result/test/scores/test_scores.json"
+OUT = HERE / "build/ollama_answers.jsonl"
 URL = "http://localhost:11434/api/generate"
 MODEL = "qwen3-career"
 MAX_NEW = {"resume_generation": 700, "resume_improvement": 700, "profile_summary": 160}
@@ -29,13 +35,31 @@ def overlap(a, b):
 # the stored answers come from the fp16 model that was evaluated, greedy decoding
 rows = [json.loads(line) for line in open(STORED)]
 rows = [r for r in rows if r["model"] == "tuned"]
-same, scores, speed = 0, [], []
-for r in rows:
-    out = generate(r["user"], r["task"])
-    text = out["response"].strip()
-    same += text == r["pred"].strip()
-    scores.append(overlap(text, r["pred"]))
-    speed.append(out["eval_count"] / (out["eval_duration"] / 1e9))
-    print(r["task"], r["id"], round(scores[-1], 3), round(speed[-1], 1), "tokens per second", flush=True)
+fp16 = json.load(open(SCORES))["resume_tasks"]["tuned"]
+stats = defaultdict(lambda: {"n": 0, "same": 0, "overlap": 0.0, "valid": 0, "invented": 0, "tokens": 0, "seconds": 0.0})
+OUT.parent.mkdir(exist_ok=True)
+with open(OUT, "w") as f:
+    for r in rows:
+        out = generate(r["user"], r["task"])
+        text = out["response"].strip()
+        cut = out.get("done_reason") == "length"
+        reasons = check_text(r["task"], text, r["user"], cut)
+        s = stats[r["task"]]
+        s["n"] += 1
+        s["same"] += text == r["pred"].strip()
+        s["overlap"] += overlap(text, r["pred"])
+        s["valid"] += not reasons
+        s["invented"] += "invented" in reasons
+        s["tokens"] += out["eval_count"]
+        s["seconds"] += out["eval_duration"] / 1e9
+        f.write(json.dumps({"task": r["task"], "id": r["id"], "pred": text, "reasons": reasons}, ensure_ascii=False) + "\n")
+        f.flush()
+        print(r["task"], r["id"], "valid" if not reasons else reasons, flush=True)
 
-print("answers:", len(rows), "| identical to the fp16 answer:", same, "| mean word overlap:", round(sum(scores) / len(scores), 3), "| mean speed:", round(sum(speed) / len(speed), 1), "tokens per second")
+print()
+print(f"{'task':22}{'valid q8':>9}{'valid fp16':>11}{'invented q8':>12}{'invented fp16':>14}{'identical':>10}{'overlap':>9}{'tok/s':>7}")
+for task, s in stats.items():
+    n = s["n"]
+    print(f"{task:22}{s['valid'] / n:9.3f}{fp16[task]['valid_share']:11.3f}{s['invented'] / n:12.3f}{fp16[task]['invented_share']:14.3f}{s['same']:7d}/{n:<3d}{s['overlap'] / n:9.3f}{s['tokens'] / s['seconds']:7.1f}")
+total = sum(s["n"] for s in stats.values())
+print("answers:", total, "| identical to the fp16 answer:", sum(s["same"] for s in stats.values()), "| valid:", sum(s["valid"] for s in stats.values()))

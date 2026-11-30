@@ -81,7 +81,11 @@ def test_reported_test_scores_appear_in_the_overview():
 
 
 def test_no_secrets_in_tracked_text():
+    import subprocess
+
     pattern = re.compile(r"KGAT_[0-9a-f]{20,}|hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{30,}")
-    for path in (ROOT / "model").rglob("*"):
-        if path.suffix in {".md", ".py", ".ipynb", ".json"} and path.is_file() and "result" not in path.parts:
-            assert not pattern.search(path.read_text(errors="ignore")), path
+    tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    for name in tracked:
+        path = ROOT / name
+        if path.suffix in {".md", ".py", ".ipynb", ".json", ".sh", ".txt"} and path.is_file():
+            assert not pattern.search(path.read_text(errors="ignore")), name
