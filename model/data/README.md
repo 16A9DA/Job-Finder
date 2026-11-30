@@ -1,8 +1,8 @@
 # Model data
 
-Training data for fine-tuning Qwen3-1.7B on career tasks. Nothing here starts training. This folder collects, cleans, groups and splits public data.
+Training data for fine-tuning Qwen3-1.7B on career tasks. The folder collects, cleans, groups and splits public data, and holds the synthetic resume data.
 
-Read next: `REBUILD_REPORT.md` for the current data, `AUDIT_REPORT.md` for the audit that led to it, `REPORT.md` for the first collection round.
+Related documents: `REBUILD_REPORT.md` describes the current data, `AUDIT_REPORT.md` the audit that led to it and `REPORT.md` the first collection round.
 
 ## Folders
 
@@ -17,7 +17,7 @@ Raw, interim and processed files are rebuilt by the scripts, so they stay out of
 
 ## Run order
 
-Run from the repo root.
+The scripts are run from the repository root.
 
 ```bash
 pip install huggingface_hub pandas pyarrow scikit-learn transformers
@@ -53,7 +53,7 @@ Details, row counts and the reasons for every rejected dataset are in `manifests
 
 Source note: about 95 percent of the profiles in `datasetmaster/resumes` are templated. Their 38,249 duty sentences contain only 522 distinct values, the company names look generated, and most project descriptions are random words. About 200 profiles look like real resumes. The `resume_to_profile` task and the synthetic resume data therefore teach format and extraction, not realistic careers.
 
-ahmedheakl/resume-atlas was dropped after the audit (contact data left in its text). CC BY 4.0 sources need attribution in any publication of the model. Cite the SkillSpan paper (Zhang et al., NAACL 2022).
+ahmedheakl/resume-atlas was dropped after the audit (contact data left in its text). CC BY 4.0 sources require attribution in any publication of the model. SkillSpan is cited as Zhang et al., NAACL 2022.
 
 ## Tasks and size
 
@@ -67,9 +67,9 @@ ahmedheakl/resume-atlas was dropped after the audit (contact data left in its te
 | career_qa | 1,410 | 194 | 160 |
 | **All** | **41,616** | **6,249** | **6,159** |
 
-Longest example is 944 tokens with the Qwen3 chat template, so a sequence length of 1,024 fits.
+The longest example of the six original tasks is 944 tokens with the Qwen3 chat template, and 1,064 tokens with the synthetic examples.
 
-No data exists yet for resume improvement and job specific CV generation.
+No public data exists for resume improvement and job specific CV generation. Resume improvement, resume generation and profile summary are covered by the synthetic data below. Job specific CV generation has no data.
 
 ## Example format
 

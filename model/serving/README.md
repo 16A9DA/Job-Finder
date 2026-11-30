@@ -12,7 +12,7 @@ Runs the fine-tuned model on a local machine through Ollama. The adapter of `../
 | `Modelfile` | Ollama definition. The template passes the prompt unchanged, so the format is the one built by `prompt.py`. Greedy decoding. |
 | `check_ollama.py` | Answers the 180 stored test prompts of the resume tasks through Ollama and scores the answers with the rule checks of `../../orchestrator/guardrails.py`. Reports, per task, the valid share and the invented facts next to the evaluated fp16 model, plus identical answers, word overlap and speed. The answers are saved to `build/ollama_answers.jsonl`. |
 
-## Setup
+## Creation of the local model
 
 ```bash
 pip install torch transformers peft
@@ -21,7 +21,7 @@ bash model/serving/build_gguf.sh
 ollama run qwen3-career
 ```
 
-The merge downloads the base model (about 3.4 GB) and writes the merged weights to `build/`. The conversion clones `llama.cpp` and creates a virtual environment in `build/`, so the packages of the main environment are not changed. Both folders are ignored by git. The GGUF file is about 1.8 GB.
+The model is created with the commands above. The merge downloads the base model (about 3.4 GB) and writes the merged weights to `build/`. The conversion clones `llama.cpp` and creates a virtual environment in `build/`, so the packages of the main environment are not changed. Both folders are ignored by git. The GGUF file is about 1.8 GB.
 
 ## Calling the model
 

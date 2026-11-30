@@ -62,7 +62,7 @@ Free text has no exact reference, so every answer for resume generation, resume 
 
 ## Results of the full run
 
-Run `full`: 19,101 training examples, one epoch, 597 optimizer steps, effective batch 32, learning rate 2e-4, LoRA rank 16. Evaluation uses the validation sample of the baseline (200 examples per task, seed 13). Files are in `result/full/`.
+Full run (`full`): 19,101 training examples, one epoch, 597 optimizer steps, effective batch 32, learning rate 2e-4, LoRA rank 16. Evaluation uses the validation sample of the baseline (200 examples per task, seed 13). Files are in `result/full/`.
 
 Original tasks. The rule column is the best rule-based baseline of `../evaluation/`, base is the untouched Qwen3-1.7B, base with labels lists the allowed labels in the prompt.
 

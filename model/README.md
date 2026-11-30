@@ -86,9 +86,10 @@ Twelve general prompts (explanation, code, arithmetic, translation, summary, adv
 3. `training/generate_resume_data.ipynb` creates the synthetic data (the stored result is in `data/synthetic/`).
 4. `training/finetune_qwen3.ipynb` trains the adapter and scores the validation split.
 5. `evaluation/final_test.ipynb` evaluates the untuned and the tuned model on the test split.
+6. `serving/merge_adapter.py` and `serving/build_gguf.sh` create the 8 bit model for Ollama, `serving/check_ollama.py` compares it with the evaluated model.
 
 The notebooks were run on Kaggle with two T4 GPUs.
 
 ## Tests
 
-`tests/` checks the cleaning and splitting functions of `scripts/common.py` and the consistency of the repository: every notebook parses, the data fingerprints in the notebooks equal the manifest, the synthetic data matches its fingerprint and statistics, the adapter fingerprint is the same in the test notebook and in the stored scores, and the headline numbers of this page equal the stored test scores. Run with `python -m pytest model/tests`.
+The tests in `tests/` check the cleaning and splitting functions of `scripts/common.py` and the consistency of the repository: every notebook parses, the data fingerprints in the notebooks equal the manifest, the synthetic data matches its fingerprint and statistics, the adapter fingerprint is the same in the test notebook and in the stored scores, and the headline numbers of this page equal the stored test scores. They are run with `python -m pytest model/tests`.

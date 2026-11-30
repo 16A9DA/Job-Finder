@@ -1,46 +1,49 @@
 # Job Finder
 
+Machine learning based application for intelligent job matching and career profile optimisation. Thesis project.
+
 ## Overview
 
-Career assistant for job seekers. It reads a CV, extracts the profile and suggests matching jobs. The language model behind it is Qwen3-1.7B, fine-tuned on employment tasks and compared with the untuned model. Results of the comparison are in `model/README.md`.
+The application is built for job seekers. A CV is read, a profile is extracted, jobs are matched and the CV is improved. The language model behind it is Qwen3-1.7B, fine-tuned on employment tasks with a LoRA adapter and compared with the untuned model on a held-out test split. The results of the comparison are in `model/README.md`.
 
 ## Structure
 
 | Path | Content |
 | --- | --- |
-| `main.py` | FastAPI app. PDF upload endpoint returning profile and job prediction. |
-| `frontend/` | Django web app. Home and profile pages. |
-| `model/` | Model work: overview and results of the comparison between the untuned and the tuned model. See `model/README.md`. |
+| `model/` | Model work: data, baseline, synthetic data, fine-tuning, evaluation and local serving. Overview and results in `model/README.md`. |
 | `model/data/` | Dataset collection, cleaning, split, manifests, synthetic resume data and reports. See `model/data/README.md`. |
 | `model/scripts/` | Data pipeline scripts: download, prepare, split. |
 | `model/evaluation/` | Baseline and final test notebooks, dataset audits and their results. See `model/evaluation/README.md`. |
 | `model/training/` | Synthetic data generation, LoRA fine-tuning, adapter and results of each run. See `model/training/README.md`. |
+| `model/serving/` | Merge of the adapter into the base model and its use through Ollama. See `model/serving/README.md`. |
+| `model/tests/` | Automated tests of the data functions and of the consistency of the repository. |
+| `orchestrator/` | Workflow around the model. Currently the rule checks applied to generated text. See `orchestrator/README.md`. |
+| `frontend/` | Django web application. Home and profile pages. |
+| `main.py` | Earlier prototype of a FastAPI endpoint for PDF upload. |
 
-## Install
+## Environment
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirement.txt
-```
+| File | Used for |
+| --- | --- |
+| `requirement.txt` | Web application and API |
+| `model/requirements.txt` | Data pipeline, audits and tests |
 
-`requirement.txt` covers the web app and the API. The data pipeline and the tests use `model/requirements.txt`. PDF parsing needs the system packages `tesseract` and `poppler`.
+PDF parsing needs the system packages `tesseract` and `poppler`. The notebooks of the model work were run on Kaggle with two T4 GPUs and install their own packages.
 
-## Usage
+## Commands
 
-Web app:
+Web application:
 
 ```bash
 cd frontend
 python manage.py runserver
 ```
 
-Settings come from the environment (`DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`). The defaults are meant for local development.
+The settings are read from the environment variables `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` and `DJANGO_ALLOWED_HOSTS`. The defaults are meant for local development.
 
-Data pipeline, from the repo root:
+Data pipeline, from the repository root:
 
 ```bash
-pip install -r model/requirements.txt
 python model/scripts/download.py
 python model/scripts/prepare.py
 python model/scripts/split.py
@@ -60,9 +63,11 @@ The tests cover the cleaning and splitting functions and check that notebooks, f
 | Part | State |
 | --- | --- |
 | Fine-tuned model and its evaluation | Complete. See `model/README.md`. |
-| Web app (`frontend/`) | Pages for the home view and the profile. Not connected to the model. |
-| API (`main.py`) | Prototype of the PDF upload endpoint. It imports `project` and `mlmodel`, which were removed from the repository together with the earlier parsing code, so it does not run in this state. The fine-tuned model replaces those modules. |
+| Local serving of the model | Complete. The 8 bit model runs through Ollama at about 40 tokens per second on an Apple M3. |
+| Orchestrator | Rule checks for generated text are implemented. The workflow graph is in development. |
+| Web application | Pages for the home view and the profile. Not connected to the model. |
+| API prototype (`main.py`) | Imports the modules `project` and `mlmodel`, which were removed from the repository together with the earlier parsing code, so it does not run in this state. The model and the orchestrator take its place. |
 
 ## Notes
 
-Raw, interim and processed data and model weights stay out of git. Scripts rebuild the data. The adapter weights of the fine-tuned model (67 MB) are kept outside the repository in the Hugging Face repository `rayyantanweer/qwen3-career-adapter`, only their configuration is tracked.
+Raw, interim and processed data and model weights are not tracked in git. Scripts rebuild the data. The adapter weights of the fine-tuned model (67 MB) are stored in the Hugging Face repository `rayyantanweer/qwen3-career-adapter`, and only their configuration is tracked.

@@ -1,6 +1,6 @@
 # Evaluation
 
-Zero-shot baseline for Qwen3-1.7B and data quality checks.
+Zero-shot baseline for Qwen3-1.7B, final test of the tuned model and data quality checks.
 
 ## Contents
 
