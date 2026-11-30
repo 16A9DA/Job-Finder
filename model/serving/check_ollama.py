@@ -1,6 +1,5 @@
 import json
 import sys
-import time
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path

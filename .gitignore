@@ -43,8 +43,11 @@ model/training/result/**/adapter/*
 !model/training/result/**/adapter/adapter_config.json
 !model/training/result/**/adapter/README.md
 
+# test cache
 .pytest_cache/
 
 # private thesis progress report and its build script
 docs/
+
+# merged model, llama.cpp and the conversion environment
 model/serving/build/
