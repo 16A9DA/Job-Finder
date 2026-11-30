@@ -44,3 +44,6 @@ model/training/result/**/adapter/*
 !model/training/result/**/adapter/README.md
 
 .pytest_cache/
+
+# private thesis progress report and its build script
+docs/
