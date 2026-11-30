@@ -47,3 +47,4 @@ model/training/result/**/adapter/*
 
 # private thesis progress report and its build script
 docs/
+model/serving/build/

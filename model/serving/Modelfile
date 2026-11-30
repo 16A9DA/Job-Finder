@@ -1,0 +1,5 @@
+FROM ./build/qwen3-career-q8_0.gguf
+TEMPLATE "{{ .Prompt }}"
+PARAMETER temperature 0
+PARAMETER stop "<|im_end|>"
+PARAMETER num_ctx 4096
