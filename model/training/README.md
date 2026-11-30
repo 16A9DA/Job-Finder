@@ -20,7 +20,7 @@ LoRA fine-tuning of Qwen3-1.7B on the training split, evaluated against the base
 | Sequence limit | 1536 tokens, longer examples are dropped |
 | Loss | answer tokens and end marker only. The prompt is rendered as at inference with `enable_thinking=False`. |
 
-Training uses the 3,920 synthetic train examples and the original examples capped at 3,000 per task (15,181 of 41,616), 19,101 in total, to fit the compute budget. A pilot on two T4 GPUs processed 1.7 examples per second, so one pass over all 45,536 examples would take about 7.4 hours. Examples are at most 1,064 tokens long. No example exceeds the 1536 token limit.
+Training uses the 3,920 synthetic train examples and the original examples capped at 3,000 per task (15,181 of 41,616), 19,101 in total, to fit the compute budget. A pilot on two T4 GPUs processed 1.7 examples per second, so one pass over all 45,536 examples would take about 7.4 hours. The longest example has 1,064 tokens, so none exceeds the limit of 1536.
 
 The notebook is stored with the settings of the reported run (`PILOT = False`). With `PILOT = True` it trains on 2000 examples and scores 25 per task to test the pipeline. The full run uses the 19,101 examples described above and scores the same 200 examples per task as the baseline.
 
@@ -46,7 +46,7 @@ Qwen3-8B (Apache 2.0) is the teacher for `resume_generation` and `profile_summar
 
 The source profiles look machine generated: 38,249 responsibility lines contain only 522 distinct sentences, five of them make 21.6 percent of all lines, and company names resemble generated names. The synthetic resumes therefore inherit generic duties that do not always fit the job title. They are used for format, structure and faithfulness, not as examples of realistic careers.
 
-Capital-letter lines in the teacher output are repaired with the casing of the source words before the checks. An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, contains a number, capitalised name or tool name that the source does not, has bullet or summary lines whose longer words are mostly absent from the source, or writes a summary as bullets. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
+Capital-letter lines in the teacher output are repaired with the casing of the source words before the checks. The repair has one known defect: it turned `NoSQL` into `no sql` in 54 of the 4,342 kept targets. An output is rejected when it is cut off, has the wrong length or sections, uses first person or filler phrases, misses companies of the profile, contains a number, capitalised name or tool name that the source does not, has bullet or summary lines whose longer words are mostly absent from the source, or writes a summary as bullets. The check does not detect new lower-case words, so a manual review of a sample is part of the procedure.
 
 Outputs: `synthetic_raw.jsonl` (all teacher outputs), `synthetic_v2.jsonl` (kept examples in chat format), `synthetic_rejected.jsonl` and `synthetic_stats.json`. The results of the run are stored in `../data/synthetic/`. Rescoring of the raw outputs with updated checks runs on the saved raw file and needs no GPU.
 
