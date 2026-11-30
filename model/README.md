@@ -15,6 +15,7 @@ Does fine-tuning a small pretrained language model on employment tasks improve i
 | 3. Synthetic resume data | `training/generate_resume_data.ipynb`, `data/synthetic/` | 4,342 checked examples for resume generation, resume improvement and profile summary, written by Qwen3-8B |
 | 4. Fine-tuning | `training/finetune_qwen3.ipynb` | LoRA adapter, 597 optimizer steps on 19,101 examples |
 | 5. Evaluation | `training/` and `evaluation/` | Validation results, blind review, and one evaluation on the test split |
+| 6. Local serving | `serving/` | Adapter merged into the base model and converted to 8 bit for Ollama. On the resume tasks 166 of 180 answers pass the rule checks, against 169 for the evaluated fp16 model, at about 40 tokens per second on an Apple M3. |
 
 ## Tasks
 

@@ -38,4 +38,12 @@ print(json.load(urllib.request.urlopen(request))["response"])
 
 ## Check of the conversion
 
-Quantization changes the weights slightly, so single words differ from the fp16 answers and later words follow. Identical text is therefore a strict measure. The decisive measure is the share of answers that pass the rule checks of the evaluation. The result is recorded in this file after the run.
+Quantization changes the weights slightly, so single words differ from the fp16 answers and later words follow. Identical text is therefore a strict measure. The decisive measure is the share of answers that pass the rule checks of the evaluation. The result of the run on the 180 stored test prompts of the resume tasks, with the 8 bit model (`qwen3-career`) on an Apple M3 with 16 GB:
+
+| Task | Valid, 8 bit | Valid, fp16 | Invented facts, 8 bit | Invented facts, fp16 | Identical answers | Word overlap | Tokens per second |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `resume_generation` | 0.883 | 0.917 | 0.050 | 0.033 | 18 of 60 | 0.969 | 43.8 |
+| `resume_improvement` | 0.933 | 0.950 | 0.017 | 0.000 | 17 of 60 | 0.965 | 38.8 |
+| `profile_summary` | 0.950 | 0.950 | 0.000 | 0.017 | 6 of 60 | 0.806 | 39.2 |
+
+In total 166 of 180 answers pass all checks (fp16: 169 of 180) and 41 are identical to the fp16 answer. The differences in the valid share correspond to one or two answers per task, which is within the margin of a sample of 60. The 8 bit model is therefore used as it is. A resume of about 250 tokens takes roughly 6 seconds.
