@@ -100,7 +100,7 @@ def main():
         near, best = near_duplicates(docs)
         report[pool] = {"documents": Counter(f"{d[0]}|{d[1]}" for d in docs), "exact": exact, "near_duplicate_vs_train": {k: dict(v) for k, v in near.items()}}
 
-        # keep the closest pairs so they can be read by hand
+        # keep the closest pairs for manual inspection
         top = sorted(best.items(), key=lambda kv: -kv[1][0])[:3]
         examples[pool] = [{"similarity": round(sc, 3), "eval_split": docs[i][0], "eval_task": docs[i][1], "matched_train_task": t, "text_start": docs[i][2][:220]} for i, (sc, t) in top]
         print(pool, json.dumps(report[pool]["exact"]), flush=True)

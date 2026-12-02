@@ -46,7 +46,7 @@ model/training/result/**/adapter/*
 # test cache
 .pytest_cache/
 
-# private thesis progress report and its build script
+# local documents
 docs/
 
 # merged model, llama.cpp and the conversion environment

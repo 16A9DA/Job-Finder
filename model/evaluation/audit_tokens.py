@@ -32,7 +32,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     tok = AutoTokenizer.from_pretrained(MODEL)
 
-    # look at the real rendered text once, so the format is visible
+    # print the rendered text once to show the chat format
     sample = json.loads(open(PROCESSED / "validation.jsonl").readline())["messages"]
     sample = [sample[0], {"role": "user", "content": "Q"}, {"role": "assistant", "content": "A"}]
     rendered = tok.apply_chat_template(sample, tokenize=False)

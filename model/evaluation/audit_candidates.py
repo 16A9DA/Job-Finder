@@ -57,7 +57,7 @@ def main():
     result["primary_keyword_top"] = df["Primary Keyword"].value_counts().head(8).to_dict()
     result["position_empty"] = int((df["Position"].fillna("").str.strip() == "").sum())
 
-    # examples of what survives, to read by hand
+    # sample of the kept examples for manual inspection
     sample = df[df["CV_lang"] == "en"].sample(6, random_state=1)
     result["samples"] = [{"Position": str(r.Position)[:120], "CV": str(r.CV)[:300]} for r in sample.itertuples()]
 

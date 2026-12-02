@@ -7,7 +7,7 @@ SEEKER_CHIPS = [
     "Help me prepare for an interview",
 ]
 
-# Sample data only. Replace with the FastAPI /uploadfile response when connected.
+# placeholder data in the shape of the /uploadfile response
 PROFILE = {
     "initials": "AM",
     "name": "Alex Morgan",
