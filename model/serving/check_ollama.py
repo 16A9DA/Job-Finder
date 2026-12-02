@@ -6,9 +6,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parents[1]))
-from orchestrator.guardrails import check_text
 from prompt import render
+from resume_checks import check_text
 
 STORED = HERE.parent / "evaluation/result/test/predictions/resume_test.jsonl"
 SCORES = HERE.parent / "evaluation/result/test/scores/test_scores.json"

@@ -10,7 +10,8 @@ Runs the fine-tuned model on a local machine through Ollama. The adapter of `../
 | `merge_adapter.py` | Merges the adapter into the base model. Checks the SHA-256 fingerprint of the adapter first. |
 | `build_gguf.sh` | Converts the merged model with `llama.cpp` in a separate virtual environment (`build/venv`), because the converter needs transformers 4, and creates the Ollama model with the `Modelfile`. The tokenizer files are taken from the base model. |
 | `Modelfile` | Ollama definition. The template passes the prompt unchanged, so the format is the one built by `prompt.py`. Greedy decoding. |
-| `check_ollama.py` | Answers the 180 stored test prompts of the resume tasks through Ollama and scores the answers with the rule checks of `../../orchestrator/guardrails.py`. Reports, per task, the valid share and the invented facts next to the evaluated fp16 model, plus identical answers, word overlap and speed. The answers are saved to `build/ollama_answers.jsonl`. |
+| `resume_checks.py` | Rule checks for generated resumes and summaries: length, layout, first person, filler, capital-letter lines and facts that are not in the input. They are the checks of the final test and reproduce its stored resume scores. |
+| `check_ollama.py` | Answers the 180 stored test prompts of the resume tasks through Ollama and scores the answers with the rule checks of `resume_checks.py`. Reports, per task, the valid share and the invented facts next to the evaluated fp16 model, plus identical answers, word overlap and speed. The answers are saved to `build/ollama_answers.jsonl`. |
 
 ## Creation of the local model
 

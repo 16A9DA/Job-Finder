@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from orchestrator.guardrails import check_text
+sys.path.insert(0, str(ROOT / "model" / "serving"))
+from resume_checks import check_text
 
 
 def test_checks_reproduce_the_scores_of_the_final_test():
