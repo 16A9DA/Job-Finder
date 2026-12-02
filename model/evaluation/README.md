@@ -101,4 +101,50 @@ Qwen3 can write its reasoning in a `<think>` block before the answer. Training, 
 | Reasoning | closed block of at least 20 words that does not start with a JSON object or list |
 | Metrics | share with reasoning, share of closed blocks, share cut off, mean tokens, task scores of the baseline |
 
-Results are stored in `result/thinking/` after the run.
+Results are stored in `result/thinking/` (`scores/` and `predictions/`).
+
+### Results
+
+180 answers per row (6 tasks, 30 prompts each).
+
+| Model | Mode | Answers with reasoning | Closed think block | Cut off | Mean tokens |
+| --- | --- | --- | --- | --- | --- |
+| Untuned | direct | 0.000 | 0.000 | 0.156 | 81 |
+| Untuned | thinking | 0.983 | 0.983 | 0.022 | 668 |
+| Tuned | direct | 0.000 | 0.000 | 0.000 | 23 |
+| Tuned | thinking | 0.006 | 0.006 | 0.000 | 27 |
+
+Share of answers with reasoning in the thinking mode, per task:
+
+| Task | Untuned | Tuned | Mean tokens, untuned | Mean tokens, tuned |
+| --- | --- | --- | --- | --- |
+| `career_qa` | 1.00 | 0.03 | 1,065 | 52 |
+| `job_to_skills` | 1.00 | 0.00 | 442 | 18 |
+| `resume_job_matching` | 1.00 | 0.00 | 461 | 9 |
+| `resume_to_profile` | 0.93 | 0.00 | 867 | 50 |
+| `resume_to_skill_area` | 0.97 | 0.00 | 499 | 17 |
+| `skill_extraction` | 1.00 | 0.00 | 677 | 17 |
+
+Task scores on the same prompts (30 per task, so one example changes a score by 0.033):
+
+| Metric | Untuned, direct | Untuned, thinking | Tuned, direct | Tuned, thinking |
+| --- | --- | --- | --- | --- |
+| matching, accuracy over 3 labels | 0.567 | 0.567 | 0.500 | 0.467 |
+| matching, fit versus no-fit accuracy | 0.767 | 0.833 | 0.833 | 0.700 |
+| skill extraction, phrase F1 | 0.381 | 0.567 | 0.686 | 0.590 |
+| job to skills, exact main skill | 0.000 | 0.000 | 0.800 | 0.833 |
+| skill area, exact main skill | 0.033 | 0.067 | 0.867 | 0.867 |
+| skill area, years within one | 0.433 | 0.533 | 0.700 | 0.667 |
+| resume to profile, exact whole answer | 0.800 | 0.267 | 1.000 | 1.000 |
+| `career_qa`, word overlap F1 | 0.179 | 0.103 | 0.499 | 0.474 |
+
+Observations:
+
+* The untuned model reasons in 98 percent of the answers when the thinking mode is open. The tuned model reasons in 1 of 180 answers (`career_qa`) and otherwise writes the answer directly, with or without the open block. Fine-tuning on direct answers removed the thinking behaviour on all six tasks.
+* Thinking is expensive: 668 tokens per answer for the untuned model against 27 for the tuned model, about 25 times more.
+* For the untuned model, thinking helps on some tasks (skill extraction F1 from 0.381 to 0.567, fit versus no-fit from 0.767 to 0.833) and harms others (exact answer of `resume_to_profile` from 0.800 to 0.267, with 7 percent unreadable answers). It does not supply the label set of the dataset, so the main skill scores stay near zero.
+* The tuned model in the direct mode matches or exceeds the untuned model in the thinking mode on seven of eight metrics. The exception is the three-label matching accuracy (0.500 against 0.567), a difference of two examples.
+* The tuned model gains nothing from the thinking mode. The differences between its two columns come from the sampling of the thinking mode.
+
+Limits: 30 prompts per task and one sample per prompt, so differences below about 0.1 are not reliable. The direct mode uses greedy decoding and the thinking mode uses sampling, so the comparison of the two modes also contains the effect of sampling. Only the validation split was used, and only the six original tasks.
+

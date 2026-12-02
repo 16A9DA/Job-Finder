@@ -1,0 +1,570 @@
+{
+ "summary": [
+  {
+   "model": "base",
+   "mode": "direct",
+   "answers": 180,
+   "reasoning_share": 0.0,
+   "closed_think_share": 0.0,
+   "cut_off_share": 0.156,
+   "mean_tokens": 81
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "answers": 180,
+   "reasoning_share": 0.983,
+   "closed_think_share": 0.983,
+   "cut_off_share": 0.022,
+   "mean_tokens": 668
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "answers": 180,
+   "reasoning_share": 0.0,
+   "closed_think_share": 0.0,
+   "cut_off_share": 0.0,
+   "mean_tokens": 23
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "answers": 180,
+   "reasoning_share": 0.006,
+   "closed_think_share": 0.006,
+   "cut_off_share": 0.0,
+   "mean_tokens": 27
+  }
+ ],
+ "per_task": [
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "career_qa",
+   "reasoning_share": 0.0,
+   "mean_tokens": 294,
+   "cut_off_share": 0.933
+  },
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "job_to_skills",
+   "reasoning_share": 0.0,
+   "mean_tokens": 43,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "resume_job_matching",
+   "reasoning_share": 0.0,
+   "mean_tokens": 10,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "resume_to_profile",
+   "reasoning_share": 0.0,
+   "mean_tokens": 82,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "resume_to_skill_area",
+   "reasoning_share": 0.0,
+   "mean_tokens": 30,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "direct",
+   "task": "skill_extraction",
+   "reasoning_share": 0.0,
+   "mean_tokens": 28,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "career_qa",
+   "reasoning_share": 1.0,
+   "mean_tokens": 1065,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "job_to_skills",
+   "reasoning_share": 1.0,
+   "mean_tokens": 442,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "resume_job_matching",
+   "reasoning_share": 1.0,
+   "mean_tokens": 461,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "resume_to_profile",
+   "reasoning_share": 0.933,
+   "mean_tokens": 867,
+   "cut_off_share": 0.1
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "resume_to_skill_area",
+   "reasoning_share": 0.967,
+   "mean_tokens": 499,
+   "cut_off_share": 0.033
+  },
+  {
+   "model": "base",
+   "mode": "thinking",
+   "task": "skill_extraction",
+   "reasoning_share": 1.0,
+   "mean_tokens": 677,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "career_qa",
+   "reasoning_share": 0.0,
+   "mean_tokens": 35,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "job_to_skills",
+   "reasoning_share": 0.0,
+   "mean_tokens": 16,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "resume_job_matching",
+   "reasoning_share": 0.0,
+   "mean_tokens": 7,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "resume_to_profile",
+   "reasoning_share": 0.0,
+   "mean_tokens": 48,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "resume_to_skill_area",
+   "reasoning_share": 0.0,
+   "mean_tokens": 15,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "direct",
+   "task": "skill_extraction",
+   "reasoning_share": 0.0,
+   "mean_tokens": 17,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "career_qa",
+   "reasoning_share": 0.033,
+   "mean_tokens": 52,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "job_to_skills",
+   "reasoning_share": 0.0,
+   "mean_tokens": 18,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "resume_job_matching",
+   "reasoning_share": 0.0,
+   "mean_tokens": 9,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "resume_to_profile",
+   "reasoning_share": 0.0,
+   "mean_tokens": 50,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "resume_to_skill_area",
+   "reasoning_share": 0.0,
+   "mean_tokens": 17,
+   "cut_off_share": 0.0
+  },
+  {
+   "model": "tuned",
+   "mode": "thinking",
+   "task": "skill_extraction",
+   "reasoning_share": 0.0,
+   "mean_tokens": 17,
+   "cut_off_share": 0.0
+  }
+ ],
+ "scores": {
+  "base/direct": {
+   "career_qa": {
+    "examples": 30,
+    "word_overlap_f1_rough": 0.1786,
+    "answer_length_vs_reference": 7.04,
+    "note": "read samples by hand"
+   },
+   "job_to_skills": {
+    "examples": 30,
+    "skill_lists": {
+     "examples": 0,
+     "invalid_output": null,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "title_and_main_skill": {
+     "examples": 30,
+     "invalid_output": 0.0,
+     "main_skill_exact": 0.0,
+     "job_title_exact": 0.3
+    }
+   },
+   "resume_job_matching": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "accuracy_4_labels": 0.5667,
+    "accuracy_3_labels_strong_merged_into_medium": 0.5667,
+    "fit_vs_no_fit_accuracy": 0.7667,
+    "no_fit_precision": 0.6,
+    "no_fit_recall": 0.6667
+   },
+   "resume_to_profile": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "whole_example_exact": 0.8,
+    "job_titles": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "skills": {
+     "precision": 0.8817,
+     "recall": 0.9788,
+     "f1": 0.9277
+    },
+    "education": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "resume_to_skill_area": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "main_skill_exact": 0.0333,
+    "years_exact": 0.1667,
+    "years_within_1": 0.4333
+   },
+   "skill_extraction": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "phrases_skills_and_knowledge": {
+     "precision": 0.2917,
+     "recall": 0.549,
+     "f1": 0.381
+    },
+    "skills_only": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "knowledge_only": {
+     "precision": 0.1458,
+     "recall": 0.2059,
+     "f1": 0.1707
+    },
+    "whole_example_exact": 0.2333,
+    "empty_answers_predicted_empty": 0.375
+   }
+  },
+  "base/thinking": {
+   "career_qa": {
+    "examples": 30,
+    "word_overlap_f1_rough": 0.1032,
+    "answer_length_vs_reference": 14.28,
+    "note": "read samples by hand"
+   },
+   "job_to_skills": {
+    "examples": 30,
+    "skill_lists": {
+     "examples": 0,
+     "invalid_output": null,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "title_and_main_skill": {
+     "examples": 30,
+     "invalid_output": 0.0,
+     "main_skill_exact": 0.0,
+     "job_title_exact": 0.1667
+    }
+   },
+   "resume_job_matching": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "accuracy_4_labels": 0.5333,
+    "accuracy_3_labels_strong_merged_into_medium": 0.5667,
+    "fit_vs_no_fit_accuracy": 0.8333,
+    "no_fit_precision": 1.0,
+    "no_fit_recall": 0.4444
+   },
+   "resume_to_profile": {
+    "examples": 30,
+    "invalid_output": 0.0667,
+    "whole_example_exact": 0.2667,
+    "job_titles": {
+     "precision": 0.55,
+     "recall": 0.3667,
+     "f1": 0.44
+    },
+    "skills": {
+     "precision": 0.9522,
+     "recall": 0.8432,
+     "f1": 0.8944
+    },
+    "education": {
+     "precision": 0.9583,
+     "recall": 0.6216,
+     "f1": 0.7541
+    }
+   },
+   "resume_to_skill_area": {
+    "examples": 30,
+    "invalid_output": 0.0333,
+    "main_skill_exact": 0.0667,
+    "years_exact": 0.2667,
+    "years_within_1": 0.5333
+   },
+   "skill_extraction": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "phrases_skills_and_knowledge": {
+     "precision": 0.4578,
+     "recall": 0.7451,
+     "f1": 0.5672
+    },
+    "skills_only": {
+     "precision": 0.1724,
+     "recall": 0.5882,
+     "f1": 0.2667
+    },
+    "knowledge_only": {
+     "precision": 0.2821,
+     "recall": 0.3235,
+     "f1": 0.3014
+    },
+    "whole_example_exact": 0.3,
+    "empty_answers_predicted_empty": 0.375
+   }
+  },
+  "tuned/direct": {
+   "career_qa": {
+    "examples": 30,
+    "word_overlap_f1_rough": 0.4994,
+    "answer_length_vs_reference": 1.08,
+    "note": "read samples by hand"
+   },
+   "job_to_skills": {
+    "examples": 30,
+    "skill_lists": {
+     "examples": 0,
+     "invalid_output": null,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "title_and_main_skill": {
+     "examples": 30,
+     "invalid_output": 0.0,
+     "main_skill_exact": 0.8,
+     "job_title_exact": 0.2333
+    }
+   },
+   "resume_job_matching": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "accuracy_4_labels": 0.5,
+    "accuracy_3_labels_strong_merged_into_medium": 0.5,
+    "fit_vs_no_fit_accuracy": 0.8333,
+    "no_fit_precision": 0.6667,
+    "no_fit_recall": 0.8889
+   },
+   "resume_to_profile": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "whole_example_exact": 1.0,
+    "job_titles": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "skills": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "education": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "resume_to_skill_area": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "main_skill_exact": 0.8667,
+    "years_exact": 0.4,
+    "years_within_1": 0.7
+   },
+   "skill_extraction": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "phrases_skills_and_knowledge": {
+     "precision": 0.6863,
+     "recall": 0.6863,
+     "f1": 0.6863
+    },
+    "skills_only": {
+     "precision": 0.4348,
+     "recall": 0.5882,
+     "f1": 0.5
+    },
+    "knowledge_only": {
+     "precision": 0.8214,
+     "recall": 0.6765,
+     "f1": 0.7419
+    },
+    "whole_example_exact": 0.5333,
+    "empty_answers_predicted_empty": 0.75
+   }
+  },
+  "tuned/thinking": {
+   "career_qa": {
+    "examples": 30,
+    "word_overlap_f1_rough": 0.4737,
+    "answer_length_vs_reference": 1.19,
+    "note": "read samples by hand"
+   },
+   "job_to_skills": {
+    "examples": 30,
+    "skill_lists": {
+     "examples": 0,
+     "invalid_output": null,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "title_and_main_skill": {
+     "examples": 30,
+     "invalid_output": 0.0,
+     "main_skill_exact": 0.8333,
+     "job_title_exact": 0.2333
+    }
+   },
+   "resume_job_matching": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "accuracy_4_labels": 0.4667,
+    "accuracy_3_labels_strong_merged_into_medium": 0.4667,
+    "fit_vs_no_fit_accuracy": 0.7,
+    "no_fit_precision": 0.5,
+    "no_fit_recall": 0.6667
+   },
+   "resume_to_profile": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "whole_example_exact": 1.0,
+    "job_titles": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "skills": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "education": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "resume_to_skill_area": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "main_skill_exact": 0.8667,
+    "years_exact": 0.3667,
+    "years_within_1": 0.6667
+   },
+   "skill_extraction": {
+    "examples": 30,
+    "invalid_output": 0.0,
+    "phrases_skills_and_knowledge": {
+     "precision": 0.6364,
+     "recall": 0.549,
+     "f1": 0.5895
+    },
+    "skills_only": {
+     "precision": 0.4118,
+     "recall": 0.4118,
+     "f1": 0.4118
+    },
+    "knowledge_only": {
+     "precision": 0.7778,
+     "recall": 0.6176,
+     "f1": 0.6885
+    },
+    "whole_example_exact": 0.5,
+    "empty_answers_predicted_empty": 0.75
+   }
+  }
+ },
+ "settings": {
+  "split": "validation",
+  "per_task": 30,
+  "seed": 13,
+  "max_think_tokens": 1536,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "adapter_sha256": "7af3a6c49972aab775765beaaa6e2c6641218e54b6f68af608b44de361205a42"
+}

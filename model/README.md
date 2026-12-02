@@ -75,6 +75,7 @@ Twelve general prompts (explanation, code, arithmetic, translation, summary, adv
 * Resume improvement is mostly a change of layout. The base model already keeps the facts, and the blind review rates the two models equal on this task.
 * The rule checks of the resume tasks are the rules that filtered the training data. A valid answer shows that the trained format is followed and no facts are added, not that the resume is good.
 * Three-label matching is ahead of the TF-IDF baseline on the test split (0.630 against 0.550) but behind it on validation (0.555 against 0.580). With 200 examples a score has a margin of about 0.06.
+* The tuned model answers directly and does not use the thinking mode of Qwen3. When the mode is opened it reasons in 1 of 180 answers, the untuned model in 98 percent (`evaluation/result/thinking/`). All reported results are for the direct mode.
 * The synthetic resume data was written by Qwen3-8B. Claude models were not used to create training data.
 * Training used at most 3,000 examples per original task because of the compute budget (Kaggle, two T4 GPUs).
 * The adapter weights (67 MB) are not tracked in git. They are stored in the Hugging Face repository `rayyantanweer/qwen3-career-adapter` (private) with a model card, and their SHA-256 fingerprint is `7af3a6c49972aab775765beaaa6e2c6641218e54b6f68af608b44de361205a42`.
