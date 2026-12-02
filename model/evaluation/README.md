@@ -8,6 +8,7 @@ Zero-shot baseline for Qwen3-1.7B, final test of the tuned model and data qualit
 | --- | --- |
 | `baseline_qwen3.ipynb` | Notebook for Kaggle or Colab. Rebuilds the dataset from the pinned Hugging Face files, evaluates the untouched model on a fixed validation sample, and compares it with rule-based baselines. |
 | `final_test.ipynb` | Final evaluation on the test split. Runs the untuned model, the untuned model with the allowed labels, the tuned model and the rule-based baselines on the same sample, and the three resume tasks on test profiles. |
+| `thinking_comparison.ipynb` | Comparison of the untuned and the tuned model in the direct mode and in the thinking mode of Qwen3, on the same validation prompts. |
 | `check_template.py` | Verifies that every training text starts with the exact inference prompt of the Qwen3 chat template. |
 | `audit_*.py` | Read-only dataset checks. Results are written to `../data/manifests/audit/`. See `../data/REBUILD_REPORT.md`. |
 
@@ -83,3 +84,21 @@ The test split is evaluated once with `final_test.ipynb`. The procedure is fixed
 | Fixed beforehand | sample size, seed, metrics, decoding (greedy, same token limits), adapter fingerprint |
 
 The adapter is identified by the SHA-256 fingerprint of `adapter_model.safetensors` (`7af3a6c4...5a42`), which the notebook verifies before use. Results are stored in `result/test/` (`scores/` and `predictions/`) and discussed in `../training/README.md` under Final test.
+
+## Thinking mode
+
+Qwen3 can write its reasoning in a `<think>` block before the answer. Training, evaluation and serving use the direct mode, in which the prompt ends with an empty think block. A pilot with the local 8 bit model on 21 prompts showed that the tuned model does not reason when the block is left open: it writes the final answer inside the block and does not close it. In one of twelve runs with an explicit request to think step by step, on a free-text question, it wrote real reasoning and closed the block.
+
+`thinking_comparison.ipynb` measures this against the untuned model. The protocol is fixed before the run.
+
+| Item | Setting |
+| --- | --- |
+| Sample | 30 prompts per task from the validation split, seed 13, the six original tasks. The test split is not used. |
+| Systems | untuned Qwen3-1.7B, tuned model (adapter verified by hash) |
+| Direct mode | prompt of training and evaluation, greedy decoding, token limits of the baseline |
+| Thinking mode | chat template with `enable_thinking=True`, sampling with temperature 0.6, top-p 0.95, top-k 20, at most 1,536 new tokens, seed 13, one sample per prompt |
+| Answer | text after the closing `</think>` tag, or after the opening tag when the block is not closed |
+| Reasoning | closed block of at least 20 words that does not start with a JSON object or list |
+| Metrics | share with reasoning, share of closed blocks, share cut off, mean tokens, task scores of the baseline |
+
+Results are stored in `result/thinking/` after the run.
