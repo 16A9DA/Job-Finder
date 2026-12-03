@@ -69,6 +69,25 @@ Tuned scores on the test split lie within 0.08 of the validation scores for ever
 
 Twelve general prompts (explanation, code, arithmetic, translation, summary, advice, small talk) were answered with and without the adapter (`training/result/full/retention/`). The tuned model answers them correctly. Its answers are shorter and contain no markdown. A blind pairwise review of 24 resume answers by a language model judge favours the tuned model in 17 pairs, the base model in 3 and 4 are ties (`training/result/full/review/`).
 
+## Thinking mode
+
+Qwen3 can write its reasoning in a `<think>` block before the answer. All results above use the direct mode, in which the prompt ends with an empty think block. The comparison in `evaluation/result/thinking/` uses 30 validation prompts per task of the six original tasks.
+
+| Task | Metric | Untuned model, thinking mode | Tuned model, direct mode |
+| --- | --- | --- | --- |
+| `resume_job_matching` | accuracy, 3 labels | 0.567 | 0.500 |
+| `resume_job_matching` | fit versus no-fit accuracy | 0.833 | 0.833 |
+| `skill_extraction` | phrase F1 | 0.567 | 0.686 |
+| `job_to_skills` | exact main skill | 0.000 | 0.800 |
+| `resume_to_skill_area` | exact main skill | 0.067 | 0.867 |
+| `resume_to_skill_area` | experience years within one | 0.533 | 0.700 |
+| `resume_to_profile` | exact whole answer | 0.267 | 1.000 |
+| `career_qa` | word overlap F1 with the reference | 0.103 | 0.499 |
+| all tasks | mean tokens per answer | 668 | 23 |
+| all tasks | answers with reasoning | 0.983 | 0.000 |
+
+The tuned model in the direct mode equals or exceeds the untuned model in the thinking mode on seven of eight metrics, with about 25 times fewer tokens per answer. The exception is the three-label matching accuracy, a difference of two examples. The tuned model does not reason when the thinking mode is opened (1 of 180 answers), because every training example contains an empty think block. With 30 prompts per task one example changes a score by 0.033, and the thinking mode uses sampling while the direct mode uses greedy decoding. Details are in `evaluation/README.md`.
+
 ## Limits
 
 * About 95 percent of the profiles of the source dataset for resumes are templated, so the resume tasks describe this data and not unseen real resumes. The profile extraction scores are near perfect for this reason.
