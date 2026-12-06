@@ -69,3 +69,7 @@ The tests cover the cleaning and splitting functions and check that notebooks, f
 ## Notes
 
 Raw, interim and processed data and model weights are not tracked in git. Scripts rebuild the data. The adapter weights of the fine-tuned model (67 MB) are stored in the Hugging Face repository `rayyantanweer/qwen3-career-adapter`, and only their configuration is tracked.
+
+## License
+
+Source available, no modifications. The software may be read, run and redistributed unmodified with the license and copyright notice. Modification and derivative works need prior written permission. See `LICENSE`.
